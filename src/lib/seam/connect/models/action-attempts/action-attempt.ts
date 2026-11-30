@@ -22,6 +22,7 @@ import { set_hvac_mode_action_attempt } from './set-hvac-mode.js'
 import { set_speaker_mute_action_attempt } from './set-speaker-mute.js'
 import { set_speaker_volume_action_attempt } from './set-speaker-volume.js'
 import { set_temperature_controller_mode_action_attempt } from './set-temperature-controller-mode.js'
+import { set_thermostat_weekly_program_action_attempt } from './set-thermostat-weekly-program.js'
 import { simulate_keypad_code_entry_action_attempt } from './simulate-keypad-code-entry.js'
 import { simulate_manual_lock_via_keypad_action_attempt } from './simulate-manual-lock-via-keypad.js'
 import { unlock_door_action_attempt } from './unlock-door.js'
@@ -41,6 +42,7 @@ export const action_attempt = z.union([
   ...simulate_keypad_code_entry_action_attempt.options,
   ...simulate_manual_lock_via_keypad_action_attempt.options,
   ...push_thermostat_programs_action_attempt.options,
+  ...set_thermostat_weekly_program_action_attempt.options,
   ...configure_auto_lock_action_attempt.options,
   ...convert_access_code_to_managed_action_attempt.options,
   ...set_speaker_volume_action_attempt.options,

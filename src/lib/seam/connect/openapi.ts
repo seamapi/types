@@ -12329,6 +12329,146 @@ const openapi: OpenAPISpec = {
             type: 'object',
           },
           {
+            description: 'Setting the weekly program is pending.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  "Action attempt to track the status of setting a thermostat's weekly program.",
+                enum: ['SET_THERMOSTAT_WEEKLY_PROGRAM'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['pending'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'error',
+              'action_type',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description: 'Setting the weekly program succeeded.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  "Action attempt to track the status of setting a thermostat's weekly program.",
+                enum: ['SET_THERMOSTAT_WEEKLY_PROGRAM'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for successful action attempts.',
+                nullable: true,
+              },
+              result: {
+                description: 'Result of the action.',
+                properties: {},
+                type: 'object',
+              },
+              status: { enum: ['success'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'error',
+              'action_type',
+              'result',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description: 'Setting the weekly program failed.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  "Action attempt to track the status of setting a thermostat's weekly program.",
+                enum: ['SET_THERMOSTAT_WEEKLY_PROGRAM'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description: 'Error associated with the action.',
+                properties: {
+                  message: {
+                    description:
+                      'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                    type: 'string',
+                  },
+                  type: { description: 'Type of the error.', type: 'string' },
+                },
+                required: ['type', 'message'],
+                type: 'object',
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for failed action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['error'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'action_type',
+              'error',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
             description: 'Configuring the auto-lock is pending.',
             properties: {
               action_attempt_id: {
@@ -21332,6 +21472,761 @@ const openapi: OpenAPISpec = {
                         ],
                         type: 'object',
                         'x-property-group-key': 'thermostats',
+                      },
+                      weekly_program: {
+                        description:
+                          'The weekly program the thermostat runs, read back from the thermostat in the same shape as `/thermostats/set_weekly_program`. `null` when the thermostat has no weekly program.',
+                        discriminator: { propertyName: 'program_type' },
+                        nullable: true,
+                        oneOf: [
+                          {
+                            additionalProperties: false,
+                            properties: {
+                              daily_periods: {
+                                description:
+                                  'Periods for every day of the week.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                              program_type: {
+                                enum: ['same_every_day'],
+                                type: 'string',
+                              },
+                            },
+                            required: ['program_type', 'daily_periods'],
+                            type: 'object',
+                          },
+                          {
+                            additionalProperties: false,
+                            properties: {
+                              program_type: {
+                                enum: ['weekday_weekend'],
+                                type: 'string',
+                              },
+                              weekday_periods: {
+                                description:
+                                  'Periods for Monday through Friday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                              weekend_periods: {
+                                description: 'Periods for Saturday and Sunday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                            },
+                            required: [
+                              'program_type',
+                              'weekday_periods',
+                              'weekend_periods',
+                            ],
+                            type: 'object',
+                          },
+                          {
+                            additionalProperties: false,
+                            properties: {
+                              friday_periods: {
+                                description: 'Periods for Friday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                              monday_periods: {
+                                description: 'Periods for Monday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                              program_type: {
+                                enum: ['per_day'],
+                                type: 'string',
+                              },
+                              saturday_periods: {
+                                description: 'Periods for Saturday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                              sunday_periods: {
+                                description: 'Periods for Sunday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                              thursday_periods: {
+                                description: 'Periods for Thursday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                              tuesday_periods: {
+                                description: 'Periods for Tuesday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                              wednesday_periods: {
+                                description: 'Periods for Wednesday.',
+                                items: {
+                                  description:
+                                    "A period of the weekly program: a start time and the setting that runs from then. Fields the thermostat doesn't report are left out.",
+                                  properties: {
+                                    cooling_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    cooling_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    fan_mode_setting: {
+                                      description:
+                                        'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                                      enum: ['auto', 'on', 'circulate'],
+                                      type: 'string',
+                                    },
+                                    heating_set_point_celsius: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    heating_set_point_fahrenheit: {
+                                      description:
+                                        'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                                      format: 'float',
+                                      type: 'number',
+                                    },
+                                    hvac_mode_setting: {
+                                      description:
+                                        'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                                      enum: [
+                                        'off',
+                                        'heat',
+                                        'cool',
+                                        'heat_cool',
+                                        'eco',
+                                      ],
+                                      type: 'string',
+                                    },
+                                    starts_at_time: {
+                                      description:
+                                        "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                                      type: 'string',
+                                    },
+                                  },
+                                  required: [
+                                    'hvac_mode_setting',
+                                    'starts_at_time',
+                                  ],
+                                  type: 'object',
+                                  'x-undocumented': 'Unreleased.',
+                                },
+                                type: 'array',
+                              },
+                            },
+                            required: [
+                              'program_type',
+                              'monday_periods',
+                              'tuesday_periods',
+                              'wednesday_periods',
+                              'thursday_periods',
+                              'friday_periods',
+                              'saturday_periods',
+                              'sunday_periods',
+                            ],
+                            type: 'object',
+                          },
+                        ],
+                        'x-property-group-key': 'thermostats',
+                        'x-undocumented': 'Unreleased.',
+                      },
+                      weekly_program_constraints: {
+                        description:
+                          "What a weekly program for this thermostat can contain. Absent when the thermostat can't run a weekly program set through Seam.",
+                        properties: {
+                          available_hvac_mode_settings: {
+                            description: 'HVAC mode settings a period can use.',
+                            items: {
+                              description:
+                                'HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            type: 'array',
+                          },
+                          available_program_types: {
+                            description:
+                              'Program types the thermostat accepts. A narrower type is also accepted: `same_every_day` where `weekday_weekend` is listed, and both where `per_day` is listed.',
+                            items: {
+                              description:
+                                'How the week is split: `same_every_day` uses `daily_periods`, `weekday_weekend` uses `weekday_periods` and `weekend_periods`, and `per_day` uses `monday_periods` through `sunday_periods`.',
+                              enum: [
+                                'same_every_day',
+                                'weekday_weekend',
+                                'per_day',
+                              ],
+                              type: 'string',
+                            },
+                            type: 'array',
+                          },
+                          max_periods_per_day: {
+                            description:
+                              'Maximum number of periods in each list of periods. `null` means no limit.',
+                            format: 'float',
+                            nullable: true,
+                            type: 'number',
+                          },
+                          max_unique_climate_presets: {
+                            description:
+                              'Maximum number of distinct settings across the whole week. `null` means no limit.',
+                            format: 'float',
+                            nullable: true,
+                            type: 'number',
+                          },
+                          period_precision_minutes: {
+                            description:
+                              'Period start times must fall on this interval, counted from the top of the hour.',
+                            format: 'float',
+                            type: 'number',
+                          },
+                          requires_one_hvac_mode: {
+                            description:
+                              'Whether every period in the week must use the same HVAC mode setting.',
+                            type: 'boolean',
+                          },
+                        },
+                        required: [
+                          'available_program_types',
+                          'period_precision_minutes',
+                          'max_periods_per_day',
+                          'max_unique_climate_presets',
+                          'available_hvac_mode_settings',
+                          'requires_one_hvac_mode',
+                        ],
+                        type: 'object',
+                        'x-property-group-key': 'thermostats',
+                        'x-undocumented': 'Unreleased.',
                       },
                     },
                     type: 'object',
@@ -54025,6 +54920,7 @@ const openapi: OpenAPISpec = {
                   'SIMULATE_KEYPAD_CODE_ENTRY',
                   'SIMULATE_MANUAL_LOCK_VIA_KEYPAD',
                   'PUSH_THERMOSTAT_PROGRAMS',
+                  'SET_THERMOSTAT_WEEKLY_PROGRAM',
                   'CONFIGURE_AUTO_LOCK',
                   'CONVERT_ACCESS_CODE_TO_MANAGED',
                   'SET_SPEAKER_VOLUME',
@@ -83352,6 +84248,731 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-method-name': 'set_temperature_threshold',
         'x-response-key': null,
         'x-title': 'Set a Temperature Threshold',
+      },
+    },
+    '/thermostats/set_weekly_program': {
+      post: {
+        description:
+          "Sets a thermostat's whole weekly program in one call. `program_type` decides which period parameters to send. Each period is a start time and either a climate preset key or an HVAC mode with set points. Every call replaces the whole week.\n\nSeam checks the whole week against the device's `weekly_program_constraints` before sending it, and returns every problem in one `invalid_thermostat_weekly_program` error. To change one day, read `device.properties.weekly_program`, replace that day's periods, and send the week back.",
+        operationId: 'thermostatsSetWeeklyProgramPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                discriminator: { propertyName: 'program_type' },
+                oneOf: [
+                  {
+                    additionalProperties: false,
+                    properties: {
+                      daily_periods: {
+                        description: 'Periods for every day of the week.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                      device_id: {
+                        description:
+                          'ID of the thermostat device whose weekly program you want to set.',
+                        format: 'uuid',
+                        type: 'string',
+                      },
+                      program_type: {
+                        description:
+                          'Every day of the week runs `daily_periods`.',
+                        enum: ['same_every_day'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['device_id', 'program_type', 'daily_periods'],
+                    type: 'object',
+                  },
+                  {
+                    additionalProperties: false,
+                    properties: {
+                      device_id: {
+                        description:
+                          'ID of the thermostat device whose weekly program you want to set.',
+                        format: 'uuid',
+                        type: 'string',
+                      },
+                      program_type: {
+                        description:
+                          'Monday to Friday run `weekday_periods`; Saturday and Sunday run `weekend_periods`.',
+                        enum: ['weekday_weekend'],
+                        type: 'string',
+                      },
+                      weekday_periods: {
+                        description: 'Periods for Monday through Friday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                      weekend_periods: {
+                        description: 'Periods for Saturday and Sunday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                    },
+                    required: [
+                      'device_id',
+                      'program_type',
+                      'weekday_periods',
+                      'weekend_periods',
+                    ],
+                    type: 'object',
+                  },
+                  {
+                    additionalProperties: false,
+                    properties: {
+                      device_id: {
+                        description:
+                          'ID of the thermostat device whose weekly program you want to set.',
+                        format: 'uuid',
+                        type: 'string',
+                      },
+                      friday_periods: {
+                        description: 'Periods for Friday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                      monday_periods: {
+                        description: 'Periods for Monday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                      program_type: {
+                        description: 'Each day runs its own list of periods.',
+                        enum: ['per_day'],
+                        type: 'string',
+                      },
+                      saturday_periods: {
+                        description: 'Periods for Saturday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                      sunday_periods: {
+                        description: 'Periods for Sunday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                      thursday_periods: {
+                        description: 'Periods for Thursday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                      tuesday_periods: {
+                        description: 'Periods for Tuesday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                      wednesday_periods: {
+                        description: 'Periods for Wednesday.',
+                        items: {
+                          additionalProperties: false,
+                          description:
+                            'A period of the weekly program: a start time and either a `climate_preset_key` or an `hvac_mode_setting` with set points.',
+                          properties: {
+                            climate_preset_key: {
+                              description:
+                                "Key of a climate preset on the device, as a shortcut for its mode, set points and fan mode. The preset's settings are copied into the period when the week is set. Use either this or `hvac_mode_setting` with set points.",
+                              type: 'string',
+                            },
+                            cooling_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            cooling_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            fan_mode_setting: {
+                              description:
+                                'Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`.',
+                              enum: ['auto', 'on', 'circulate'],
+                              type: 'string',
+                            },
+                            heating_set_point_celsius: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            heating_set_point_fahrenheit: {
+                              description:
+                                'Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points).',
+                              format: 'float',
+                              type: 'number',
+                            },
+                            hvac_mode_setting: {
+                              description:
+                                'Desired [HVAC mode](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/hvac-mode) setting, such as `heat`, `cool`, `heat_cool`, or `off`.',
+                              enum: ['off', 'heat', 'cool', 'heat_cool', 'eco'],
+                              type: 'string',
+                            },
+                            starts_at_time: {
+                              description:
+                                "Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included.",
+                              type: 'string',
+                            },
+                          },
+                          required: ['starts_at_time'],
+                          type: 'object',
+                          'x-undocumented': 'Unreleased.',
+                        },
+                        type: 'array',
+                      },
+                    },
+                    required: [
+                      'device_id',
+                      'program_type',
+                      'monday_periods',
+                      'tuesday_periods',
+                      'wednesday_periods',
+                      'thursday_periods',
+                      'friday_periods',
+                      'saturday_periods',
+                      'sunday_periods',
+                    ],
+                    type: 'object',
+                  },
+                ],
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    action_attempt: {
+                      $ref: '#/components/schemas/action_attempt',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['action_attempt', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/thermostats/set_weekly_program',
+        tags: ['/thermostats'],
+        'x-action-attempt-type': 'SET_THERMOSTAT_WEEKLY_PROGRAM',
+        'x-fern-sdk-group-name': ['thermostats'],
+        'x-fern-sdk-method-name': 'set_weekly_program',
+        'x-fern-sdk-return-value': 'action_attempt',
+        'x-response-key': 'action_attempt',
+        'x-title': 'Set the Thermostat Weekly Program',
+        'x-undocumented': 'Unreleased.',
       },
     },
     '/thermostats/simulate/hvac_mode_adjusted': {
