@@ -668,6 +668,13 @@ export type LockAccessDeniedEvent = z.infer<typeof lock_access_denied_event>
 
 export const lock_jammed_event = device_event.extend({
   event_type: z.literal('lock.jammed'),
+  action_attempt_id: z
+    .string()
+    .uuid()
+    .optional()
+    .describe(
+      'ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt.',
+    ),
 }).describe(`
   ---
   route_path: /locks

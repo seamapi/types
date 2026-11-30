@@ -33618,6 +33618,12 @@ const openapi: OpenAPISpec = {
             description:
               'The [lock](https://www.seam.co/docs/low-level-apis/smart-locks) reported that its bolt is jammed.',
             properties: {
+              action_attempt_id: {
+                description:
+                  'ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
               connected_account_custom_metadata: {
                 additionalProperties: {
                   oneOf: [{ type: 'string' }, { type: 'boolean' }],
