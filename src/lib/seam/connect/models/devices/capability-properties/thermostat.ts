@@ -9,6 +9,8 @@ import {
   thermostat_daily_program,
   thermostat_schedule,
   thermostat_weekly_program,
+  weekly_program,
+  weekly_program_constraints,
 } from '../../thermostats/index.js'
 
 export const thermostat_capability_properties = z
@@ -135,6 +137,20 @@ export const thermostat_capability_properties = z
           property_group_key: thermostats
           ---
           Current [weekly program](https://www.seam.co/docs/capability-guides/thermostats/creating-and-managing-thermostat-programs) for the thermostat.
+          `),
+    weekly_program: weekly_program.nullable().optional().describe(`
+          ---
+          property_group_key: thermostats
+          undocumented: Unreleased.
+          ---
+          The weekly program the thermostat runs, read back from the thermostat in the same shape as \`/thermostats/set_weekly_program\`. \`null\` when the thermostat has no weekly program.
+          `),
+    weekly_program_constraints: weekly_program_constraints.optional().describe(`
+          ---
+          property_group_key: thermostats
+          undocumented: Unreleased.
+          ---
+          What a weekly program for this thermostat can contain. Absent when the thermostat can't run a weekly program set through Seam.
           `),
     min_cooling_set_point_celsius: z.number().describe(`
           ---
