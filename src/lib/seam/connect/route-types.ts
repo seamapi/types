@@ -75932,6 +75932,8 @@ export type Routes = {
                     }
                   | undefined
                 event_type: 'lock.jammed'
+                /** ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt. */
+                action_attempt_id?: string | undefined
               }
             | {
                 /** ID of the event. */
@@ -80569,6 +80571,8 @@ export type Routes = {
                 }
               | undefined
             event_type: 'lock.jammed'
+            /** ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt. */
+            action_attempt_id?: string | undefined
           }
         | {
             /** ID of the event. */
@@ -141831,6 +141835,8 @@ export type Routes = {
                 }
               | undefined
             event_type: 'lock.jammed'
+            /** ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt. */
+            action_attempt_id?: string | undefined
           }
         | {
             /** ID of the event. */
@@ -149042,6 +149048,8 @@ export type Routes = {
                 }
               | undefined
             event_type: 'lock.jammed'
+            /** ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt. */
+            action_attempt_id?: string | undefined
           }
         | {
             /** ID of the event. */
@@ -237885,6 +237893,8 @@ export type Routes = {
                       }
                     | undefined
                   event_type: 'lock.jammed'
+                  /** ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt. */
+                  action_attempt_id?: string | undefined
                 }
               | {
                   /** ID of the event. */
