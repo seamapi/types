@@ -31,6 +31,7 @@ export const acs_system_external_type = z.enum([
   'hotek_site',
   'kisi_organization',
   'akiles_organization',
+  'hikvision_terminal',
 ])
 
 export type AcsSystemExternalType = z.infer<typeof acs_system_external_type>
