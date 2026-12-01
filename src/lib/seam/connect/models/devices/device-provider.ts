@@ -84,6 +84,7 @@ export const DEVICE_PROVIDERS = {
   SONOS: 'sonos',
   HAYWARD_OMNILOGIC: 'hayward_omnilogic',
   JANDY_IAQUALINK: 'jandy_iaqualink',
+  HIKVISION: 'hikvision',
   TUYA: 'tuya',
 } as const
 

@@ -60833,6 +60833,7 @@ export type Routes = {
             | 'sonos'
             | 'hayward_omnilogic'
             | 'jandy_iaqualink'
+            | 'hikvision'
             | 'tuya'
             | 'hid_cm'
             | 'google_nest'
@@ -66082,6 +66083,7 @@ export type Routes = {
             | 'sonos'
             | 'hayward_omnilogic'
             | 'jandy_iaqualink'
+            | 'hikvision'
             | 'tuya'
           )
         | undefined
@@ -69054,6 +69056,7 @@ export type Routes = {
           | 'sonos'
           | 'hayward_omnilogic'
           | 'jandy_iaqualink'
+          | 'hikvision'
           | 'tuya'
         /** Display name for the device provider. */
         display_name: string
@@ -71469,6 +71472,7 @@ export type Routes = {
             | 'sonos'
             | 'hayward_omnilogic'
             | 'jandy_iaqualink'
+            | 'hikvision'
             | 'tuya'
           )
         | undefined
