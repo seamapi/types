@@ -132472,6 +132472,76 @@ export type Routes = {
     }
     maxDuration: undefined
   }
+  '/seam/console/v1/referrals/cash_out/request': {
+    route: '/seam/console/v1/referrals/cash_out/request'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      organization_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      referral_program: {
+        /** Whether the referral program is available to the organization. */
+        is_available: boolean
+        /** The organization's referral code, or null if it has none yet. */
+        referral_code: string | null
+        /** Number of signups that used the organization's referral code. */
+        referred_signup_count: number
+        /** The terms of the referral program. */
+        terms: {
+          /** Bill credit, in cents, that the referring organization earns for each referred organization once it has connected its first device in a production workspace. Usable against the Seam bill only. */
+          referrer_signup_bonus_cents: number
+          /** Bill credit, in cents, that a referred organization receives for signing up. Usable against the Seam bill only. */
+          referee_signup_bonus_cents: number
+          /** Percentage of each invoice amount that a referred organization pays Seam that the referring organization earns. */
+          commission_rate_percent: number
+          /** Number of months after the referred signup during which paid invoices earn a commission. */
+          commission_duration_months: number
+          /** Percentage of each invoice amount that a referred organization pays Seam that it receives back as bill credit. Usable against the Seam bill only. */
+          referee_credit_back_rate_percent: number
+          /** Number of months after the referred signup during which paid invoices earn the referred organization bill credit back. */
+          referee_credit_back_duration_months: number
+          /** Smallest commission balance, in cents, that can be cashed out. */
+          minimum_cash_out_cents: number
+        }
+        /** What the organization has earned from referrals. */
+        earnings: {
+          /** Number of referred organizations that have earned the organization a commission. */
+          paying_referral_count: number
+          /** Signup bonuses earned from referred organizations that have connected a device, in cents. */
+          signup_bonus_cents_earned: number
+          /** Commissions earned on referred organizations' paid invoices, in cents. */
+          commission_cents_earned: number
+          /** Bill credit, in cents, that the organization received for signing up through a referral, including the share of its paid invoices credited back. */
+          bill_credit_cents_received: number
+          /** Rewards that have been applied to the Seam bill, in cents. */
+          applied_to_bill_cents: number
+          /** Rewards that have been paid out in cash, in cents. */
+          paid_out_cents: number
+          /** Commissions in cash-out requests that are still open, in cents. */
+          cash_out_requested_cents: number
+          /** Pending commissions that can be cashed out now, in cents. */
+          available_cash_out_cents: number
+          /** Signup bonuses, credit back on paid invoices, and commissions chosen for the bill, that are waiting to be applied to the Seam bill, in cents. */
+          available_bill_credit_cents: number
+        }
+        /** The 20 most recent referrals, newest first. */
+        recent_referrals: {
+          /** Date and time at which the referred organization signed up. */
+          referred_at: string
+          /** How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown. */
+          referred_name: string | null
+          /** Whether the referred organization has signed up only, or has also paid Seam. */
+          status: 'signed_up' | 'paying'
+          /** Rewards earned from this referral, in cents. */
+          earned_cents: number
+        }[]
+      }
+    }
+    maxDuration: undefined
+  }
   '/seam/console/v1/referrals/code/create': {
     route: '/seam/console/v1/referrals/code/create'
     method: 'POST'
@@ -132489,6 +132559,125 @@ export type Routes = {
         referral_code: string | null
         /** Number of signups that used the organization's referral code. */
         referred_signup_count: number
+        /** The terms of the referral program. */
+        terms: {
+          /** Bill credit, in cents, that the referring organization earns for each referred organization once it has connected its first device in a production workspace. Usable against the Seam bill only. */
+          referrer_signup_bonus_cents: number
+          /** Bill credit, in cents, that a referred organization receives for signing up. Usable against the Seam bill only. */
+          referee_signup_bonus_cents: number
+          /** Percentage of each invoice amount that a referred organization pays Seam that the referring organization earns. */
+          commission_rate_percent: number
+          /** Number of months after the referred signup during which paid invoices earn a commission. */
+          commission_duration_months: number
+          /** Percentage of each invoice amount that a referred organization pays Seam that it receives back as bill credit. Usable against the Seam bill only. */
+          referee_credit_back_rate_percent: number
+          /** Number of months after the referred signup during which paid invoices earn the referred organization bill credit back. */
+          referee_credit_back_duration_months: number
+          /** Smallest commission balance, in cents, that can be cashed out. */
+          minimum_cash_out_cents: number
+        }
+        /** What the organization has earned from referrals. */
+        earnings: {
+          /** Number of referred organizations that have earned the organization a commission. */
+          paying_referral_count: number
+          /** Signup bonuses earned from referred organizations that have connected a device, in cents. */
+          signup_bonus_cents_earned: number
+          /** Commissions earned on referred organizations' paid invoices, in cents. */
+          commission_cents_earned: number
+          /** Bill credit, in cents, that the organization received for signing up through a referral, including the share of its paid invoices credited back. */
+          bill_credit_cents_received: number
+          /** Rewards that have been applied to the Seam bill, in cents. */
+          applied_to_bill_cents: number
+          /** Rewards that have been paid out in cash, in cents. */
+          paid_out_cents: number
+          /** Commissions in cash-out requests that are still open, in cents. */
+          cash_out_requested_cents: number
+          /** Pending commissions that can be cashed out now, in cents. */
+          available_cash_out_cents: number
+          /** Signup bonuses, credit back on paid invoices, and commissions chosen for the bill, that are waiting to be applied to the Seam bill, in cents. */
+          available_bill_credit_cents: number
+        }
+        /** The 20 most recent referrals, newest first. */
+        recent_referrals: {
+          /** Date and time at which the referred organization signed up. */
+          referred_at: string
+          /** How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown. */
+          referred_name: string | null
+          /** Whether the referred organization has signed up only, or has also paid Seam. */
+          status: 'signed_up' | 'paying'
+          /** Rewards earned from this referral, in cents. */
+          earned_cents: number
+        }[]
+      }
+    }
+    maxDuration: undefined
+  }
+  '/seam/console/v1/referrals/commission/apply_to_bill': {
+    route: '/seam/console/v1/referrals/commission/apply_to_bill'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      organization_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      referral_program: {
+        /** Whether the referral program is available to the organization. */
+        is_available: boolean
+        /** The organization's referral code, or null if it has none yet. */
+        referral_code: string | null
+        /** Number of signups that used the organization's referral code. */
+        referred_signup_count: number
+        /** The terms of the referral program. */
+        terms: {
+          /** Bill credit, in cents, that the referring organization earns for each referred organization once it has connected its first device in a production workspace. Usable against the Seam bill only. */
+          referrer_signup_bonus_cents: number
+          /** Bill credit, in cents, that a referred organization receives for signing up. Usable against the Seam bill only. */
+          referee_signup_bonus_cents: number
+          /** Percentage of each invoice amount that a referred organization pays Seam that the referring organization earns. */
+          commission_rate_percent: number
+          /** Number of months after the referred signup during which paid invoices earn a commission. */
+          commission_duration_months: number
+          /** Percentage of each invoice amount that a referred organization pays Seam that it receives back as bill credit. Usable against the Seam bill only. */
+          referee_credit_back_rate_percent: number
+          /** Number of months after the referred signup during which paid invoices earn the referred organization bill credit back. */
+          referee_credit_back_duration_months: number
+          /** Smallest commission balance, in cents, that can be cashed out. */
+          minimum_cash_out_cents: number
+        }
+        /** What the organization has earned from referrals. */
+        earnings: {
+          /** Number of referred organizations that have earned the organization a commission. */
+          paying_referral_count: number
+          /** Signup bonuses earned from referred organizations that have connected a device, in cents. */
+          signup_bonus_cents_earned: number
+          /** Commissions earned on referred organizations' paid invoices, in cents. */
+          commission_cents_earned: number
+          /** Bill credit, in cents, that the organization received for signing up through a referral, including the share of its paid invoices credited back. */
+          bill_credit_cents_received: number
+          /** Rewards that have been applied to the Seam bill, in cents. */
+          applied_to_bill_cents: number
+          /** Rewards that have been paid out in cash, in cents. */
+          paid_out_cents: number
+          /** Commissions in cash-out requests that are still open, in cents. */
+          cash_out_requested_cents: number
+          /** Pending commissions that can be cashed out now, in cents. */
+          available_cash_out_cents: number
+          /** Signup bonuses, credit back on paid invoices, and commissions chosen for the bill, that are waiting to be applied to the Seam bill, in cents. */
+          available_bill_credit_cents: number
+        }
+        /** The 20 most recent referrals, newest first. */
+        recent_referrals: {
+          /** Date and time at which the referred organization signed up. */
+          referred_at: string
+          /** How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown. */
+          referred_name: string | null
+          /** Whether the referred organization has signed up only, or has also paid Seam. */
+          status: 'signed_up' | 'paying'
+          /** Rewards earned from this referral, in cents. */
+          earned_cents: number
+        }[]
       }
     }
     maxDuration: undefined
@@ -132510,6 +132699,55 @@ export type Routes = {
         referral_code: string | null
         /** Number of signups that used the organization's referral code. */
         referred_signup_count: number
+        /** The terms of the referral program. */
+        terms: {
+          /** Bill credit, in cents, that the referring organization earns for each referred organization once it has connected its first device in a production workspace. Usable against the Seam bill only. */
+          referrer_signup_bonus_cents: number
+          /** Bill credit, in cents, that a referred organization receives for signing up. Usable against the Seam bill only. */
+          referee_signup_bonus_cents: number
+          /** Percentage of each invoice amount that a referred organization pays Seam that the referring organization earns. */
+          commission_rate_percent: number
+          /** Number of months after the referred signup during which paid invoices earn a commission. */
+          commission_duration_months: number
+          /** Percentage of each invoice amount that a referred organization pays Seam that it receives back as bill credit. Usable against the Seam bill only. */
+          referee_credit_back_rate_percent: number
+          /** Number of months after the referred signup during which paid invoices earn the referred organization bill credit back. */
+          referee_credit_back_duration_months: number
+          /** Smallest commission balance, in cents, that can be cashed out. */
+          minimum_cash_out_cents: number
+        }
+        /** What the organization has earned from referrals. */
+        earnings: {
+          /** Number of referred organizations that have earned the organization a commission. */
+          paying_referral_count: number
+          /** Signup bonuses earned from referred organizations that have connected a device, in cents. */
+          signup_bonus_cents_earned: number
+          /** Commissions earned on referred organizations' paid invoices, in cents. */
+          commission_cents_earned: number
+          /** Bill credit, in cents, that the organization received for signing up through a referral, including the share of its paid invoices credited back. */
+          bill_credit_cents_received: number
+          /** Rewards that have been applied to the Seam bill, in cents. */
+          applied_to_bill_cents: number
+          /** Rewards that have been paid out in cash, in cents. */
+          paid_out_cents: number
+          /** Commissions in cash-out requests that are still open, in cents. */
+          cash_out_requested_cents: number
+          /** Pending commissions that can be cashed out now, in cents. */
+          available_cash_out_cents: number
+          /** Signup bonuses, credit back on paid invoices, and commissions chosen for the bill, that are waiting to be applied to the Seam bill, in cents. */
+          available_bill_credit_cents: number
+        }
+        /** The 20 most recent referrals, newest first. */
+        recent_referrals: {
+          /** Date and time at which the referred organization signed up. */
+          referred_at: string
+          /** How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown. */
+          referred_name: string | null
+          /** Whether the referred organization has signed up only, or has also paid Seam. */
+          status: 'signed_up' | 'paying'
+          /** Rewards earned from this referral, in cents. */
+          earned_cents: number
+        }[]
       }
     }
     maxDuration: undefined
