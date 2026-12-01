@@ -70060,6 +70060,240 @@ const openapi: OpenAPISpec = {
         'x-undocumented': 'Internal endpoint for Console',
       },
     },
+    '/seam/console/v1/referrals/cash_out/request': {
+      post: {
+        description:
+          "Requests a cash payout of all the organization's pending referral commissions and returns the referral program. Fails if the pending commissions are below the minimum cash out or the organization's referral code was deactivated. Seam support is notified in the background.",
+        operationId: 'seamConsoleV1ReferralsCashOutRequestPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  organization_id: { format: 'uuid', type: 'string' },
+                },
+                required: ['organization_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    ok: { type: 'boolean' },
+                    referral_program: {
+                      properties: {
+                        earnings: {
+                          description:
+                            'What the organization has earned from referrals.',
+                          properties: {
+                            applied_to_bill_cents: {
+                              description:
+                                'Rewards that have been applied to the Seam bill, in cents.',
+                              type: 'integer',
+                            },
+                            available_bill_credit_cents: {
+                              description:
+                                'Signup bonuses, credit back on paid invoices, and commissions chosen for the bill, that are waiting to be applied to the Seam bill, in cents.',
+                              type: 'integer',
+                            },
+                            available_cash_out_cents: {
+                              description:
+                                'Pending commissions that can be cashed out now, in cents.',
+                              type: 'integer',
+                            },
+                            bill_credit_cents_received: {
+                              description:
+                                'Bill credit, in cents, that the organization received for signing up through a referral, including the share of its paid invoices credited back.',
+                              type: 'integer',
+                            },
+                            cash_out_requested_cents: {
+                              description:
+                                'Commissions in cash-out requests that are still open, in cents.',
+                              type: 'integer',
+                            },
+                            commission_cents_earned: {
+                              description:
+                                "Commissions earned on referred organizations' paid invoices, in cents.",
+                              type: 'integer',
+                            },
+                            paid_out_cents: {
+                              description:
+                                'Rewards that have been paid out in cash, in cents.',
+                              type: 'integer',
+                            },
+                            paying_referral_count: {
+                              description:
+                                'Number of referred organizations that have earned the organization a commission.',
+                              type: 'integer',
+                            },
+                            signup_bonus_cents_earned: {
+                              description:
+                                'Signup bonuses earned from referred organizations that have connected a device, in cents.',
+                              type: 'integer',
+                            },
+                          },
+                          required: [
+                            'paying_referral_count',
+                            'signup_bonus_cents_earned',
+                            'commission_cents_earned',
+                            'bill_credit_cents_received',
+                            'applied_to_bill_cents',
+                            'paid_out_cents',
+                            'cash_out_requested_cents',
+                            'available_cash_out_cents',
+                            'available_bill_credit_cents',
+                          ],
+                          type: 'object',
+                        },
+                        is_available: {
+                          description:
+                            'Whether the referral program is available to the organization.',
+                          type: 'boolean',
+                        },
+                        recent_referrals: {
+                          description:
+                            'The 20 most recent referrals, newest first.',
+                          items: {
+                            properties: {
+                              earned_cents: {
+                                description:
+                                  'Rewards earned from this referral, in cents.',
+                                type: 'integer',
+                              },
+                              referred_at: {
+                                description:
+                                  'Date and time at which the referred organization signed up.',
+                                format: 'date-time',
+                                type: 'string',
+                              },
+                              referred_name: {
+                                description:
+                                  'How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown.',
+                                nullable: true,
+                                type: 'string',
+                              },
+                              status: {
+                                description:
+                                  'Whether the referred organization has signed up only, or has also paid Seam.',
+                                enum: ['signed_up', 'paying'],
+                                type: 'string',
+                              },
+                            },
+                            required: [
+                              'referred_at',
+                              'referred_name',
+                              'status',
+                              'earned_cents',
+                            ],
+                            type: 'object',
+                          },
+                          type: 'array',
+                        },
+                        referral_code: {
+                          description:
+                            "The organization's referral code, or null if it has none yet.",
+                          nullable: true,
+                          type: 'string',
+                        },
+                        referred_signup_count: {
+                          description:
+                            "Number of signups that used the organization's referral code.",
+                          type: 'integer',
+                        },
+                        terms: {
+                          description: 'The terms of the referral program.',
+                          properties: {
+                            commission_duration_months: {
+                              description:
+                                'Number of months after the referred signup during which paid invoices earn a commission.',
+                              type: 'integer',
+                            },
+                            commission_rate_percent: {
+                              description:
+                                'Percentage of each invoice amount that a referred organization pays Seam that the referring organization earns.',
+                              type: 'integer',
+                            },
+                            minimum_cash_out_cents: {
+                              description:
+                                'Smallest commission balance, in cents, that can be cashed out.',
+                              type: 'integer',
+                            },
+                            referee_credit_back_duration_months: {
+                              description:
+                                'Number of months after the referred signup during which paid invoices earn the referred organization bill credit back.',
+                              type: 'integer',
+                            },
+                            referee_credit_back_rate_percent: {
+                              description:
+                                'Percentage of each invoice amount that a referred organization pays Seam that it receives back as bill credit. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                            referee_signup_bonus_cents: {
+                              description:
+                                'Bill credit, in cents, that a referred organization receives for signing up. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                            referrer_signup_bonus_cents: {
+                              description:
+                                'Bill credit, in cents, that the referring organization earns for each referred organization once it has connected its first device in a production workspace. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                          },
+                          required: [
+                            'referrer_signup_bonus_cents',
+                            'referee_signup_bonus_cents',
+                            'commission_rate_percent',
+                            'commission_duration_months',
+                            'referee_credit_back_rate_percent',
+                            'referee_credit_back_duration_months',
+                            'minimum_cash_out_cents',
+                          ],
+                          type: 'object',
+                        },
+                      },
+                      required: [
+                        'is_available',
+                        'referral_code',
+                        'referred_signup_count',
+                        'terms',
+                        'earnings',
+                        'recent_referrals',
+                      ],
+                      type: 'object',
+                    },
+                  },
+                  required: ['referral_program', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [{ console_session_without_workspace: [] }],
+        summary: '/seam/console/v1/referrals/cash_out/request',
+        tags: [],
+        'x-fern-sdk-group-name': [
+          'seam',
+          'console',
+          'v1',
+          'referrals',
+          'cash_out',
+        ],
+        'x-fern-sdk-method-name': 'request',
+        'x-fern-sdk-return-value': 'referral_program',
+        'x-response-key': 'referral_program',
+        'x-title': 'Request a Cash Out of Referral Commissions',
+        'x-undocumented': 'Internal endpoint for Console',
+      },
+    },
     '/seam/console/v1/referrals/code/create': {
       post: {
         description:
@@ -70087,10 +70321,112 @@ const openapi: OpenAPISpec = {
                     ok: { type: 'boolean' },
                     referral_program: {
                       properties: {
+                        earnings: {
+                          description:
+                            'What the organization has earned from referrals.',
+                          properties: {
+                            applied_to_bill_cents: {
+                              description:
+                                'Rewards that have been applied to the Seam bill, in cents.',
+                              type: 'integer',
+                            },
+                            available_bill_credit_cents: {
+                              description:
+                                'Signup bonuses, credit back on paid invoices, and commissions chosen for the bill, that are waiting to be applied to the Seam bill, in cents.',
+                              type: 'integer',
+                            },
+                            available_cash_out_cents: {
+                              description:
+                                'Pending commissions that can be cashed out now, in cents.',
+                              type: 'integer',
+                            },
+                            bill_credit_cents_received: {
+                              description:
+                                'Bill credit, in cents, that the organization received for signing up through a referral, including the share of its paid invoices credited back.',
+                              type: 'integer',
+                            },
+                            cash_out_requested_cents: {
+                              description:
+                                'Commissions in cash-out requests that are still open, in cents.',
+                              type: 'integer',
+                            },
+                            commission_cents_earned: {
+                              description:
+                                "Commissions earned on referred organizations' paid invoices, in cents.",
+                              type: 'integer',
+                            },
+                            paid_out_cents: {
+                              description:
+                                'Rewards that have been paid out in cash, in cents.',
+                              type: 'integer',
+                            },
+                            paying_referral_count: {
+                              description:
+                                'Number of referred organizations that have earned the organization a commission.',
+                              type: 'integer',
+                            },
+                            signup_bonus_cents_earned: {
+                              description:
+                                'Signup bonuses earned from referred organizations that have connected a device, in cents.',
+                              type: 'integer',
+                            },
+                          },
+                          required: [
+                            'paying_referral_count',
+                            'signup_bonus_cents_earned',
+                            'commission_cents_earned',
+                            'bill_credit_cents_received',
+                            'applied_to_bill_cents',
+                            'paid_out_cents',
+                            'cash_out_requested_cents',
+                            'available_cash_out_cents',
+                            'available_bill_credit_cents',
+                          ],
+                          type: 'object',
+                        },
                         is_available: {
                           description:
                             'Whether the referral program is available to the organization.',
                           type: 'boolean',
+                        },
+                        recent_referrals: {
+                          description:
+                            'The 20 most recent referrals, newest first.',
+                          items: {
+                            properties: {
+                              earned_cents: {
+                                description:
+                                  'Rewards earned from this referral, in cents.',
+                                type: 'integer',
+                              },
+                              referred_at: {
+                                description:
+                                  'Date and time at which the referred organization signed up.',
+                                format: 'date-time',
+                                type: 'string',
+                              },
+                              referred_name: {
+                                description:
+                                  'How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown.',
+                                nullable: true,
+                                type: 'string',
+                              },
+                              status: {
+                                description:
+                                  'Whether the referred organization has signed up only, or has also paid Seam.',
+                                enum: ['signed_up', 'paying'],
+                                type: 'string',
+                              },
+                            },
+                            required: [
+                              'referred_at',
+                              'referred_name',
+                              'status',
+                              'earned_cents',
+                            ],
+                            type: 'object',
+                          },
+                          type: 'array',
                         },
                         referral_code: {
                           description:
@@ -70103,11 +70439,64 @@ const openapi: OpenAPISpec = {
                             "Number of signups that used the organization's referral code.",
                           type: 'integer',
                         },
+                        terms: {
+                          description: 'The terms of the referral program.',
+                          properties: {
+                            commission_duration_months: {
+                              description:
+                                'Number of months after the referred signup during which paid invoices earn a commission.',
+                              type: 'integer',
+                            },
+                            commission_rate_percent: {
+                              description:
+                                'Percentage of each invoice amount that a referred organization pays Seam that the referring organization earns.',
+                              type: 'integer',
+                            },
+                            minimum_cash_out_cents: {
+                              description:
+                                'Smallest commission balance, in cents, that can be cashed out.',
+                              type: 'integer',
+                            },
+                            referee_credit_back_duration_months: {
+                              description:
+                                'Number of months after the referred signup during which paid invoices earn the referred organization bill credit back.',
+                              type: 'integer',
+                            },
+                            referee_credit_back_rate_percent: {
+                              description:
+                                'Percentage of each invoice amount that a referred organization pays Seam that it receives back as bill credit. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                            referee_signup_bonus_cents: {
+                              description:
+                                'Bill credit, in cents, that a referred organization receives for signing up. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                            referrer_signup_bonus_cents: {
+                              description:
+                                'Bill credit, in cents, that the referring organization earns for each referred organization once it has connected its first device in a production workspace. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                          },
+                          required: [
+                            'referrer_signup_bonus_cents',
+                            'referee_signup_bonus_cents',
+                            'commission_rate_percent',
+                            'commission_duration_months',
+                            'referee_credit_back_rate_percent',
+                            'referee_credit_back_duration_months',
+                            'minimum_cash_out_cents',
+                          ],
+                          type: 'object',
+                        },
                       },
                       required: [
                         'is_available',
                         'referral_code',
                         'referred_signup_count',
+                        'terms',
+                        'earnings',
+                        'recent_referrals',
                       ],
                       type: 'object',
                     },
@@ -70133,10 +70522,244 @@ const openapi: OpenAPISpec = {
         'x-undocumented': 'Internal endpoint for Console',
       },
     },
+    '/seam/console/v1/referrals/commission/apply_to_bill': {
+      post: {
+        description:
+          "Chooses to apply the organization's pending referral commissions to its Seam bill instead of cashing them out, and returns the referral program. The choice cannot be undone and covers only the commission available at that moment. Succeeds with no change when there are no pending commissions. Fails if the organization's referral code was deactivated, or if the organization cannot receive bill credit because it is not on credit billing with a Stripe customer.",
+        operationId: 'seamConsoleV1ReferralsCommissionApplyToBillPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  organization_id: { format: 'uuid', type: 'string' },
+                },
+                required: ['organization_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    ok: { type: 'boolean' },
+                    referral_program: {
+                      properties: {
+                        earnings: {
+                          description:
+                            'What the organization has earned from referrals.',
+                          properties: {
+                            applied_to_bill_cents: {
+                              description:
+                                'Rewards that have been applied to the Seam bill, in cents.',
+                              type: 'integer',
+                            },
+                            available_bill_credit_cents: {
+                              description:
+                                'Signup bonuses, credit back on paid invoices, and commissions chosen for the bill, that are waiting to be applied to the Seam bill, in cents.',
+                              type: 'integer',
+                            },
+                            available_cash_out_cents: {
+                              description:
+                                'Pending commissions that can be cashed out now, in cents.',
+                              type: 'integer',
+                            },
+                            bill_credit_cents_received: {
+                              description:
+                                'Bill credit, in cents, that the organization received for signing up through a referral, including the share of its paid invoices credited back.',
+                              type: 'integer',
+                            },
+                            cash_out_requested_cents: {
+                              description:
+                                'Commissions in cash-out requests that are still open, in cents.',
+                              type: 'integer',
+                            },
+                            commission_cents_earned: {
+                              description:
+                                "Commissions earned on referred organizations' paid invoices, in cents.",
+                              type: 'integer',
+                            },
+                            paid_out_cents: {
+                              description:
+                                'Rewards that have been paid out in cash, in cents.',
+                              type: 'integer',
+                            },
+                            paying_referral_count: {
+                              description:
+                                'Number of referred organizations that have earned the organization a commission.',
+                              type: 'integer',
+                            },
+                            signup_bonus_cents_earned: {
+                              description:
+                                'Signup bonuses earned from referred organizations that have connected a device, in cents.',
+                              type: 'integer',
+                            },
+                          },
+                          required: [
+                            'paying_referral_count',
+                            'signup_bonus_cents_earned',
+                            'commission_cents_earned',
+                            'bill_credit_cents_received',
+                            'applied_to_bill_cents',
+                            'paid_out_cents',
+                            'cash_out_requested_cents',
+                            'available_cash_out_cents',
+                            'available_bill_credit_cents',
+                          ],
+                          type: 'object',
+                        },
+                        is_available: {
+                          description:
+                            'Whether the referral program is available to the organization.',
+                          type: 'boolean',
+                        },
+                        recent_referrals: {
+                          description:
+                            'The 20 most recent referrals, newest first.',
+                          items: {
+                            properties: {
+                              earned_cents: {
+                                description:
+                                  'Rewards earned from this referral, in cents.',
+                                type: 'integer',
+                              },
+                              referred_at: {
+                                description:
+                                  'Date and time at which the referred organization signed up.',
+                                format: 'date-time',
+                                type: 'string',
+                              },
+                              referred_name: {
+                                description:
+                                  'How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown.',
+                                nullable: true,
+                                type: 'string',
+                              },
+                              status: {
+                                description:
+                                  'Whether the referred organization has signed up only, or has also paid Seam.',
+                                enum: ['signed_up', 'paying'],
+                                type: 'string',
+                              },
+                            },
+                            required: [
+                              'referred_at',
+                              'referred_name',
+                              'status',
+                              'earned_cents',
+                            ],
+                            type: 'object',
+                          },
+                          type: 'array',
+                        },
+                        referral_code: {
+                          description:
+                            "The organization's referral code, or null if it has none yet.",
+                          nullable: true,
+                          type: 'string',
+                        },
+                        referred_signup_count: {
+                          description:
+                            "Number of signups that used the organization's referral code.",
+                          type: 'integer',
+                        },
+                        terms: {
+                          description: 'The terms of the referral program.',
+                          properties: {
+                            commission_duration_months: {
+                              description:
+                                'Number of months after the referred signup during which paid invoices earn a commission.',
+                              type: 'integer',
+                            },
+                            commission_rate_percent: {
+                              description:
+                                'Percentage of each invoice amount that a referred organization pays Seam that the referring organization earns.',
+                              type: 'integer',
+                            },
+                            minimum_cash_out_cents: {
+                              description:
+                                'Smallest commission balance, in cents, that can be cashed out.',
+                              type: 'integer',
+                            },
+                            referee_credit_back_duration_months: {
+                              description:
+                                'Number of months after the referred signup during which paid invoices earn the referred organization bill credit back.',
+                              type: 'integer',
+                            },
+                            referee_credit_back_rate_percent: {
+                              description:
+                                'Percentage of each invoice amount that a referred organization pays Seam that it receives back as bill credit. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                            referee_signup_bonus_cents: {
+                              description:
+                                'Bill credit, in cents, that a referred organization receives for signing up. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                            referrer_signup_bonus_cents: {
+                              description:
+                                'Bill credit, in cents, that the referring organization earns for each referred organization once it has connected its first device in a production workspace. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                          },
+                          required: [
+                            'referrer_signup_bonus_cents',
+                            'referee_signup_bonus_cents',
+                            'commission_rate_percent',
+                            'commission_duration_months',
+                            'referee_credit_back_rate_percent',
+                            'referee_credit_back_duration_months',
+                            'minimum_cash_out_cents',
+                          ],
+                          type: 'object',
+                        },
+                      },
+                      required: [
+                        'is_available',
+                        'referral_code',
+                        'referred_signup_count',
+                        'terms',
+                        'earnings',
+                        'recent_referrals',
+                      ],
+                      type: 'object',
+                    },
+                  },
+                  required: ['referral_program', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [{ console_session_without_workspace: [] }],
+        summary: '/seam/console/v1/referrals/commission/apply_to_bill',
+        tags: [],
+        'x-fern-sdk-group-name': [
+          'seam',
+          'console',
+          'v1',
+          'referrals',
+          'commission',
+        ],
+        'x-fern-sdk-method-name': 'apply_to_bill',
+        'x-fern-sdk-return-value': 'referral_program',
+        'x-response-key': 'referral_program',
+        'x-title': 'Apply Referral Commissions to the Bill',
+        'x-undocumented': 'Internal endpoint for Console',
+      },
+    },
     '/seam/console/v1/referrals/get': {
       get: {
         description:
-          'Returns whether the referral program is available to the organization, its referral code if it has one, and how many signups used that code.',
+          'Returns whether the referral program is available to the organization, its referral code if it has one, how many signups used that code, the program terms, what the organization has earned, and its most recent referrals.',
         operationId: 'seamConsoleV1ReferralsGetGet',
         parameters: [
           {
@@ -70155,10 +70778,112 @@ const openapi: OpenAPISpec = {
                     ok: { type: 'boolean' },
                     referral_program: {
                       properties: {
+                        earnings: {
+                          description:
+                            'What the organization has earned from referrals.',
+                          properties: {
+                            applied_to_bill_cents: {
+                              description:
+                                'Rewards that have been applied to the Seam bill, in cents.',
+                              type: 'integer',
+                            },
+                            available_bill_credit_cents: {
+                              description:
+                                'Signup bonuses, credit back on paid invoices, and commissions chosen for the bill, that are waiting to be applied to the Seam bill, in cents.',
+                              type: 'integer',
+                            },
+                            available_cash_out_cents: {
+                              description:
+                                'Pending commissions that can be cashed out now, in cents.',
+                              type: 'integer',
+                            },
+                            bill_credit_cents_received: {
+                              description:
+                                'Bill credit, in cents, that the organization received for signing up through a referral, including the share of its paid invoices credited back.',
+                              type: 'integer',
+                            },
+                            cash_out_requested_cents: {
+                              description:
+                                'Commissions in cash-out requests that are still open, in cents.',
+                              type: 'integer',
+                            },
+                            commission_cents_earned: {
+                              description:
+                                "Commissions earned on referred organizations' paid invoices, in cents.",
+                              type: 'integer',
+                            },
+                            paid_out_cents: {
+                              description:
+                                'Rewards that have been paid out in cash, in cents.',
+                              type: 'integer',
+                            },
+                            paying_referral_count: {
+                              description:
+                                'Number of referred organizations that have earned the organization a commission.',
+                              type: 'integer',
+                            },
+                            signup_bonus_cents_earned: {
+                              description:
+                                'Signup bonuses earned from referred organizations that have connected a device, in cents.',
+                              type: 'integer',
+                            },
+                          },
+                          required: [
+                            'paying_referral_count',
+                            'signup_bonus_cents_earned',
+                            'commission_cents_earned',
+                            'bill_credit_cents_received',
+                            'applied_to_bill_cents',
+                            'paid_out_cents',
+                            'cash_out_requested_cents',
+                            'available_cash_out_cents',
+                            'available_bill_credit_cents',
+                          ],
+                          type: 'object',
+                        },
                         is_available: {
                           description:
                             'Whether the referral program is available to the organization.',
                           type: 'boolean',
+                        },
+                        recent_referrals: {
+                          description:
+                            'The 20 most recent referrals, newest first.',
+                          items: {
+                            properties: {
+                              earned_cents: {
+                                description:
+                                  'Rewards earned from this referral, in cents.',
+                                type: 'integer',
+                              },
+                              referred_at: {
+                                description:
+                                  'Date and time at which the referred organization signed up.',
+                                format: 'date-time',
+                                type: 'string',
+                              },
+                              referred_name: {
+                                description:
+                                  'How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown.',
+                                nullable: true,
+                                type: 'string',
+                              },
+                              status: {
+                                description:
+                                  'Whether the referred organization has signed up only, or has also paid Seam.',
+                                enum: ['signed_up', 'paying'],
+                                type: 'string',
+                              },
+                            },
+                            required: [
+                              'referred_at',
+                              'referred_name',
+                              'status',
+                              'earned_cents',
+                            ],
+                            type: 'object',
+                          },
+                          type: 'array',
                         },
                         referral_code: {
                           description:
@@ -70171,11 +70896,64 @@ const openapi: OpenAPISpec = {
                             "Number of signups that used the organization's referral code.",
                           type: 'integer',
                         },
+                        terms: {
+                          description: 'The terms of the referral program.',
+                          properties: {
+                            commission_duration_months: {
+                              description:
+                                'Number of months after the referred signup during which paid invoices earn a commission.',
+                              type: 'integer',
+                            },
+                            commission_rate_percent: {
+                              description:
+                                'Percentage of each invoice amount that a referred organization pays Seam that the referring organization earns.',
+                              type: 'integer',
+                            },
+                            minimum_cash_out_cents: {
+                              description:
+                                'Smallest commission balance, in cents, that can be cashed out.',
+                              type: 'integer',
+                            },
+                            referee_credit_back_duration_months: {
+                              description:
+                                'Number of months after the referred signup during which paid invoices earn the referred organization bill credit back.',
+                              type: 'integer',
+                            },
+                            referee_credit_back_rate_percent: {
+                              description:
+                                'Percentage of each invoice amount that a referred organization pays Seam that it receives back as bill credit. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                            referee_signup_bonus_cents: {
+                              description:
+                                'Bill credit, in cents, that a referred organization receives for signing up. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                            referrer_signup_bonus_cents: {
+                              description:
+                                'Bill credit, in cents, that the referring organization earns for each referred organization once it has connected its first device in a production workspace. Usable against the Seam bill only.',
+                              type: 'integer',
+                            },
+                          },
+                          required: [
+                            'referrer_signup_bonus_cents',
+                            'referee_signup_bonus_cents',
+                            'commission_rate_percent',
+                            'commission_duration_months',
+                            'referee_credit_back_rate_percent',
+                            'referee_credit_back_duration_months',
+                            'minimum_cash_out_cents',
+                          ],
+                          type: 'object',
+                        },
                       },
                       required: [
                         'is_available',
                         'referral_code',
                         'referred_signup_count',
+                        'terms',
+                        'earnings',
+                        'recent_referrals',
                       ],
                       type: 'object',
                     },
