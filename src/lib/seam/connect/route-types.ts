@@ -76445,41 +76445,6 @@ export type Routes = {
                       [x: string]: string | boolean
                     }
                   | undefined
-                event_type: 'pool.temperature_changed'
-                /** Water temperature, in °C, reported by the affected pool or spa. */
-                temperature_celsius: number
-                /** Water temperature, in °F, reported by the affected pool or spa. */
-                temperature_fahrenheit: number
-              }
-            | {
-                /** ID of the event. */
-                event_id: string
-                /** ID of the workspace associated with the event. */
-                workspace_id: string
-                /** Date and time at which the event was created. */
-                created_at: string
-                /** Date and time at which the event occurred. */
-                occurred_at: string
-                /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
-                event_description: string
-                /** ID of the affected device. */
-                device_id: string
-                /** ID of the connected account associated with the event. */
-                connected_account_id: string
-                /** The customer key associated with the device, if any. */
-                customer_key?: string | undefined
-                /** Custom metadata of the device, present when device_id is provided. */
-                device_custom_metadata?:
-                  | {
-                      [x: string]: string | boolean
-                    }
-                  | undefined
-                /** Custom metadata of the connected account, present when connected_account_id is provided. */
-                connected_account_custom_metadata?:
-                  | {
-                      [x: string]: string | boolean
-                    }
-                  | undefined
                 event_type: 'pool.temperature_reached_set_point'
                 /** Water temperature, in °C, reported by the affected pool or spa. */
                 temperature_celsius: number
@@ -76889,7 +76854,6 @@ export type Routes = {
             | 'thermostat.temperature_threshold_no_longer_exceeded'
             | 'thermostat.temperature_reached_set_point'
             | 'thermostat.temperature_changed'
-            | 'pool.temperature_changed'
             | 'pool.temperature_reached_set_point'
             | 'pool.manually_adjusted'
             | 'device.name_changed'
@@ -77016,7 +76980,6 @@ export type Routes = {
             | 'thermostat.temperature_threshold_no_longer_exceeded'
             | 'thermostat.temperature_reached_set_point'
             | 'thermostat.temperature_changed'
-            | 'pool.temperature_changed'
             | 'pool.temperature_reached_set_point'
             | 'pool.manually_adjusted'
             | 'device.name_changed'
@@ -81050,41 +81013,6 @@ export type Routes = {
             /** Temperature, in °C, reported by the affected thermostat. */
             temperature_celsius: number
             /** Temperature, in °F, reported by the affected thermostat. */
-            temperature_fahrenheit: number
-          }
-        | {
-            /** ID of the event. */
-            event_id: string
-            /** ID of the workspace associated with the event. */
-            workspace_id: string
-            /** Date and time at which the event was created. */
-            created_at: string
-            /** Date and time at which the event occurred. */
-            occurred_at: string
-            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
-            event_description: string
-            /** ID of the affected device. */
-            device_id: string
-            /** ID of the connected account associated with the event. */
-            connected_account_id: string
-            /** The customer key associated with the device, if any. */
-            customer_key?: string | undefined
-            /** Custom metadata of the device, present when device_id is provided. */
-            device_custom_metadata?:
-              | {
-                  [x: string]: string | boolean
-                }
-              | undefined
-            /** Custom metadata of the connected account, present when connected_account_id is provided. */
-            connected_account_custom_metadata?:
-              | {
-                  [x: string]: string | boolean
-                }
-              | undefined
-            event_type: 'pool.temperature_changed'
-            /** Water temperature, in °C, reported by the affected pool or spa. */
-            temperature_celsius: number
-            /** Water temperature, in °F, reported by the affected pool or spa. */
             temperature_fahrenheit: number
           }
         | {
@@ -138567,7 +138495,6 @@ export type Routes = {
             | 'thermostat.temperature_threshold_no_longer_exceeded'
             | 'thermostat.temperature_reached_set_point'
             | 'thermostat.temperature_changed'
-            | 'pool.temperature_changed'
             | 'pool.temperature_reached_set_point'
             | 'pool.manually_adjusted'
             | 'device.name_changed'
@@ -138694,7 +138621,6 @@ export type Routes = {
             | 'thermostat.temperature_threshold_no_longer_exceeded'
             | 'thermostat.temperature_reached_set_point'
             | 'thermostat.temperature_changed'
-            | 'pool.temperature_changed'
             | 'pool.temperature_reached_set_point'
             | 'pool.manually_adjusted'
             | 'device.name_changed'
@@ -142729,41 +142655,6 @@ export type Routes = {
                   [x: string]: string | boolean
                 }
               | undefined
-            event_type: 'pool.temperature_changed'
-            /** Water temperature, in °C, reported by the affected pool or spa. */
-            temperature_celsius: number
-            /** Water temperature, in °F, reported by the affected pool or spa. */
-            temperature_fahrenheit: number
-          }
-        | {
-            /** ID of the event. */
-            event_id: string
-            /** ID of the workspace associated with the event. */
-            workspace_id: string
-            /** Date and time at which the event was created. */
-            created_at: string
-            /** Date and time at which the event occurred. */
-            occurred_at: string
-            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
-            event_description: string
-            /** ID of the affected device. */
-            device_id: string
-            /** ID of the connected account associated with the event. */
-            connected_account_id: string
-            /** The customer key associated with the device, if any. */
-            customer_key?: string | undefined
-            /** Custom metadata of the device, present when device_id is provided. */
-            device_custom_metadata?:
-              | {
-                  [x: string]: string | boolean
-                }
-              | undefined
-            /** Custom metadata of the connected account, present when connected_account_id is provided. */
-            connected_account_custom_metadata?:
-              | {
-                  [x: string]: string | boolean
-                }
-              | undefined
             event_type: 'pool.temperature_reached_set_point'
             /** Water temperature, in °C, reported by the affected pool or spa. */
             temperature_celsius: number
@@ -145753,7 +145644,6 @@ export type Routes = {
         | 'thermostat.temperature_threshold_no_longer_exceeded'
         | 'thermostat.temperature_reached_set_point'
         | 'thermostat.temperature_changed'
-        | 'pool.temperature_changed'
         | 'pool.temperature_reached_set_point'
         | 'pool.manually_adjusted'
         | 'device.name_changed'
@@ -145903,7 +145793,6 @@ export type Routes = {
         | 'thermostat.temperature_threshold_no_longer_exceeded'
         | 'thermostat.temperature_reached_set_point'
         | 'thermostat.temperature_changed'
-        | 'pool.temperature_changed'
         | 'pool.temperature_reached_set_point'
         | 'pool.manually_adjusted'
         | 'device.name_changed'
@@ -149911,41 +149800,6 @@ export type Routes = {
             /** Temperature, in °C, reported by the affected thermostat. */
             temperature_celsius: number
             /** Temperature, in °F, reported by the affected thermostat. */
-            temperature_fahrenheit: number
-          }
-        | {
-            /** ID of the event. */
-            event_id: string
-            /** ID of the workspace associated with the event. */
-            workspace_id: string
-            /** Date and time at which the event was created. */
-            created_at: string
-            /** Date and time at which the event occurred. */
-            occurred_at: string
-            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
-            event_description: string
-            /** ID of the affected device. */
-            device_id: string
-            /** ID of the connected account associated with the event. */
-            connected_account_id: string
-            /** The customer key associated with the device, if any. */
-            customer_key?: string | undefined
-            /** Custom metadata of the device, present when device_id is provided. */
-            device_custom_metadata?:
-              | {
-                  [x: string]: string | boolean
-                }
-              | undefined
-            /** Custom metadata of the connected account, present when connected_account_id is provided. */
-            connected_account_custom_metadata?:
-              | {
-                  [x: string]: string | boolean
-                }
-              | undefined
-            event_type: 'pool.temperature_changed'
-            /** Water temperature, in °C, reported by the affected pool or spa. */
-            temperature_celsius: number
-            /** Water temperature, in °F, reported by the affected pool or spa. */
             temperature_fahrenheit: number
           }
         | {
@@ -238897,41 +238751,6 @@ export type Routes = {
                   /** Temperature, in °C, reported by the affected thermostat. */
                   temperature_celsius: number
                   /** Temperature, in °F, reported by the affected thermostat. */
-                  temperature_fahrenheit: number
-                }
-              | {
-                  /** ID of the event. */
-                  event_id: string
-                  /** ID of the workspace associated with the event. */
-                  workspace_id: string
-                  /** Date and time at which the event was created. */
-                  created_at: string
-                  /** Date and time at which the event occurred. */
-                  occurred_at: string
-                  /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
-                  event_description: string
-                  /** ID of the affected device. */
-                  device_id: string
-                  /** ID of the connected account associated with the event. */
-                  connected_account_id: string
-                  /** The customer key associated with the device, if any. */
-                  customer_key?: string | undefined
-                  /** Custom metadata of the device, present when device_id is provided. */
-                  device_custom_metadata?:
-                    | {
-                        [x: string]: string | boolean
-                      }
-                    | undefined
-                  /** Custom metadata of the connected account, present when connected_account_id is provided. */
-                  connected_account_custom_metadata?:
-                    | {
-                        [x: string]: string | boolean
-                      }
-                    | undefined
-                  event_type: 'pool.temperature_changed'
-                  /** Water temperature, in °C, reported by the affected pool or spa. */
-                  temperature_celsius: number
-                  /** Water temperature, in °F, reported by the affected pool or spa. */
                   temperature_fahrenheit: number
                 }
               | {
