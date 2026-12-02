@@ -48999,6 +48999,7 @@ const openapi: OpenAPISpec = {
                         description:
                           'Set of IDs of the [entrances](https://www.seam.co/docs/api/acs/systems/list) to which access is being granted.',
                         items: { format: 'uuid', type: 'string' },
+                        maxItems: 500,
                         type: 'array',
                       },
                       customization_profile_id: {
@@ -49012,6 +49013,7 @@ const openapi: OpenAPISpec = {
                         description:
                           'Set of IDs of the [devices](https://www.seam.co/docs/api/devices/list) to which access is being granted.',
                         items: { format: 'uuid', type: 'string' },
+                        maxItems: 500,
                         type: 'array',
                       },
                       ends_at: {
@@ -49028,6 +49030,7 @@ const openapi: OpenAPISpec = {
                             default: [],
                             deprecated: true,
                             items: { format: 'uuid', type: 'string' },
+                            maxItems: 500,
                             type: 'array',
                             'x-deprecated':
                               'Use `acs_entrance_ids` at the top level.',
@@ -49037,6 +49040,7 @@ const openapi: OpenAPISpec = {
                             default: [],
                             deprecated: true,
                             items: { format: 'uuid', type: 'string' },
+                            maxItems: 500,
                             type: 'array',
                             'x-deprecated':
                               'Use `device_ids` at the top level.',
@@ -49055,6 +49059,7 @@ const openapi: OpenAPISpec = {
                       location_ids: {
                         deprecated: true,
                         items: { format: 'uuid', type: 'string' },
+                        maxItems: 500,
                         type: 'array',
                         'x-deprecated': 'Use `space_ids`.',
                         'x-end-of-life': '2026-11-09',
@@ -49102,12 +49107,14 @@ const openapi: OpenAPISpec = {
                         description:
                           'Set of IDs of existing spaces to which access is being granted.',
                         items: { format: 'uuid', type: 'string' },
+                        maxItems: 500,
                         type: 'array',
                       },
                       space_keys: {
                         description:
                           'Set of keys of existing spaces to which access is being granted.',
                         items: { minLength: 1, type: 'string' },
+                        maxItems: 500,
                         type: 'array',
                       },
                       starts_at: {
