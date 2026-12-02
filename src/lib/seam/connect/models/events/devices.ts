@@ -924,30 +924,6 @@ export const temperature_changed_event = device_event.extend({
 
 export type TemperatureChangedEvent = z.infer<typeof temperature_changed_event>
 
-export const pool_temperature_changed_event = device_event.extend({
-  event_type: z.literal('pool.temperature_changed'),
-  temperature_celsius: z
-    .number()
-    .describe(
-      'Water temperature, in °C, reported by the affected pool or spa.',
-    ),
-  temperature_fahrenheit: z
-    .number()
-    .describe(
-      'Water temperature, in °F, reported by the affected pool or spa.',
-    ),
-}).describe(`
-  ---
-  route_path: /pools
-  undocumented: Unreleased.
-  ---
-  The water temperature of a pool or spa changed by at least 1 °C. Seam reports water temperature only while the water is circulating.
-`)
-
-export type PoolTemperatureChangedEvent = z.infer<
-  typeof pool_temperature_changed_event
->
-
 export const pool_temperature_reached_set_point_event = device_event.extend({
   event_type: z.literal('pool.temperature_reached_set_point'),
   temperature_celsius: z
@@ -975,7 +951,7 @@ export const pool_temperature_reached_set_point_event = device_event.extend({
   route_path: /pools
   undocumented: Unreleased.
   ---
-  A heated pool or spa reached its heating set point: heating is on and the water temperature is within 1 °C of the set point or above it. Fires again only after the water falls more than 1 °C below the set point or heating is turned off.
+  A heated pool or spa reached its heating set point: heating is on and the water temperature is within 1 °C of the set point or above it. Fires once per heating set point. It fires again only after heating is turned off and on again, or the heating set point changes.
 `)
 
 export type PoolTemperatureReachedSetPointEvent = z.infer<
@@ -1136,7 +1112,6 @@ export const device_events = [
   temperature_threshold_no_longer_exceeded_event,
   temperature_reached_set_point_event,
   temperature_changed_event,
-  pool_temperature_changed_event,
   pool_temperature_reached_set_point_event,
   pool_manually_adjusted_event,
   device_name_changed_event,
