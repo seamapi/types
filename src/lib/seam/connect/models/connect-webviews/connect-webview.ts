@@ -3,6 +3,7 @@ import * as z from 'zod/v3'
 import { custom_metadata } from '../custom-metadata.js'
 import { datetime } from '../datetime.js'
 import { provider_capability } from '../provider-capability.js'
+import { ui_locale } from '../ui-locale.js'
 
 export const connect_webview_device_selection_mode = z.enum([
   'none',
@@ -121,6 +122,18 @@ export const connect_webview = z.object({
     .string()
     .optional()
     .describe('The customer key associated with this webview, if any.'),
+  customization_profile_id: z.string().uuid().nullable().describe(`
+    ---
+    undocumented: Applies to Connect Webview v2, which is unreleased, as are customization profiles.
+    ---
+    ID of the customization profile the Connect Webview was created with, if any. Only Connect Webview v2 uses it.
+  `),
+  locale: ui_locale.nullable().describe(`
+    ---
+    undocumented: Applies to Connect Webview v2, which is unreleased.
+    ---
+    Language the Connect Webview was created to display, if any. When \`null\`, it follows the user's browser language.
+  `),
 }).describe(`
   ---
   route_path: /connect_webviews

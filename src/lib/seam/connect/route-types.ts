@@ -60954,6 +60954,23 @@ export type Routes = {
             [x: string]: string | boolean | null
           }
         | undefined
+      /** ID of the customization profile whose theme, logo and message overrides Connect Webview v2 uses: a workspace-level profile, or one owned by the Connect Webview's customer. Defaults to the customer's customization profile, then to the workspace's default profile. */
+      customization_profile_id?: string | undefined
+      /** Language for the Connect Webview. Defaults to the user's browser language, or English when the browser's language isn't supported. */
+      locale?:
+        | (
+            | 'en-US'
+            | 'pt-PT'
+            | 'fr-FR'
+            | 'it-IT'
+            | 'es-ES'
+            | 'de-DE'
+            | 'nl-NL'
+            | 'el-GR'
+            | 'pl-PL'
+            | 'ru-RU'
+          )
+        | undefined
       /** Indicates whether newly-added devices should appear as [managed devices](https://www.seam.co/docs/core-concepts/devices/managed-and-unmanaged-devices). See also: [Customize the Behavior Settings of Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews). */
       automatically_manage_new_devices?: boolean | undefined
       /** Indicates whether Seam should finish syncing all devices in a newly-connected account before completing the associated Connect Webview. See also: [Customize the Behavior Settings of Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews). */
@@ -61042,6 +61059,23 @@ export type Routes = {
         selected_provider: string | null
         /** The customer key associated with this webview, if any. */
         customer_key?: string | undefined
+        /** ID of the customization profile the Connect Webview was created with, if any. Only Connect Webview v2 uses it. */
+        customization_profile_id: string | null
+        /** Language the Connect Webview was created to display, if any. When `null`, it follows the user's browser language. */
+        locale:
+          | (
+              | 'en-US'
+              | 'pt-PT'
+              | 'fr-FR'
+              | 'it-IT'
+              | 'es-ES'
+              | 'de-DE'
+              | 'nl-NL'
+              | 'el-GR'
+              | 'pl-PL'
+              | 'ru-RU'
+            )
+          | null
       }
     }
     maxDuration: undefined
@@ -61136,6 +61170,23 @@ export type Routes = {
         selected_provider: string | null
         /** The customer key associated with this webview, if any. */
         customer_key?: string | undefined
+        /** ID of the customization profile the Connect Webview was created with, if any. Only Connect Webview v2 uses it. */
+        customization_profile_id: string | null
+        /** Language the Connect Webview was created to display, if any. When `null`, it follows the user's browser language. */
+        locale:
+          | (
+              | 'en-US'
+              | 'pt-PT'
+              | 'fr-FR'
+              | 'it-IT'
+              | 'es-ES'
+              | 'de-DE'
+              | 'nl-NL'
+              | 'el-GR'
+              | 'pl-PL'
+              | 'ru-RU'
+            )
+          | null
       }
     }
     maxDuration: undefined
@@ -61220,6 +61271,23 @@ export type Routes = {
         selected_provider: string | null
         /** The customer key associated with this webview, if any. */
         customer_key?: string | undefined
+        /** ID of the customization profile the Connect Webview was created with, if any. Only Connect Webview v2 uses it. */
+        customization_profile_id: string | null
+        /** Language the Connect Webview was created to display, if any. When `null`, it follows the user's browser language. */
+        locale:
+          | (
+              | 'en-US'
+              | 'pt-PT'
+              | 'fr-FR'
+              | 'it-IT'
+              | 'es-ES'
+              | 'de-DE'
+              | 'nl-NL'
+              | 'el-GR'
+              | 'pl-PL'
+              | 'ru-RU'
+            )
+          | null
       }[]
       /** Information about the current page of results. */
       pagination: {
@@ -132361,6 +132429,83 @@ export type Routes = {
                     unlock_end?: string | undefined
                     /** Icon color on the unlock button. */
                     unlock_foreground?: string | undefined
+                  }
+                | undefined
+            }
+          | undefined
+        /** Theme for Connect Webview v2, for webviews created with this profile or for customers that use it. The original Connect Webview ignores it. */
+        connect_webview_theme?:
+          | {
+              /** Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`. */
+              mode?: ('light' | 'dark' | 'system') | undefined
+              /** Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`. */
+              radius?: string | undefined
+              /** Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font. */
+              font_family?: string | undefined
+              /** Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default. */
+              light?:
+                | {
+                    /** Page background. */
+                    background?: string | undefined
+                    /** Default text color. */
+                    foreground?: string | undefined
+                    /** Background of cards, such as brand and device rows. */
+                    card?: string | undefined
+                    /** Subtle backgrounds, such as notices and empty states. */
+                    muted?: string | undefined
+                    /** Secondary text. */
+                    muted_foreground?: string | undefined
+                    /** Borders and dividers. */
+                    border?: string | undefined
+                    /** Input borders. */
+                    input?: string | undefined
+                    /** Primary buttons and highlights. */
+                    primary?: string | undefined
+                    /** Text color on `primary`. */
+                    primary_foreground?: string | undefined
+                    /** Secondary buttons. */
+                    secondary?: string | undefined
+                    /** Text color on `secondary`. */
+                    secondary_foreground?: string | undefined
+                    /** Errors. */
+                    destructive?: string | undefined
+                    /** Successful connections. */
+                    success?: string | undefined
+                    /** Focus rings. */
+                    ring?: string | undefined
+                  }
+                | undefined
+              /** Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`. */
+              dark?:
+                | {
+                    /** Page background. */
+                    background?: string | undefined
+                    /** Default text color. */
+                    foreground?: string | undefined
+                    /** Background of cards, such as brand and device rows. */
+                    card?: string | undefined
+                    /** Subtle backgrounds, such as notices and empty states. */
+                    muted?: string | undefined
+                    /** Secondary text. */
+                    muted_foreground?: string | undefined
+                    /** Borders and dividers. */
+                    border?: string | undefined
+                    /** Input borders. */
+                    input?: string | undefined
+                    /** Primary buttons and highlights. */
+                    primary?: string | undefined
+                    /** Text color on `primary`. */
+                    primary_foreground?: string | undefined
+                    /** Secondary buttons. */
+                    secondary?: string | undefined
+                    /** Text color on `secondary`. */
+                    secondary_foreground?: string | undefined
+                    /** Errors. */
+                    destructive?: string | undefined
+                    /** Successful connections. */
+                    success?: string | undefined
+                    /** Focus rings. */
+                    ring?: string | undefined
                   }
                 | undefined
             }
@@ -225085,6 +225230,82 @@ export type Routes = {
               | undefined
           }
         | undefined
+      connect_webview_theme?:
+        | {
+            /** Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`. */
+            mode?: ('light' | 'dark' | 'system') | undefined
+            /** Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`. */
+            radius?: string | undefined
+            /** Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font. */
+            font_family?: string | undefined
+            /** Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default. */
+            light?:
+              | {
+                  /** Page background. */
+                  background?: string | undefined
+                  /** Default text color. */
+                  foreground?: string | undefined
+                  /** Background of cards, such as brand and device rows. */
+                  card?: string | undefined
+                  /** Subtle backgrounds, such as notices and empty states. */
+                  muted?: string | undefined
+                  /** Secondary text. */
+                  muted_foreground?: string | undefined
+                  /** Borders and dividers. */
+                  border?: string | undefined
+                  /** Input borders. */
+                  input?: string | undefined
+                  /** Primary buttons and highlights. */
+                  primary?: string | undefined
+                  /** Text color on `primary`. */
+                  primary_foreground?: string | undefined
+                  /** Secondary buttons. */
+                  secondary?: string | undefined
+                  /** Text color on `secondary`. */
+                  secondary_foreground?: string | undefined
+                  /** Errors. */
+                  destructive?: string | undefined
+                  /** Successful connections. */
+                  success?: string | undefined
+                  /** Focus rings. */
+                  ring?: string | undefined
+                }
+              | undefined
+            /** Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`. */
+            dark?:
+              | {
+                  /** Page background. */
+                  background?: string | undefined
+                  /** Default text color. */
+                  foreground?: string | undefined
+                  /** Background of cards, such as brand and device rows. */
+                  card?: string | undefined
+                  /** Subtle backgrounds, such as notices and empty states. */
+                  muted?: string | undefined
+                  /** Secondary text. */
+                  muted_foreground?: string | undefined
+                  /** Borders and dividers. */
+                  border?: string | undefined
+                  /** Input borders. */
+                  input?: string | undefined
+                  /** Primary buttons and highlights. */
+                  primary?: string | undefined
+                  /** Text color on `primary`. */
+                  primary_foreground?: string | undefined
+                  /** Secondary buttons. */
+                  secondary?: string | undefined
+                  /** Text color on `secondary`. */
+                  secondary_foreground?: string | undefined
+                  /** Errors. */
+                  destructive?: string | undefined
+                  /** Successful connections. */
+                  success?: string | undefined
+                  /** Focus rings. */
+                  ring?: string | undefined
+                }
+              | undefined
+          }
+        | undefined
       message_overrides?:
         | {
             [x: string]: {
@@ -225361,6 +225582,83 @@ export type Routes = {
                     unlock_end?: string | undefined
                     /** Icon color on the unlock button. */
                     unlock_foreground?: string | undefined
+                  }
+                | undefined
+            }
+          | undefined
+        /** Theme for Connect Webview v2, for webviews created with this profile or for customers that use it. The original Connect Webview ignores it. */
+        connect_webview_theme?:
+          | {
+              /** Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`. */
+              mode?: ('light' | 'dark' | 'system') | undefined
+              /** Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`. */
+              radius?: string | undefined
+              /** Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font. */
+              font_family?: string | undefined
+              /** Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default. */
+              light?:
+                | {
+                    /** Page background. */
+                    background?: string | undefined
+                    /** Default text color. */
+                    foreground?: string | undefined
+                    /** Background of cards, such as brand and device rows. */
+                    card?: string | undefined
+                    /** Subtle backgrounds, such as notices and empty states. */
+                    muted?: string | undefined
+                    /** Secondary text. */
+                    muted_foreground?: string | undefined
+                    /** Borders and dividers. */
+                    border?: string | undefined
+                    /** Input borders. */
+                    input?: string | undefined
+                    /** Primary buttons and highlights. */
+                    primary?: string | undefined
+                    /** Text color on `primary`. */
+                    primary_foreground?: string | undefined
+                    /** Secondary buttons. */
+                    secondary?: string | undefined
+                    /** Text color on `secondary`. */
+                    secondary_foreground?: string | undefined
+                    /** Errors. */
+                    destructive?: string | undefined
+                    /** Successful connections. */
+                    success?: string | undefined
+                    /** Focus rings. */
+                    ring?: string | undefined
+                  }
+                | undefined
+              /** Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`. */
+              dark?:
+                | {
+                    /** Page background. */
+                    background?: string | undefined
+                    /** Default text color. */
+                    foreground?: string | undefined
+                    /** Background of cards, such as brand and device rows. */
+                    card?: string | undefined
+                    /** Subtle backgrounds, such as notices and empty states. */
+                    muted?: string | undefined
+                    /** Secondary text. */
+                    muted_foreground?: string | undefined
+                    /** Borders and dividers. */
+                    border?: string | undefined
+                    /** Input borders. */
+                    input?: string | undefined
+                    /** Primary buttons and highlights. */
+                    primary?: string | undefined
+                    /** Text color on `primary`. */
+                    primary_foreground?: string | undefined
+                    /** Secondary buttons. */
+                    secondary?: string | undefined
+                    /** Text color on `secondary`. */
+                    secondary_foreground?: string | undefined
+                    /** Errors. */
+                    destructive?: string | undefined
+                    /** Successful connections. */
+                    success?: string | undefined
+                    /** Focus rings. */
+                    ring?: string | undefined
                   }
                 | undefined
             }
@@ -225656,6 +225954,83 @@ export type Routes = {
                 | undefined
             }
           | undefined
+        /** Theme for Connect Webview v2, for webviews created with this profile or for customers that use it. The original Connect Webview ignores it. */
+        connect_webview_theme?:
+          | {
+              /** Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`. */
+              mode?: ('light' | 'dark' | 'system') | undefined
+              /** Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`. */
+              radius?: string | undefined
+              /** Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font. */
+              font_family?: string | undefined
+              /** Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default. */
+              light?:
+                | {
+                    /** Page background. */
+                    background?: string | undefined
+                    /** Default text color. */
+                    foreground?: string | undefined
+                    /** Background of cards, such as brand and device rows. */
+                    card?: string | undefined
+                    /** Subtle backgrounds, such as notices and empty states. */
+                    muted?: string | undefined
+                    /** Secondary text. */
+                    muted_foreground?: string | undefined
+                    /** Borders and dividers. */
+                    border?: string | undefined
+                    /** Input borders. */
+                    input?: string | undefined
+                    /** Primary buttons and highlights. */
+                    primary?: string | undefined
+                    /** Text color on `primary`. */
+                    primary_foreground?: string | undefined
+                    /** Secondary buttons. */
+                    secondary?: string | undefined
+                    /** Text color on `secondary`. */
+                    secondary_foreground?: string | undefined
+                    /** Errors. */
+                    destructive?: string | undefined
+                    /** Successful connections. */
+                    success?: string | undefined
+                    /** Focus rings. */
+                    ring?: string | undefined
+                  }
+                | undefined
+              /** Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`. */
+              dark?:
+                | {
+                    /** Page background. */
+                    background?: string | undefined
+                    /** Default text color. */
+                    foreground?: string | undefined
+                    /** Background of cards, such as brand and device rows. */
+                    card?: string | undefined
+                    /** Subtle backgrounds, such as notices and empty states. */
+                    muted?: string | undefined
+                    /** Secondary text. */
+                    muted_foreground?: string | undefined
+                    /** Borders and dividers. */
+                    border?: string | undefined
+                    /** Input borders. */
+                    input?: string | undefined
+                    /** Primary buttons and highlights. */
+                    primary?: string | undefined
+                    /** Text color on `primary`. */
+                    primary_foreground?: string | undefined
+                    /** Secondary buttons. */
+                    secondary?: string | undefined
+                    /** Text color on `secondary`. */
+                    secondary_foreground?: string | undefined
+                    /** Errors. */
+                    destructive?: string | undefined
+                    /** Successful connections. */
+                    success?: string | undefined
+                    /** Focus rings. */
+                    ring?: string | undefined
+                  }
+                | undefined
+            }
+          | undefined
         message_overrides?:
           | {
               [x: string]: {
@@ -225947,6 +226322,83 @@ export type Routes = {
                 | undefined
             }
           | undefined
+        /** Theme for Connect Webview v2, for webviews created with this profile or for customers that use it. The original Connect Webview ignores it. */
+        connect_webview_theme?:
+          | {
+              /** Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`. */
+              mode?: ('light' | 'dark' | 'system') | undefined
+              /** Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`. */
+              radius?: string | undefined
+              /** Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font. */
+              font_family?: string | undefined
+              /** Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default. */
+              light?:
+                | {
+                    /** Page background. */
+                    background?: string | undefined
+                    /** Default text color. */
+                    foreground?: string | undefined
+                    /** Background of cards, such as brand and device rows. */
+                    card?: string | undefined
+                    /** Subtle backgrounds, such as notices and empty states. */
+                    muted?: string | undefined
+                    /** Secondary text. */
+                    muted_foreground?: string | undefined
+                    /** Borders and dividers. */
+                    border?: string | undefined
+                    /** Input borders. */
+                    input?: string | undefined
+                    /** Primary buttons and highlights. */
+                    primary?: string | undefined
+                    /** Text color on `primary`. */
+                    primary_foreground?: string | undefined
+                    /** Secondary buttons. */
+                    secondary?: string | undefined
+                    /** Text color on `secondary`. */
+                    secondary_foreground?: string | undefined
+                    /** Errors. */
+                    destructive?: string | undefined
+                    /** Successful connections. */
+                    success?: string | undefined
+                    /** Focus rings. */
+                    ring?: string | undefined
+                  }
+                | undefined
+              /** Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`. */
+              dark?:
+                | {
+                    /** Page background. */
+                    background?: string | undefined
+                    /** Default text color. */
+                    foreground?: string | undefined
+                    /** Background of cards, such as brand and device rows. */
+                    card?: string | undefined
+                    /** Subtle backgrounds, such as notices and empty states. */
+                    muted?: string | undefined
+                    /** Secondary text. */
+                    muted_foreground?: string | undefined
+                    /** Borders and dividers. */
+                    border?: string | undefined
+                    /** Input borders. */
+                    input?: string | undefined
+                    /** Primary buttons and highlights. */
+                    primary?: string | undefined
+                    /** Text color on `primary`. */
+                    primary_foreground?: string | undefined
+                    /** Secondary buttons. */
+                    secondary?: string | undefined
+                    /** Text color on `secondary`. */
+                    secondary_foreground?: string | undefined
+                    /** Errors. */
+                    destructive?: string | undefined
+                    /** Successful connections. */
+                    success?: string | undefined
+                    /** Focus rings. */
+                    ring?: string | undefined
+                  }
+                | undefined
+            }
+          | undefined
         message_overrides?:
           | {
               [x: string]: {
@@ -226223,6 +226675,85 @@ export type Routes = {
                       unlock_end?: string | undefined
                       /** Icon color on the unlock button. */
                       unlock_foreground?: string | undefined
+                    }
+                  | undefined
+              }
+            | undefined
+          )
+        | null
+      connect_webview_theme?:
+        | (
+            | {
+                /** Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`. */
+                mode?: ('light' | 'dark' | 'system') | undefined
+                /** Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`. */
+                radius?: string | undefined
+                /** Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font. */
+                font_family?: string | undefined
+                /** Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default. */
+                light?:
+                  | {
+                      /** Page background. */
+                      background?: string | undefined
+                      /** Default text color. */
+                      foreground?: string | undefined
+                      /** Background of cards, such as brand and device rows. */
+                      card?: string | undefined
+                      /** Subtle backgrounds, such as notices and empty states. */
+                      muted?: string | undefined
+                      /** Secondary text. */
+                      muted_foreground?: string | undefined
+                      /** Borders and dividers. */
+                      border?: string | undefined
+                      /** Input borders. */
+                      input?: string | undefined
+                      /** Primary buttons and highlights. */
+                      primary?: string | undefined
+                      /** Text color on `primary`. */
+                      primary_foreground?: string | undefined
+                      /** Secondary buttons. */
+                      secondary?: string | undefined
+                      /** Text color on `secondary`. */
+                      secondary_foreground?: string | undefined
+                      /** Errors. */
+                      destructive?: string | undefined
+                      /** Successful connections. */
+                      success?: string | undefined
+                      /** Focus rings. */
+                      ring?: string | undefined
+                    }
+                  | undefined
+                /** Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`. */
+                dark?:
+                  | {
+                      /** Page background. */
+                      background?: string | undefined
+                      /** Default text color. */
+                      foreground?: string | undefined
+                      /** Background of cards, such as brand and device rows. */
+                      card?: string | undefined
+                      /** Subtle backgrounds, such as notices and empty states. */
+                      muted?: string | undefined
+                      /** Secondary text. */
+                      muted_foreground?: string | undefined
+                      /** Borders and dividers. */
+                      border?: string | undefined
+                      /** Input borders. */
+                      input?: string | undefined
+                      /** Primary buttons and highlights. */
+                      primary?: string | undefined
+                      /** Text color on `primary`. */
+                      primary_foreground?: string | undefined
+                      /** Secondary buttons. */
+                      secondary?: string | undefined
+                      /** Text color on `secondary`. */
+                      secondary_foreground?: string | undefined
+                      /** Errors. */
+                      destructive?: string | undefined
+                      /** Successful connections. */
+                      success?: string | undefined
+                      /** Focus rings. */
+                      ring?: string | undefined
                     }
                   | undefined
               }
@@ -234466,6 +234997,23 @@ export type Routes = {
               selected_provider: string | null
               /** The customer key associated with this webview, if any. */
               customer_key?: string | undefined
+              /** ID of the customization profile the Connect Webview was created with, if any. Only Connect Webview v2 uses it. */
+              customization_profile_id: string | null
+              /** Language the Connect Webview was created to display, if any. When `null`, it follows the user's browser language. */
+              locale:
+                | (
+                    | 'en-US'
+                    | 'pt-PT'
+                    | 'fr-FR'
+                    | 'it-IT'
+                    | 'es-ES'
+                    | 'de-DE'
+                    | 'nl-NL'
+                    | 'el-GR'
+                    | 'pl-PL'
+                    | 'ru-RU'
+                  )
+                | null
             }[]
           | undefined
         spaces?:
@@ -241292,6 +241840,83 @@ export type Routes = {
                           unlock_end?: string | undefined
                           /** Icon color on the unlock button. */
                           unlock_foreground?: string | undefined
+                        }
+                      | undefined
+                  }
+                | undefined
+              /** Theme for Connect Webview v2, for webviews created with this profile or for customers that use it. The original Connect Webview ignores it. */
+              connect_webview_theme?:
+                | {
+                    /** Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`. */
+                    mode?: ('light' | 'dark' | 'system') | undefined
+                    /** Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`. */
+                    radius?: string | undefined
+                    /** Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font. */
+                    font_family?: string | undefined
+                    /** Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default. */
+                    light?:
+                      | {
+                          /** Page background. */
+                          background?: string | undefined
+                          /** Default text color. */
+                          foreground?: string | undefined
+                          /** Background of cards, such as brand and device rows. */
+                          card?: string | undefined
+                          /** Subtle backgrounds, such as notices and empty states. */
+                          muted?: string | undefined
+                          /** Secondary text. */
+                          muted_foreground?: string | undefined
+                          /** Borders and dividers. */
+                          border?: string | undefined
+                          /** Input borders. */
+                          input?: string | undefined
+                          /** Primary buttons and highlights. */
+                          primary?: string | undefined
+                          /** Text color on `primary`. */
+                          primary_foreground?: string | undefined
+                          /** Secondary buttons. */
+                          secondary?: string | undefined
+                          /** Text color on `secondary`. */
+                          secondary_foreground?: string | undefined
+                          /** Errors. */
+                          destructive?: string | undefined
+                          /** Successful connections. */
+                          success?: string | undefined
+                          /** Focus rings. */
+                          ring?: string | undefined
+                        }
+                      | undefined
+                    /** Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`. */
+                    dark?:
+                      | {
+                          /** Page background. */
+                          background?: string | undefined
+                          /** Default text color. */
+                          foreground?: string | undefined
+                          /** Background of cards, such as brand and device rows. */
+                          card?: string | undefined
+                          /** Subtle backgrounds, such as notices and empty states. */
+                          muted?: string | undefined
+                          /** Secondary text. */
+                          muted_foreground?: string | undefined
+                          /** Borders and dividers. */
+                          border?: string | undefined
+                          /** Input borders. */
+                          input?: string | undefined
+                          /** Primary buttons and highlights. */
+                          primary?: string | undefined
+                          /** Text color on `primary`. */
+                          primary_foreground?: string | undefined
+                          /** Secondary buttons. */
+                          secondary?: string | undefined
+                          /** Text color on `secondary`. */
+                          secondary_foreground?: string | undefined
+                          /** Errors. */
+                          destructive?: string | undefined
+                          /** Successful connections. */
+                          success?: string | undefined
+                          /** Focus rings. */
+                          ring?: string | undefined
                         }
                       | undefined
                   }
