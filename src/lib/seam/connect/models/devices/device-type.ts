@@ -29,6 +29,7 @@ export const LOCK_DEVICE_TYPE = {
   IGLOOHOME_LOCK: 'igloohome_lock',
   FOUR_SUITES_DOOR: 'four_suites_door',
   DORMAKABA_ORACODE_DOOR: 'dormakaba_oracode_door',
+  DORMAKABA_LYAZON_LOCK: 'dormakaba_lyazon_lock',
   TEDEE_LOCK: 'tedee_lock',
   AKILES_LOCK: 'akiles_lock',
   ULTRALOQ_LOCK: 'ultraloq_lock',

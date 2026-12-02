@@ -17288,6 +17288,7 @@ export type Routes = {
                     | 'igloohome_lock'
                     | 'four_suites_door'
                     | 'dormakaba_oracode_door'
+                    | 'dormakaba_lyazon_lock'
                     | 'tedee_lock'
                     | 'akiles_lock'
                     | 'ultraloq_lock'
@@ -18078,6 +18079,32 @@ export type Routes = {
                       | {
                           /** Encoder name for an ASSA ABLOY Vostio system. */
                           encoder_name?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a dormakaba Lyazon device. */
+                    dormakaba_lyazon_metadata?:
+                      | {
+                          /** Device ID for a dormakaba Lyazon access device. */
+                          device_id?: (string | undefined) | undefined
+                          /** Name of the dormakaba Lyazon access device. */
+                          name?: (string | undefined) | undefined
+                          /** ID of the site that contains the dormakaba Lyazon device. */
+                          site_id?: (string | undefined) | undefined
+                          /** Name of the site that contains the dormakaba Lyazon device. */
+                          site_name?: (string | undefined) | undefined
+                          /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the dormakaba Lyazon device. */
+                          firmware_version?: (string | undefined) | undefined
+                          /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                          operation_mode?: (string | undefined) | undefined
+                          /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                          credential_operation_mode?:
+                            (string | undefined) | undefined
+                          /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                          wifi_rssi_state?: (string | undefined) | undefined
+                          /** Whether the dormakaba Lyazon device has been commissioned. */
+                          commissioned?: (boolean | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for an Omnitec device. */
@@ -28324,6 +28351,7 @@ export type Routes = {
                     | 'igloohome_lock'
                     | 'four_suites_door'
                     | 'dormakaba_oracode_door'
+                    | 'dormakaba_lyazon_lock'
                     | 'tedee_lock'
                     | 'akiles_lock'
                     | 'ultraloq_lock'
@@ -29114,6 +29142,32 @@ export type Routes = {
                       | {
                           /** Encoder name for an ASSA ABLOY Vostio system. */
                           encoder_name?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a dormakaba Lyazon device. */
+                    dormakaba_lyazon_metadata?:
+                      | {
+                          /** Device ID for a dormakaba Lyazon access device. */
+                          device_id?: (string | undefined) | undefined
+                          /** Name of the dormakaba Lyazon access device. */
+                          name?: (string | undefined) | undefined
+                          /** ID of the site that contains the dormakaba Lyazon device. */
+                          site_id?: (string | undefined) | undefined
+                          /** Name of the site that contains the dormakaba Lyazon device. */
+                          site_name?: (string | undefined) | undefined
+                          /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the dormakaba Lyazon device. */
+                          firmware_version?: (string | undefined) | undefined
+                          /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                          operation_mode?: (string | undefined) | undefined
+                          /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                          credential_operation_mode?:
+                            (string | undefined) | undefined
+                          /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                          wifi_rssi_state?: (string | undefined) | undefined
+                          /** Whether the dormakaba Lyazon device has been commissioned. */
+                          commissioned?: (boolean | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for an Omnitec device. */
@@ -60877,6 +60931,7 @@ export type Routes = {
             | 'four_suites'
             | 'dormakaba_oracode'
             | 'dormakaba_oracode_iho'
+            | 'dormakaba_lyazon'
             | 'pti'
             | 'wyze'
             | 'seam_passport'
@@ -63347,6 +63402,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -64117,6 +64173,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -66101,6 +66182,7 @@ export type Routes = {
                 | 'igloohome_lock'
                 | 'four_suites_door'
                 | 'dormakaba_oracode_door'
+                | 'dormakaba_lyazon_lock'
                 | 'tedee_lock'
                 | 'akiles_lock'
                 | 'ultraloq_lock'
@@ -66176,6 +66258,7 @@ export type Routes = {
                 | 'igloohome_lock'
                 | 'four_suites_door'
                 | 'dormakaba_oracode_door'
+                | 'dormakaba_lyazon_lock'
                 | 'tedee_lock'
                 | 'akiles_lock'
                 | 'ultraloq_lock'
@@ -66288,6 +66371,7 @@ export type Routes = {
             | 'guesty'
             | 'acuity_scheduling'
             | 'omnitec'
+            | 'dormakaba_lyazon'
             | 'kisi'
             | 'slack'
             | 'yacan'
@@ -66484,6 +66568,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -67254,6 +67339,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -69262,6 +69372,7 @@ export type Routes = {
           | 'four_suites'
           | 'dormakaba_oracode'
           | 'dormakaba_oracode_iho'
+          | 'dormakaba_lyazon'
           | 'pti'
           | 'wyze'
           | 'seam_passport'
@@ -70844,6 +70955,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -71547,6 +71659,7 @@ export type Routes = {
                 | 'igloohome_lock'
                 | 'four_suites_door'
                 | 'dormakaba_oracode_door'
+                | 'dormakaba_lyazon_lock'
                 | 'tedee_lock'
                 | 'akiles_lock'
                 | 'ultraloq_lock'
@@ -71622,6 +71735,7 @@ export type Routes = {
                 | 'igloohome_lock'
                 | 'four_suites_door'
                 | 'dormakaba_oracode_door'
+                | 'dormakaba_lyazon_lock'
                 | 'tedee_lock'
                 | 'akiles_lock'
                 | 'ultraloq_lock'
@@ -71734,6 +71848,7 @@ export type Routes = {
             | 'guesty'
             | 'acuity_scheduling'
             | 'omnitec'
+            | 'dormakaba_lyazon'
             | 'kisi'
             | 'slack'
             | 'yacan'
@@ -71864,6 +71979,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -84718,6 +84834,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -85488,6 +85605,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -87458,6 +87600,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -88228,6 +88371,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -90209,6 +90377,7 @@ export type Routes = {
             | 'igloohome_lock'
             | 'four_suites_door'
             | 'dormakaba_oracode_door'
+            | 'dormakaba_lyazon_lock'
             | 'tedee_lock'
             | 'akiles_lock'
             | 'ultraloq_lock'
@@ -90250,6 +90419,7 @@ export type Routes = {
             | 'igloohome_lock'
             | 'four_suites_door'
             | 'dormakaba_oracode_door'
+            | 'dormakaba_lyazon_lock'
             | 'tedee_lock'
             | 'akiles_lock'
             | 'ultraloq_lock'
@@ -90299,6 +90469,7 @@ export type Routes = {
             | 'ultraloq'
             | 'yale_connect'
             | 'omnitec'
+            | 'dormakaba_lyazon'
             | 'kisi'
             | 'yacan'
             | 'tuya'
@@ -90339,6 +90510,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -91109,6 +91281,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -93078,6 +93275,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -93848,6 +94046,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -107152,6 +107375,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -107922,6 +108146,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -109891,6 +110140,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -110661,6 +110911,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -125583,6 +125858,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -126353,6 +126629,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -150985,6 +151286,7 @@ export type Routes = {
                     | 'igloohome_lock'
                     | 'four_suites_door'
                     | 'dormakaba_oracode_door'
+                    | 'dormakaba_lyazon_lock'
                     | 'tedee_lock'
                     | 'akiles_lock'
                     | 'ultraloq_lock'
@@ -151775,6 +152077,32 @@ export type Routes = {
                       | {
                           /** Encoder name for an ASSA ABLOY Vostio system. */
                           encoder_name?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a dormakaba Lyazon device. */
+                    dormakaba_lyazon_metadata?:
+                      | {
+                          /** Device ID for a dormakaba Lyazon access device. */
+                          device_id?: (string | undefined) | undefined
+                          /** Name of the dormakaba Lyazon access device. */
+                          name?: (string | undefined) | undefined
+                          /** ID of the site that contains the dormakaba Lyazon device. */
+                          site_id?: (string | undefined) | undefined
+                          /** Name of the site that contains the dormakaba Lyazon device. */
+                          site_name?: (string | undefined) | undefined
+                          /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the dormakaba Lyazon device. */
+                          firmware_version?: (string | undefined) | undefined
+                          /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                          operation_mode?: (string | undefined) | undefined
+                          /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                          credential_operation_mode?:
+                            (string | undefined) | undefined
+                          /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                          wifi_rssi_state?: (string | undefined) | undefined
+                          /** Whether the dormakaba Lyazon device has been commissioned. */
+                          commissioned?: (boolean | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for an Omnitec device. */
@@ -188993,6 +189321,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -189763,6 +190092,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -197443,6 +197797,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -198213,6 +198568,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -200182,6 +200562,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -200952,6 +201333,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -218431,6 +218837,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -219201,6 +219608,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -221172,6 +221604,7 @@ export type Routes = {
               | 'igloohome_lock'
               | 'four_suites_door'
               | 'dormakaba_oracode_door'
+              | 'dormakaba_lyazon_lock'
               | 'tedee_lock'
               | 'akiles_lock'
               | 'ultraloq_lock'
@@ -221942,6 +222375,31 @@ export type Routes = {
                 | {
                     /** Encoder name for an ASSA ABLOY Vostio system. */
                     encoder_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a dormakaba Lyazon device. */
+              dormakaba_lyazon_metadata?:
+                | {
+                    /** Device ID for a dormakaba Lyazon access device. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the dormakaba Lyazon access device. */
+                    name?: (string | undefined) | undefined
+                    /** ID of the site that contains the dormakaba Lyazon device. */
+                    site_id?: (string | undefined) | undefined
+                    /** Name of the site that contains the dormakaba Lyazon device. */
+                    site_name?: (string | undefined) | undefined
+                    /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the dormakaba Lyazon device. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    operation_mode?: (string | undefined) | undefined
+                    /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                    credential_operation_mode?: (string | undefined) | undefined
+                    /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                    wifi_rssi_state?: (string | undefined) | undefined
+                    /** Whether the dormakaba Lyazon device has been commissioned. */
+                    commissioned?: (boolean | undefined) | undefined
                   }
                 | undefined
               /** Metadata for an Omnitec device. */
@@ -227110,6 +227568,7 @@ export type Routes = {
                     | 'igloohome_lock'
                     | 'four_suites_door'
                     | 'dormakaba_oracode_door'
+                    | 'dormakaba_lyazon_lock'
                     | 'tedee_lock'
                     | 'akiles_lock'
                     | 'ultraloq_lock'
@@ -227900,6 +228359,32 @@ export type Routes = {
                       | {
                           /** Encoder name for an ASSA ABLOY Vostio system. */
                           encoder_name?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a dormakaba Lyazon device. */
+                    dormakaba_lyazon_metadata?:
+                      | {
+                          /** Device ID for a dormakaba Lyazon access device. */
+                          device_id?: (string | undefined) | undefined
+                          /** Name of the dormakaba Lyazon access device. */
+                          name?: (string | undefined) | undefined
+                          /** ID of the site that contains the dormakaba Lyazon device. */
+                          site_id?: (string | undefined) | undefined
+                          /** Name of the site that contains the dormakaba Lyazon device. */
+                          site_name?: (string | undefined) | undefined
+                          /** Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the dormakaba Lyazon device. */
+                          firmware_version?: (string | undefined) | undefined
+                          /** Operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                          operation_mode?: (string | undefined) | undefined
+                          /** Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`. */
+                          credential_operation_mode?:
+                            (string | undefined) | undefined
+                          /** Wi-Fi signal strength state reported by the dormakaba Lyazon device. */
+                          wifi_rssi_state?: (string | undefined) | undefined
+                          /** Whether the dormakaba Lyazon device has been commissioned. */
+                          commissioned?: (boolean | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for an Omnitec device. */
@@ -234343,6 +234828,7 @@ export type Routes = {
                     | 'igloohome_lock'
                     | 'four_suites_door'
                     | 'dormakaba_oracode_door'
+                    | 'dormakaba_lyazon_lock'
                     | 'tedee_lock'
                     | 'akiles_lock'
                     | 'ultraloq_lock'

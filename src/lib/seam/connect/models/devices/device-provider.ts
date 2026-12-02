@@ -38,6 +38,7 @@ export const DEVICE_PROVIDERS = {
   FOUR_SUITES: 'four_suites',
   DORMAKABA_ORACODE: 'dormakaba_oracode',
   DORMAKABA_ORACODE_IHO: 'dormakaba_oracode_iho',
+  DORMAKABA_LYAZON: 'dormakaba_lyazon',
   PTI: 'pti',
   WYZE: 'wyze',
   SEAM_PASSPORT: 'seam_passport',
@@ -190,6 +191,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'yale_connect',
     'alertify',
     'tuya',
+    'dormakaba_lyazon',
   ],
 
   thermostats: [
