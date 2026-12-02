@@ -15438,11 +15438,40 @@ const openapi: OpenAPISpec = {
               'The customer key associated with this webview, if any.',
             type: 'string',
           },
+          customization_profile_id: {
+            description:
+              'ID of the customization profile the Connect Webview was created with, if any. Only Connect Webview v2 uses it.',
+            format: 'uuid',
+            nullable: true,
+            type: 'string',
+            'x-undocumented':
+              'Applies to Connect Webview v2, which is unreleased, as are customization profiles.',
+          },
           device_selection_mode: {
             description:
               'Device selection mode of the Connect Webview. Supported values: `none`, `single`, `multiple`.',
             enum: ['none', 'single', 'multiple'],
             type: 'string',
+          },
+          locale: {
+            description:
+              "Language the Connect Webview was created to display, if any. When `null`, it follows the user's browser language.",
+            enum: [
+              'en-US',
+              'pt-PT',
+              'fr-FR',
+              'it-IT',
+              'es-ES',
+              'de-DE',
+              'nl-NL',
+              'el-GR',
+              'pl-PL',
+              'ru-RU',
+            ],
+            nullable: true,
+            type: 'string',
+            'x-undocumented':
+              'Applies to Connect Webview v2, which is unreleased.',
           },
           login_successful: {
             description:
@@ -15500,6 +15529,8 @@ const openapi: OpenAPISpec = {
           'wait_for_device_creation',
           'authorized_at',
           'selected_provider',
+          'customization_profile_id',
+          'locale',
         ],
         type: 'object',
         'x-route-path': '/connect_webviews',
@@ -16193,6 +16224,192 @@ const openapi: OpenAPISpec = {
       customization_profile: {
         description: 'A customization profile.',
         properties: {
+          connect_webview_theme: {
+            description:
+              'Theme for Connect Webview v2, for webviews created with this profile or for customers that use it. The original Connect Webview ignores it.',
+            properties: {
+              dark: {
+                additionalProperties: false,
+                description:
+                  "Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`.",
+                properties: {
+                  background: {
+                    description: 'Page background.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  border: {
+                    description: 'Borders and dividers.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  card: {
+                    description:
+                      'Background of cards, such as brand and device rows.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  destructive: {
+                    description: 'Errors.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  foreground: {
+                    description: 'Default text color.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  input: {
+                    description: 'Input borders.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  muted: {
+                    description:
+                      'Subtle backgrounds, such as notices and empty states.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  muted_foreground: {
+                    description: 'Secondary text.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  primary: {
+                    description: 'Primary buttons and highlights.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  primary_foreground: {
+                    description: 'Text color on `primary`.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  ring: {
+                    description: 'Focus rings.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  secondary: {
+                    description: 'Secondary buttons.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  secondary_foreground: {
+                    description: 'Text color on `secondary`.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  success: {
+                    description: 'Successful connections.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                },
+                type: 'object',
+              },
+              font_family: {
+                description:
+                  'Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font.',
+                maxLength: 200,
+                pattern: '^[A-Za-z0-9 ]+$',
+                type: 'string',
+              },
+              light: {
+                additionalProperties: false,
+                description:
+                  'Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default.',
+                properties: {
+                  background: {
+                    description: 'Page background.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  border: {
+                    description: 'Borders and dividers.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  card: {
+                    description:
+                      'Background of cards, such as brand and device rows.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  destructive: {
+                    description: 'Errors.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  foreground: {
+                    description: 'Default text color.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  input: {
+                    description: 'Input borders.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  muted: {
+                    description:
+                      'Subtle backgrounds, such as notices and empty states.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  muted_foreground: {
+                    description: 'Secondary text.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  primary: {
+                    description: 'Primary buttons and highlights.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  primary_foreground: {
+                    description: 'Text color on `primary`.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  ring: {
+                    description: 'Focus rings.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  secondary: {
+                    description: 'Secondary buttons.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  secondary_foreground: {
+                    description: 'Text color on `secondary`.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  success: {
+                    description: 'Successful connections.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                },
+                type: 'object',
+              },
+              mode: {
+                description:
+                  "Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`.",
+                enum: ['light', 'dark', 'system'],
+                type: 'string',
+              },
+              radius: {
+                description:
+                  'Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`.',
+                pattern: '^(?:\\d+\\.?\\d*|\\.\\d+)(?:rem|px)?$',
+                type: 'string',
+              },
+            },
+            type: 'object',
+          },
           created_at: { format: 'date-time', type: 'string' },
           customer_key: {
             description:
@@ -56080,6 +56297,14 @@ const openapi: OpenAPISpec = {
                     minLength: 1,
                     type: 'string',
                   },
+                  customization_profile_id: {
+                    description:
+                      "ID of the customization profile whose theme, logo and message overrides Connect Webview v2 uses: a workspace-level profile, or one owned by the Connect Webview's customer. Defaults to the customer's customization profile, then to the workspace's default profile.",
+                    format: 'uuid',
+                    type: 'string',
+                    'x-undocumented':
+                      'Applies to Connect Webview v2, which is unreleased, as are customization profiles.',
+                  },
                   device_selection_mode: {
                     enum: ['none', 'single', 'multiple'],
                     type: 'string',
@@ -56090,6 +56315,25 @@ const openapi: OpenAPISpec = {
                       'List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.',
                     items: { type: 'string' },
                     type: 'array',
+                  },
+                  locale: {
+                    description:
+                      "Language for the Connect Webview. Defaults to the user's browser language, or English when the browser's language isn't supported.",
+                    enum: [
+                      'en-US',
+                      'pt-PT',
+                      'fr-FR',
+                      'it-IT',
+                      'es-ES',
+                      'de-DE',
+                      'nl-NL',
+                      'el-GR',
+                      'pl-PL',
+                      'ru-RU',
+                    ],
+                    type: 'string',
+                    'x-undocumented':
+                      'Applies to Connect Webview v2, which is unreleased.',
                   },
                   provider_category: {
                     description:
@@ -88608,6 +88852,190 @@ const openapi: OpenAPISpec = {
                     format: 'uuid',
                     type: 'string',
                   },
+                  connect_webview_theme: {
+                    properties: {
+                      dark: {
+                        additionalProperties: false,
+                        description:
+                          "Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`.",
+                        properties: {
+                          background: {
+                            description: 'Page background.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          border: {
+                            description: 'Borders and dividers.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          card: {
+                            description:
+                              'Background of cards, such as brand and device rows.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          destructive: {
+                            description: 'Errors.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          foreground: {
+                            description: 'Default text color.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          input: {
+                            description: 'Input borders.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          muted: {
+                            description:
+                              'Subtle backgrounds, such as notices and empty states.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          muted_foreground: {
+                            description: 'Secondary text.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          primary: {
+                            description: 'Primary buttons and highlights.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          primary_foreground: {
+                            description: 'Text color on `primary`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          ring: {
+                            description: 'Focus rings.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          secondary: {
+                            description: 'Secondary buttons.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          secondary_foreground: {
+                            description: 'Text color on `secondary`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          success: {
+                            description: 'Successful connections.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      font_family: {
+                        description:
+                          'Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font.',
+                        maxLength: 200,
+                        pattern: '^[A-Za-z0-9 ]+$',
+                        type: 'string',
+                      },
+                      light: {
+                        additionalProperties: false,
+                        description:
+                          'Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default.',
+                        properties: {
+                          background: {
+                            description: 'Page background.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          border: {
+                            description: 'Borders and dividers.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          card: {
+                            description:
+                              'Background of cards, such as brand and device rows.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          destructive: {
+                            description: 'Errors.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          foreground: {
+                            description: 'Default text color.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          input: {
+                            description: 'Input borders.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          muted: {
+                            description:
+                              'Subtle backgrounds, such as notices and empty states.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          muted_foreground: {
+                            description: 'Secondary text.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          primary: {
+                            description: 'Primary buttons and highlights.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          primary_foreground: {
+                            description: 'Text color on `primary`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          ring: {
+                            description: 'Focus rings.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          secondary: {
+                            description: 'Secondary buttons.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          secondary_foreground: {
+                            description: 'Text color on `secondary`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          success: {
+                            description: 'Successful connections.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      mode: {
+                        description:
+                          "Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`.",
+                        enum: ['light', 'dark', 'system'],
+                        type: 'string',
+                      },
+                      radius: {
+                        description:
+                          'Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`.',
+                        pattern: '^(?:\\d+\\.?\\d*|\\.\\d+)(?:rem|px)?$',
+                        type: 'string',
+                      },
+                    },
+                    type: 'object',
+                  },
                   customer_portal_features: {
                     description:
                       'Features for customer portals that use this profile. Settings passed when creating a portal take precedence.',
@@ -89330,6 +89758,191 @@ const openapi: OpenAPISpec = {
             'application/json': {
               schema: {
                 properties: {
+                  connect_webview_theme: {
+                    nullable: true,
+                    properties: {
+                      dark: {
+                        additionalProperties: false,
+                        description:
+                          "Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`.",
+                        properties: {
+                          background: {
+                            description: 'Page background.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          border: {
+                            description: 'Borders and dividers.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          card: {
+                            description:
+                              'Background of cards, such as brand and device rows.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          destructive: {
+                            description: 'Errors.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          foreground: {
+                            description: 'Default text color.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          input: {
+                            description: 'Input borders.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          muted: {
+                            description:
+                              'Subtle backgrounds, such as notices and empty states.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          muted_foreground: {
+                            description: 'Secondary text.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          primary: {
+                            description: 'Primary buttons and highlights.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          primary_foreground: {
+                            description: 'Text color on `primary`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          ring: {
+                            description: 'Focus rings.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          secondary: {
+                            description: 'Secondary buttons.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          secondary_foreground: {
+                            description: 'Text color on `secondary`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          success: {
+                            description: 'Successful connections.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      font_family: {
+                        description:
+                          'Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font.',
+                        maxLength: 200,
+                        pattern: '^[A-Za-z0-9 ]+$',
+                        type: 'string',
+                      },
+                      light: {
+                        additionalProperties: false,
+                        description:
+                          'Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default.',
+                        properties: {
+                          background: {
+                            description: 'Page background.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          border: {
+                            description: 'Borders and dividers.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          card: {
+                            description:
+                              'Background of cards, such as brand and device rows.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          destructive: {
+                            description: 'Errors.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          foreground: {
+                            description: 'Default text color.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          input: {
+                            description: 'Input borders.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          muted: {
+                            description:
+                              'Subtle backgrounds, such as notices and empty states.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          muted_foreground: {
+                            description: 'Secondary text.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          primary: {
+                            description: 'Primary buttons and highlights.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          primary_foreground: {
+                            description: 'Text color on `primary`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          ring: {
+                            description: 'Focus rings.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          secondary: {
+                            description: 'Secondary buttons.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          secondary_foreground: {
+                            description: 'Text color on `secondary`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          success: {
+                            description: 'Successful connections.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      mode: {
+                        description:
+                          "Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`.",
+                        enum: ['light', 'dark', 'system'],
+                        type: 'string',
+                      },
+                      radius: {
+                        description:
+                          'Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`.',
+                        pattern: '^(?:\\d+\\.?\\d*|\\.\\d+)(?:rem|px)?$',
+                        type: 'string',
+                      },
+                    },
+                    type: 'object',
+                  },
                   customer_portal_features: {
                     description:
                       "Features for customer portals that use this profile. Replaces the profile's current features; pass `null` to remove them. Portals pick up the change the next time they load.",

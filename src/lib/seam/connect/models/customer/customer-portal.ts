@@ -1,5 +1,6 @@
 import * as z from 'zod/v3'
 
+import { ui_locale } from '../ui-locale.js'
 import { access_grant_key_aliases } from './access-grant-resources.js'
 import { location_key_aliases } from './location-resources.js'
 
@@ -220,21 +221,7 @@ export const portal_configuration_base = z.object({
     })
     .optional()
     .describe('Configuration for the landing page when the portal loads.'),
-  locale: z
-    .enum([
-      'en-US',
-      'pt-PT',
-      'fr-FR',
-      'it-IT',
-      'es-ES',
-      'de-DE',
-      'nl-NL',
-      'el-GR',
-      'pl-PL',
-      'ru-RU',
-    ])
-    .optional()
-    .describe('The locale to use for the portal.'),
+  locale: ui_locale.optional().describe('The locale to use for the portal.'),
   exclude_locale_picker: z
     .boolean()
     .default(false)

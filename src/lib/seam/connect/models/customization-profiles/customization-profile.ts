@@ -105,6 +105,73 @@ export const instant_key_theme = z.object({
     ),
 })
 
+const connect_webview_theme_colors = z
+  .object({
+    background: css_color.optional().describe('Page background.'),
+    foreground: css_color.optional().describe('Default text color.'),
+    card: css_color
+      .optional()
+      .describe('Background of cards, such as brand and device rows.'),
+    muted: css_color
+      .optional()
+      .describe('Subtle backgrounds, such as notices and empty states.'),
+    muted_foreground: css_color.optional().describe('Secondary text.'),
+    border: css_color.optional().describe('Borders and dividers.'),
+    input: css_color.optional().describe('Input borders.'),
+    primary: css_color.optional().describe('Primary buttons and highlights.'),
+    primary_foreground: css_color
+      .optional()
+      .describe('Text color on `primary`.'),
+    secondary: css_color.optional().describe('Secondary buttons.'),
+    secondary_foreground: css_color
+      .optional()
+      .describe('Text color on `secondary`.'),
+    destructive: css_color.optional().describe('Errors.'),
+    success: css_color.optional().describe('Successful connections.'),
+    ring: css_color.optional().describe('Focus rings.'),
+  })
+  .strict()
+
+export const connect_webview_theme = z.object({
+  mode: z
+    .enum(['light', 'dark', 'system'])
+    .optional()
+    .describe(
+      "Whether the Connect Webview is always light, always dark, or follows the user's device setting. Defaults to `system`.",
+    ),
+  radius: z
+    .string()
+    .regex(
+      /^(?:\d+\.?\d*|\.\d+)(?:rem|px)?$/,
+      'Must be a length in `rem` or `px`, like `0.5rem` or `8px`',
+    )
+    .optional()
+    .describe(
+      'Corner radius for buttons, inputs and cards, as a CSS length such as `0.5rem` or `8px`.',
+    ),
+  font_family: z
+    .string()
+    .max(200)
+    .regex(
+      /^[A-Za-z0-9 ]+$/,
+      'Must be a font family name, such as `Inter` or `Open Sans`',
+    )
+    .optional()
+    .describe(
+      'Google Fonts family for the Connect Webview, such as `Inter`. Falls back to the system font.',
+    ),
+  light: connect_webview_theme_colors
+    .optional()
+    .describe(
+      'Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default.',
+    ),
+  dark: connect_webview_theme_colors
+    .optional()
+    .describe(
+      "Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`.",
+    ),
+})
+
 export const message_overrides = z.record(
   z.string(),
   z.record(z.string(), z.string()),
@@ -152,6 +219,11 @@ export const customization_profile = z.object({
   instant_key_theme: instant_key_theme
     .optional()
     .describe('Theme for the Instant Keys apps.'),
+  connect_webview_theme: connect_webview_theme
+    .optional()
+    .describe(
+      'Theme for Connect Webview v2, for webviews created with this profile or for customers that use it. The original Connect Webview ignores it.',
+    ),
   message_overrides: message_overrides.optional(),
   customer_portal_features: customer_portal_features
     .optional()
