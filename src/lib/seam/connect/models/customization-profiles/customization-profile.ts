@@ -177,9 +177,9 @@ export const message_overrides = z.record(
   z.record(z.string(), z.string()),
 )
 
-export const reservation_details_page_config = z
+export const reservation_details_page_customization = z
   .object({
-    style: z
+    page_layout: z
       .enum(['portal', 'horizontal', 'compact'])
       .optional()
       .describe(
@@ -188,11 +188,11 @@ export const reservation_details_page_config = z
   })
   .strict()
 
-export const page_configs = z
+export const page_customization = z
   .object({
-    reservation_details: reservation_details_page_config
+    reservation_details: reservation_details_page_customization
       .optional()
-      .describe('Config for the reservation details page.'),
+      .describe('Customization for the reservation details page.'),
   })
   .strict()
 
@@ -230,10 +230,10 @@ export const customization_profile = z.object({
     .describe(
       "Features for customer portals that use this profile. A setting passed when creating the portal takes precedence over the profile's. Changes apply to existing portals the next time they load.",
     ),
-  page_configs: page_configs
+  page_customization: page_customization
     .optional()
     .describe(
-      'Configs for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out.',
+      'Customization for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out.',
     ),
 }).describe(`
   ---
