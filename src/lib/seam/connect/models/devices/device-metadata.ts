@@ -764,8 +764,12 @@ export const device_metadata = z
             `Name of the thermostat in Honeywell Total Connect Comfort.`,
           ),
       })
-      .partial()
-      .describe(`Metadata for a Honeywell Total Connect Comfort thermostat.`),
+      .partial().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      Metadata for a Honeywell Total Connect Comfort thermostat.
+    `),
 
     dormakaba_oracode_metadata: z
       .object({
