@@ -17325,8 +17325,10 @@ export type Routes = {
                 | (
                     | 'hayward_pool_controller'
                     | 'jandy_pool_controller'
+                    | 'pentair_pool_controller'
                     | 'hayward_pool'
                     | 'jandy_pool'
+                    | 'pentair_pool'
                   )
               /** IDs of the spaces the device is in. */
               space_ids: string[]
@@ -18486,6 +18488,23 @@ export type Routes = {
                               serial_number?: (string | undefined) | undefined
                               /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                               system_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+                    pentair_intellicenter_metadata?:
+                      | (
+                          | {
+                              /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                              installation_id?: (string | undefined) | undefined
+                              /** Name of the installation, as set in the Pentair app. */
+                              installation_name?:
+                                (string | undefined) | undefined
+                              /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                              body_id?: (string | undefined) | undefined
+                              /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                              body_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -28320,8 +28339,10 @@ export type Routes = {
                 | (
                     | 'hayward_pool_controller'
                     | 'jandy_pool_controller'
+                    | 'pentair_pool_controller'
                     | 'hayward_pool'
                     | 'jandy_pool'
+                    | 'pentair_pool'
                   )
               /** IDs of the spaces the device is in. */
               space_ids: string[]
@@ -29481,6 +29502,23 @@ export type Routes = {
                               serial_number?: (string | undefined) | undefined
                               /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                               system_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+                    pentair_intellicenter_metadata?:
+                      | (
+                          | {
+                              /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                              installation_id?: (string | undefined) | undefined
+                              /** Name of the installation, as set in the Pentair app. */
+                              installation_name?:
+                                (string | undefined) | undefined
+                              /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                              body_id?: (string | undefined) | undefined
+                              /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                              body_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -63230,8 +63268,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -64349,6 +64389,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -65944,8 +66000,10 @@ export type Routes = {
             | (
                 | 'hayward_pool_controller'
                 | 'jandy_pool_controller'
+                | 'pentair_pool_controller'
                 | 'hayward_pool'
                 | 'jandy_pool'
+                | 'pentair_pool'
               )
           )
         | undefined
@@ -66016,8 +66074,10 @@ export type Routes = {
             | (
                 | 'hayward_pool_controller'
                 | 'jandy_pool_controller'
+                | 'pentair_pool_controller'
                 | 'hayward_pool'
                 | 'jandy_pool'
+                | 'pentair_pool'
               )
           )[]
         | undefined
@@ -66317,8 +66377,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -67436,6 +67498,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -70633,8 +70711,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** Unique identifier for the account associated with the device. */
         connected_account_id: string
@@ -71333,8 +71413,10 @@ export type Routes = {
             | (
                 | 'hayward_pool_controller'
                 | 'jandy_pool_controller'
+                | 'pentair_pool_controller'
                 | 'hayward_pool'
                 | 'jandy_pool'
+                | 'pentair_pool'
               )
           )
         | undefined
@@ -71405,8 +71487,10 @@ export type Routes = {
             | (
                 | 'hayward_pool_controller'
                 | 'jandy_pool_controller'
+                | 'pentair_pool_controller'
                 | 'hayward_pool'
                 | 'jandy_pool'
+                | 'pentair_pool'
               )
           )[]
         | undefined
@@ -71640,8 +71724,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** Unique identifier for the account associated with the device. */
         connected_account_id: string
@@ -84563,8 +84649,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -85682,6 +85770,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -87263,8 +87367,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -88382,6 +88488,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -90104,8 +90226,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -91223,6 +91347,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -92803,8 +92943,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -93922,6 +94064,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -106837,8 +106995,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -107956,6 +108116,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -109536,8 +109712,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -110655,6 +110833,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -125099,8 +125293,10 @@ export type Routes = {
         | (
             | 'hayward_pool_controller'
             | 'jandy_pool_controller'
+            | 'pentair_pool_controller'
             | 'hayward_pool'
             | 'jandy_pool'
+            | 'pentair_pool'
           )
         | undefined
       /** Array of device types by which you want to filter pool devices. */
@@ -125108,8 +125304,10 @@ export type Routes = {
         | (
             | 'hayward_pool_controller'
             | 'jandy_pool_controller'
+            | 'pentair_pool_controller'
             | 'hayward_pool'
             | 'jandy_pool'
+            | 'pentair_pool'
           )[]
         | undefined
     }
@@ -125184,8 +125382,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -126303,6 +126503,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -150482,8 +150698,10 @@ export type Routes = {
                 | (
                     | 'hayward_pool_controller'
                     | 'jandy_pool_controller'
+                    | 'pentair_pool_controller'
                     | 'hayward_pool'
                     | 'jandy_pool'
+                    | 'pentair_pool'
                   )
               /** IDs of the spaces the device is in. */
               space_ids: string[]
@@ -151643,6 +151861,23 @@ export type Routes = {
                               serial_number?: (string | undefined) | undefined
                               /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                               system_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+                    pentair_intellicenter_metadata?:
+                      | (
+                          | {
+                              /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                              installation_id?: (string | undefined) | undefined
+                              /** Name of the installation, as set in the Pentair app. */
+                              installation_name?:
+                                (string | undefined) | undefined
+                              /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                              body_id?: (string | undefined) | undefined
+                              /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                              body_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -188449,8 +188684,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -189568,6 +189805,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -196854,8 +197107,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -197973,6 +198228,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -199553,8 +199824,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -200672,6 +200945,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -217762,8 +218051,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -218881,6 +219172,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -220463,8 +220770,10 @@ export type Routes = {
           | (
               | 'hayward_pool_controller'
               | 'jandy_pool_controller'
+              | 'pentair_pool_controller'
               | 'hayward_pool'
               | 'jandy_pool'
+              | 'pentair_pool'
             )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
@@ -221582,6 +221891,22 @@ export type Routes = {
                         serial_number?: (string | undefined) | undefined
                         /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                         system_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+              pentair_intellicenter_metadata?:
+                | (
+                    | {
+                        /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                        installation_id?: (string | undefined) | undefined
+                        /** Name of the installation, as set in the Pentair app. */
+                        installation_name?: (string | undefined) | undefined
+                        /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                        body_id?: (string | undefined) | undefined
+                        /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                        body_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -225975,8 +226300,10 @@ export type Routes = {
                 | (
                     | 'hayward_pool_controller'
                     | 'jandy_pool_controller'
+                    | 'pentair_pool_controller'
                     | 'hayward_pool'
                     | 'jandy_pool'
+                    | 'pentair_pool'
                   )
               /** IDs of the spaces the device is in. */
               space_ids: string[]
@@ -227136,6 +227463,23 @@ export type Routes = {
                               serial_number?: (string | undefined) | undefined
                               /** Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa. */
                               system_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Pentair IntelliCenter pool controller, pool, or spa. */
+                    pentair_intellicenter_metadata?:
+                      | (
+                          | {
+                              /** ID of the Pentair IntelliCenter installation that the device belongs to. */
+                              installation_id?: (string | undefined) | undefined
+                              /** Name of the installation, as set in the Pentair app. */
+                              installation_name?:
+                                (string | undefined) | undefined
+                              /** ID of the pool or spa within its installation. Only present on a pool or spa. */
+                              body_id?: (string | undefined) | undefined
+                              /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
+                              body_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -233167,8 +233511,10 @@ export type Routes = {
                 | (
                     | 'hayward_pool_controller'
                     | 'jandy_pool_controller'
+                    | 'pentair_pool_controller'
                     | 'hayward_pool'
                     | 'jandy_pool'
+                    | 'pentair_pool'
                   )
               /** Unique identifier for the account associated with the device. */
               connected_account_id: string
