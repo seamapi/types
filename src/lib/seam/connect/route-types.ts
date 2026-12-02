@@ -131569,6 +131569,67 @@ export type Routes = {
     }
     maxDuration: undefined
   }
+  '/seam/console/v1/billing_recovery/get': {
+    route: '/seam/console/v1/billing_recovery/get'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      organization_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      billing_recovery: {
+        organization_id: string
+        service_status: 'active' | 'suspended_for_collections' | 'suspended'
+        collections_case: {
+          collections_case_id: string
+          status: 'open' | 'needs_accounting_review' | 'settled' | 'canceled'
+          deadline_at: string | null
+          deadline_time_zone: string | null
+          invoices: {
+            invoice_number: string
+            currency: string
+            amount_due_at_notice_cents: number
+            amount_remaining_cents: number
+            collectible_remaining_cents: number
+            confirmed_allocations_cents: number
+            recorded_due_at: string | null
+            service_period_starts_at: string | null
+            service_period_ends_at: string | null
+            stripe_status: string
+            is_disputed: boolean
+            has_pending_payment: boolean
+            hosted_invoice_url: string | null
+          }[]
+          amount_required_by_currency: {
+            currency: string
+            amount_cents: number
+          }[]
+          pending_confirmation_by_currency: {
+            currency: string
+            amount_cents: number
+          }[]
+          needs_accounting_review: boolean
+          accounting_review_reasons: string[]
+        } | null
+        open_outside_notice_by_currency: {
+          currency: string
+          amount_cents: number
+        }[]
+        portal_available: boolean
+        portal_unavailable_reason:
+          | (
+              | 'no_billing_customer'
+              | 'ambiguous_billing_customer'
+              | 'stripe_needs_reconciliation'
+            )
+          | null
+        last_reconciled_at: string | null
+      }
+    }
+    maxDuration: undefined
+  }
   '/seam/console/v1/cameras/live_views/create': {
     route: '/seam/console/v1/cameras/live_views/create'
     method: 'POST'
