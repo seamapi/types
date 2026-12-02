@@ -66551,6 +66551,237 @@ const openapi: OpenAPISpec = {
         'x-undocumented': 'Internal endpoint for Console',
       },
     },
+    '/seam/console/v1/billing_recovery/get': {
+      post: {
+        description:
+          "Returns the organization's service status and, when a collections case exists, the noticed invoices and the amount still required to restore access.",
+        operationId: 'seamConsoleV1BillingRecoveryGetPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  organization_id: { format: 'uuid', type: 'string' },
+                },
+                required: ['organization_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    billing_recovery: {
+                      properties: {
+                        collections_case: {
+                          nullable: true,
+                          properties: {
+                            accounting_review_reasons: {
+                              items: { type: 'string' },
+                              type: 'array',
+                            },
+                            amount_required_by_currency: {
+                              items: {
+                                properties: {
+                                  amount_cents: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  currency: { type: 'string' },
+                                },
+                                required: ['currency', 'amount_cents'],
+                                type: 'object',
+                              },
+                              type: 'array',
+                            },
+                            collections_case_id: {
+                              format: 'uuid',
+                              type: 'string',
+                            },
+                            deadline_at: {
+                              format: 'date-time',
+                              nullable: true,
+                              type: 'string',
+                            },
+                            deadline_time_zone: {
+                              nullable: true,
+                              type: 'string',
+                            },
+                            invoices: {
+                              items: {
+                                properties: {
+                                  amount_due_at_notice_cents: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  amount_remaining_cents: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  collectible_remaining_cents: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  confirmed_allocations_cents: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  currency: { type: 'string' },
+                                  has_pending_payment: { type: 'boolean' },
+                                  hosted_invoice_url: {
+                                    nullable: true,
+                                    type: 'string',
+                                  },
+                                  invoice_number: { type: 'string' },
+                                  is_disputed: { type: 'boolean' },
+                                  recorded_due_at: {
+                                    format: 'date-time',
+                                    nullable: true,
+                                    type: 'string',
+                                  },
+                                  service_period_ends_at: {
+                                    format: 'date-time',
+                                    nullable: true,
+                                    type: 'string',
+                                  },
+                                  service_period_starts_at: {
+                                    format: 'date-time',
+                                    nullable: true,
+                                    type: 'string',
+                                  },
+                                  stripe_status: { type: 'string' },
+                                },
+                                required: [
+                                  'invoice_number',
+                                  'currency',
+                                  'amount_due_at_notice_cents',
+                                  'amount_remaining_cents',
+                                  'collectible_remaining_cents',
+                                  'confirmed_allocations_cents',
+                                  'recorded_due_at',
+                                  'service_period_starts_at',
+                                  'service_period_ends_at',
+                                  'stripe_status',
+                                  'is_disputed',
+                                  'has_pending_payment',
+                                  'hosted_invoice_url',
+                                ],
+                                type: 'object',
+                              },
+                              type: 'array',
+                            },
+                            needs_accounting_review: { type: 'boolean' },
+                            pending_confirmation_by_currency: {
+                              items: {
+                                properties: {
+                                  amount_cents: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  currency: { type: 'string' },
+                                },
+                                required: ['currency', 'amount_cents'],
+                                type: 'object',
+                              },
+                              type: 'array',
+                            },
+                            status: {
+                              enum: [
+                                'open',
+                                'needs_accounting_review',
+                                'settled',
+                                'canceled',
+                              ],
+                              type: 'string',
+                            },
+                          },
+                          required: [
+                            'collections_case_id',
+                            'status',
+                            'deadline_at',
+                            'deadline_time_zone',
+                            'invoices',
+                            'amount_required_by_currency',
+                            'pending_confirmation_by_currency',
+                            'needs_accounting_review',
+                            'accounting_review_reasons',
+                          ],
+                          type: 'object',
+                        },
+                        last_reconciled_at: {
+                          format: 'date-time',
+                          nullable: true,
+                          type: 'string',
+                        },
+                        open_outside_notice_by_currency: {
+                          items: {
+                            properties: {
+                              amount_cents: { format: 'float', type: 'number' },
+                              currency: { type: 'string' },
+                            },
+                            required: ['currency', 'amount_cents'],
+                            type: 'object',
+                          },
+                          type: 'array',
+                        },
+                        organization_id: { format: 'uuid', type: 'string' },
+                        portal_available: { type: 'boolean' },
+                        portal_unavailable_reason: {
+                          enum: [
+                            'no_billing_customer',
+                            'ambiguous_billing_customer',
+                            'stripe_needs_reconciliation',
+                          ],
+                          nullable: true,
+                          type: 'string',
+                        },
+                        service_status: {
+                          enum: [
+                            'active',
+                            'suspended_for_collections',
+                            'suspended',
+                          ],
+                          type: 'string',
+                        },
+                      },
+                      required: [
+                        'organization_id',
+                        'service_status',
+                        'collections_case',
+                        'open_outside_notice_by_currency',
+                        'portal_available',
+                        'portal_unavailable_reason',
+                        'last_reconciled_at',
+                      ],
+                      type: 'object',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['billing_recovery', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [{ console_session_without_workspace: [] }],
+        summary: '/seam/console/v1/billing_recovery/get',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'console', 'v1', 'billing_recovery'],
+        'x-fern-sdk-method-name': 'get',
+        'x-fern-sdk-return-value': 'billing_recovery',
+        'x-response-key': 'billing_recovery',
+        'x-title': 'Get Billing Recovery',
+        'x-undocumented': 'Internal endpoint for Console',
+      },
+    },
     '/seam/console/v1/cameras/live_views/create': {
       post: {
         description:
