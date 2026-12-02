@@ -87,6 +87,7 @@ export const DEVICE_PROVIDERS = {
   SONOS: 'sonos',
   HAYWARD_OMNILOGIC: 'hayward_omnilogic',
   JANDY_IAQUALINK: 'jandy_iaqualink',
+  PENTAIR_INTELLICENTER: 'pentair_intellicenter',
   HIKVISION: 'hikvision',
   TUYA: 'tuya',
 } as const
@@ -153,6 +154,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'yacan',
     'hayward_omnilogic',
     'jandy_iaqualink',
+    'pentair_intellicenter',
   ],
 
   consumer_smartlocks: [
