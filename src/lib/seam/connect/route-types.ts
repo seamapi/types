@@ -131077,6 +131077,22 @@ export type Routes = {
     }
     maxDuration: undefined
   }
+  '/seam/console/v1/billing_portal_sessions/create': {
+    route: '/seam/console/v1/billing_portal_sessions/create'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      organization_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      billing_portal_session: {
+        url: string
+      }
+    }
+    maxDuration: undefined
+  }
   '/seam/console/v1/cameras/live_views/create': {
     route: '/seam/console/v1/cameras/live_views/create'
     method: 'POST'
