@@ -771,6 +771,44 @@ export const device_metadata = z
       Metadata for a Honeywell Total Connect Comfort thermostat.
     `),
 
+    nexia_metadata: z
+      .object({
+        house_id: z
+          .string()
+          .optional()
+          .describe(`ID of the home that the thermostat belongs to.`),
+        thermostat_id: z
+          .string()
+          .optional()
+          .describe(`ID of the thermostat that controls the zone.`),
+        zone_id: z
+          .string()
+          .optional()
+          .describe(`ID of the zone, unique only within its thermostat.`),
+        thermostat_name: z
+          .string()
+          .optional()
+          .describe(`Name of the thermostat that controls the zone.`),
+        zone_name: z.string().optional().describe(`Name of the zone.`),
+        device_name: z
+          .string()
+          .optional()
+          .describe(
+            `Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name.`,
+          ),
+        model: z.string().optional().describe(`Model of the thermostat.`),
+        firmware_version: z
+          .string()
+          .optional()
+          .describe(`Firmware version of the thermostat.`),
+      })
+      .partial().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat.
+    `),
+
     dormakaba_oracode_metadata: z
       .object({
         door_id: z

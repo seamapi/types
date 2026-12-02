@@ -17310,6 +17310,7 @@ export type Routes = {
                     | 'sensibo_thermostat'
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
+                    | 'nexia_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
@@ -17904,6 +17905,27 @@ export type Routes = {
                           location_id?: (string | undefined) | undefined
                           /** Name of the thermostat in Honeywell Total Connect Comfort. */
                           device_name?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+                    nexia_metadata?:
+                      | {
+                          /** ID of the home that the thermostat belongs to. */
+                          house_id?: (string | undefined) | undefined
+                          /** ID of the thermostat that controls the zone. */
+                          thermostat_id?: (string | undefined) | undefined
+                          /** ID of the zone, unique only within its thermostat. */
+                          zone_id?: (string | undefined) | undefined
+                          /** Name of the thermostat that controls the zone. */
+                          thermostat_name?: (string | undefined) | undefined
+                          /** Name of the zone. */
+                          zone_name?: (string | undefined) | undefined
+                          /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                          device_name?: (string | undefined) | undefined
+                          /** Model of the thermostat. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the thermostat. */
+                          firmware_version?: (string | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a dormakaba Oracode device. */
@@ -28324,6 +28346,7 @@ export type Routes = {
                     | 'sensibo_thermostat'
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
+                    | 'nexia_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
@@ -28918,6 +28941,27 @@ export type Routes = {
                           location_id?: (string | undefined) | undefined
                           /** Name of the thermostat in Honeywell Total Connect Comfort. */
                           device_name?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+                    nexia_metadata?:
+                      | {
+                          /** ID of the home that the thermostat belongs to. */
+                          house_id?: (string | undefined) | undefined
+                          /** ID of the thermostat that controls the zone. */
+                          thermostat_id?: (string | undefined) | undefined
+                          /** ID of the zone, unique only within its thermostat. */
+                          zone_id?: (string | undefined) | undefined
+                          /** Name of the thermostat that controls the zone. */
+                          thermostat_name?: (string | undefined) | undefined
+                          /** Name of the zone. */
+                          zone_name?: (string | undefined) | undefined
+                          /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                          device_name?: (string | undefined) | undefined
+                          /** Model of the thermostat. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the thermostat. */
+                          firmware_version?: (string | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a dormakaba Oracode device. */
@@ -60841,6 +60885,9 @@ export type Routes = {
             | 'tedee'
             | 'honeywell_resideo'
             | 'honeywell_tcc'
+            | 'nexia'
+            | 'trane_home'
+            | 'american_standard_home'
             | 'first_alert'
             | 'latch'
             | 'akiles'
@@ -63253,6 +63300,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -63837,6 +63885,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -65985,6 +66054,7 @@ export type Routes = {
                 | 'sensibo_thermostat'
                 | 'cielo_thermostat'
                 | 'honeywell_tcc_thermostat'
+                | 'nexia_thermostat'
                 | 'smartthings_thermostat'
               )
             | ('ios_phone' | 'android_phone')
@@ -66059,6 +66129,7 @@ export type Routes = {
                 | 'sensibo_thermostat'
                 | 'cielo_thermostat'
                 | 'honeywell_tcc_thermostat'
+                | 'nexia_thermostat'
                 | 'smartthings_thermostat'
               )
             | ('ios_phone' | 'android_phone')
@@ -66112,6 +66183,8 @@ export type Routes = {
             | 'tedee'
             | 'keyincode'
             | 'ubiquiti'
+            | 'trane'
+            | 'american_standard'
             | 'akiles'
             | 'aqara'
             | 'ecobee'
@@ -66120,6 +66193,7 @@ export type Routes = {
             | 'dormakaba_oracode_iho'
             | 'honeywell_resideo'
             | 'honeywell_tcc'
+            | 'nexia'
             | 'keynest'
             | 'korelock'
             | 'lockly'
@@ -66362,6 +66436,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -66946,6 +67021,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -69104,6 +69200,9 @@ export type Routes = {
           | 'tedee'
           | 'honeywell_resideo'
           | 'honeywell_tcc'
+          | 'nexia'
+          | 'trane_home'
+          | 'american_standard_home'
           | 'first_alert'
           | 'latch'
           | 'akiles'
@@ -70696,6 +70795,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -71398,6 +71498,7 @@ export type Routes = {
                 | 'sensibo_thermostat'
                 | 'cielo_thermostat'
                 | 'honeywell_tcc_thermostat'
+                | 'nexia_thermostat'
                 | 'smartthings_thermostat'
               )
             | ('ios_phone' | 'android_phone')
@@ -71472,6 +71573,7 @@ export type Routes = {
                 | 'sensibo_thermostat'
                 | 'cielo_thermostat'
                 | 'honeywell_tcc_thermostat'
+                | 'nexia_thermostat'
                 | 'smartthings_thermostat'
               )
             | ('ios_phone' | 'android_phone')
@@ -71525,6 +71627,8 @@ export type Routes = {
             | 'tedee'
             | 'keyincode'
             | 'ubiquiti'
+            | 'trane'
+            | 'american_standard'
             | 'akiles'
             | 'aqara'
             | 'ecobee'
@@ -71533,6 +71637,7 @@ export type Routes = {
             | 'dormakaba_oracode_iho'
             | 'honeywell_resideo'
             | 'honeywell_tcc'
+            | 'nexia'
             | 'keynest'
             | 'korelock'
             | 'lockly'
@@ -71709,6 +71814,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -84562,6 +84668,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -85146,6 +85253,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -87280,6 +87408,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -87864,6 +87993,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -90139,6 +90289,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -90723,6 +90874,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -92856,6 +93028,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -93440,6 +93613,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -106908,6 +107102,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -107492,6 +107687,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -109625,6 +109841,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -110209,6 +110426,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -125295,6 +125533,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -125879,6 +126118,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -150537,6 +150797,7 @@ export type Routes = {
                     | 'sensibo_thermostat'
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
+                    | 'nexia_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
@@ -151131,6 +151392,27 @@ export type Routes = {
                           location_id?: (string | undefined) | undefined
                           /** Name of the thermostat in Honeywell Total Connect Comfort. */
                           device_name?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+                    nexia_metadata?:
+                      | {
+                          /** ID of the home that the thermostat belongs to. */
+                          house_id?: (string | undefined) | undefined
+                          /** ID of the thermostat that controls the zone. */
+                          thermostat_id?: (string | undefined) | undefined
+                          /** ID of the zone, unique only within its thermostat. */
+                          zone_id?: (string | undefined) | undefined
+                          /** Name of the thermostat that controls the zone. */
+                          thermostat_name?: (string | undefined) | undefined
+                          /** Name of the zone. */
+                          zone_name?: (string | undefined) | undefined
+                          /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                          device_name?: (string | undefined) | undefined
+                          /** Model of the thermostat. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the thermostat. */
+                          firmware_version?: (string | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a dormakaba Oracode device. */
@@ -188523,6 +188805,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -189107,6 +189390,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -196858,6 +197162,7 @@ export type Routes = {
             | 'sensibo_thermostat'
             | 'cielo_thermostat'
             | 'honeywell_tcc_thermostat'
+            | 'nexia_thermostat'
             | 'smartthings_thermostat'
           )
         | undefined
@@ -196872,15 +197177,19 @@ export type Routes = {
             | 'sensibo_thermostat'
             | 'cielo_thermostat'
             | 'honeywell_tcc_thermostat'
+            | 'nexia_thermostat'
             | 'smartthings_thermostat'
           )[]
         | undefined
       /** Manufacturer by which you want to filter thermostat devices. */
       manufacturer?:
         | (
+            | 'trane'
+            | 'american_standard'
             | 'ecobee'
             | 'honeywell_resideo'
             | 'honeywell_tcc'
+            | 'nexia'
             | 'cielo'
             | 'nest'
             | 'sensi'
@@ -196946,6 +197255,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -197530,6 +197840,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -199663,6 +199994,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -200247,6 +200579,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -217890,6 +218243,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -218474,6 +218828,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -220609,6 +220984,7 @@ export type Routes = {
               | 'sensibo_thermostat'
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
+              | 'nexia_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -221193,6 +221569,27 @@ export type Routes = {
                     location_id?: (string | undefined) | undefined
                     /** Name of the thermostat in Honeywell Total Connect Comfort. */
                     device_name?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+              nexia_metadata?:
+                | {
+                    /** ID of the home that the thermostat belongs to. */
+                    house_id?: (string | undefined) | undefined
+                    /** ID of the thermostat that controls the zone. */
+                    thermostat_id?: (string | undefined) | undefined
+                    /** ID of the zone, unique only within its thermostat. */
+                    zone_id?: (string | undefined) | undefined
+                    /** Name of the thermostat that controls the zone. */
+                    thermostat_name?: (string | undefined) | undefined
+                    /** Name of the zone. */
+                    zone_name?: (string | undefined) | undefined
+                    /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                    device_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -226139,6 +226536,7 @@ export type Routes = {
                     | 'sensibo_thermostat'
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
+                    | 'nexia_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
@@ -226733,6 +227131,27 @@ export type Routes = {
                           location_id?: (string | undefined) | undefined
                           /** Name of the thermostat in Honeywell Total Connect Comfort. */
                           device_name?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat. */
+                    nexia_metadata?:
+                      | {
+                          /** ID of the home that the thermostat belongs to. */
+                          house_id?: (string | undefined) | undefined
+                          /** ID of the thermostat that controls the zone. */
+                          thermostat_id?: (string | undefined) | undefined
+                          /** ID of the zone, unique only within its thermostat. */
+                          zone_id?: (string | undefined) | undefined
+                          /** Name of the thermostat that controls the zone. */
+                          thermostat_name?: (string | undefined) | undefined
+                          /** Name of the zone. */
+                          zone_name?: (string | undefined) | undefined
+                          /** Name of the device: the thermostat's name for a single-zone system, otherwise the zone's name. */
+                          device_name?: (string | undefined) | undefined
+                          /** Model of the thermostat. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the thermostat. */
+                          firmware_version?: (string | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a dormakaba Oracode device. */
@@ -233350,6 +233769,7 @@ export type Routes = {
                     | 'sensibo_thermostat'
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
+                    | 'nexia_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
