@@ -132985,14 +132985,15 @@ export type Routes = {
                 | undefined
             }
           | undefined
-        /** Configs for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
-        page_configs?:
+        /** Customization for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
+        page_customization?:
           | {
-              /** Config for the reservation details page. */
+              /** Customization for the reservation details page. */
               reservation_details?:
                 | {
                     /** How the page is laid out. `portal` is the customer portal's reservation page, a centered column with Access, Space, and Guest tabs. `horizontal` keeps a summary of the stay and its devices on the left while the access methods scroll on the right. `compact` puts everything in one card, read top to bottom. */
-                    style?: ('portal' | 'horizontal' | 'compact') | undefined
+                    page_layout?:
+                      ('portal' | 'horizontal' | 'compact') | undefined
                   }
                 | undefined
             }
@@ -225937,14 +225938,15 @@ export type Routes = {
               | undefined
           }
         | undefined
-      /** Configs for pages that customers using this profile see, keyed by page. With `base_customization_profile_id`, each page sent replaces that page's config on the base, and the base's other pages are kept. */
-      page_configs?:
+      /** Customization for pages that customers using this profile see, keyed by page. With `base_customization_profile_id`, each page sent replaces that page's customization on the base, and the base's other pages are kept. */
+      page_customization?:
         | {
-            /** Config for the reservation details page. */
+            /** Customization for the reservation details page. */
             reservation_details?:
               | {
                   /** How the page is laid out. `portal` is the customer portal's reservation page, a centered column with Access, Space, and Guest tabs. `horizontal` keeps a summary of the stay and its devices on the left while the access methods scroll on the right. `compact` puts everything in one card, read top to bottom. */
-                  style?: ('portal' | 'horizontal' | 'compact') | undefined
+                  page_layout?:
+                    ('portal' | 'horizontal' | 'compact') | undefined
                 }
               | undefined
           }
@@ -226295,14 +226297,15 @@ export type Routes = {
                 | undefined
             }
           | undefined
-        /** Configs for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
-        page_configs?:
+        /** Customization for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
+        page_customization?:
           | {
-              /** Config for the reservation details page. */
+              /** Customization for the reservation details page. */
               reservation_details?:
                 | {
                     /** How the page is laid out. `portal` is the customer portal's reservation page, a centered column with Access, Space, and Guest tabs. `horizontal` keeps a summary of the stay and its devices on the left while the access methods scroll on the right. `compact` puts everything in one card, read top to bottom. */
-                    style?: ('portal' | 'horizontal' | 'compact') | undefined
+                    page_layout?:
+                      ('portal' | 'horizontal' | 'compact') | undefined
                   }
                 | undefined
             }
@@ -226663,14 +226666,15 @@ export type Routes = {
                 | undefined
             }
           | undefined
-        /** Configs for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
-        page_configs?:
+        /** Customization for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
+        page_customization?:
           | {
-              /** Config for the reservation details page. */
+              /** Customization for the reservation details page. */
               reservation_details?:
                 | {
                     /** How the page is laid out. `portal` is the customer portal's reservation page, a centered column with Access, Space, and Guest tabs. `horizontal` keeps a summary of the stay and its devices on the left while the access methods scroll on the right. `compact` puts everything in one card, read top to bottom. */
-                    style?: ('portal' | 'horizontal' | 'compact') | undefined
+                    page_layout?:
+                      ('portal' | 'horizontal' | 'compact') | undefined
                   }
                 | undefined
             }
@@ -227031,14 +227035,15 @@ export type Routes = {
                 | undefined
             }
           | undefined
-        /** Configs for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
-        page_configs?:
+        /** Customization for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
+        page_customization?:
           | {
-              /** Config for the reservation details page. */
+              /** Customization for the reservation details page. */
               reservation_details?:
                 | {
                     /** How the page is laid out. `portal` is the customer portal's reservation page, a centered column with Access, Space, and Guest tabs. `horizontal` keeps a summary of the stay and its devices on the left while the access methods scroll on the right. `compact` puts everything in one card, read top to bottom. */
-                    style?: ('portal' | 'horizontal' | 'compact') | undefined
+                    page_layout?:
+                      ('portal' | 'horizontal' | 'compact') | undefined
                   }
                 | undefined
             }
@@ -227399,14 +227404,15 @@ export type Routes = {
             | undefined
           )
         | null
-      /** Configs for pages that customers using this profile see, keyed by page. Each page sent replaces that page's config, `null` for a page removes it, and pages left out are kept. Pass `null` for `page_configs` to remove every page's config. */
-      page_configs?:
+      /** Customization for pages that customers using this profile see, keyed by page. Each page sent replaces that page's customization, `null` for a page removes it, and pages left out are kept. Pass `null` for `page_customization` to remove every page's customization. */
+      page_customization?:
         | (
             | {
                 reservation_details?:
                   | ({
                       /** How the page is laid out. `portal` is the customer portal's reservation page, a centered column with Access, Space, and Guest tabs. `horizontal` keeps a summary of the stay and its devices on the left while the access methods scroll on the right. `compact` puts everything in one card, read top to bottom. */
-                      style?: ('portal' | 'horizontal' | 'compact') | undefined
+                      page_layout?:
+                        ('portal' | 'horizontal' | 'compact') | undefined
                     } | null)
                   | undefined
               }
@@ -242584,14 +242590,14 @@ export type Routes = {
                       | undefined
                   }
                 | undefined
-              /** Configs for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
-              page_configs?:
+              /** Customization for pages that customers using this profile see, keyed by page. Each page uses its default for any field left out. */
+              page_customization?:
                 | {
-                    /** Config for the reservation details page. */
+                    /** Customization for the reservation details page. */
                     reservation_details?:
                       | {
                           /** How the page is laid out. `portal` is the customer portal's reservation page, a centered column with Access, Space, and Guest tabs. `horizontal` keeps a summary of the stay and its devices on the left while the access methods scroll on the right. `compact` puts everything in one card, read top to bottom. */
-                          style?:
+                          page_layout?:
                             ('portal' | 'horizontal' | 'compact') | undefined
                         }
                       | undefined
