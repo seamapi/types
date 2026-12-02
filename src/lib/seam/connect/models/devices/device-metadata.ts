@@ -1698,6 +1698,38 @@ export const device_metadata = z
       ---
       Metadata for a Jandy iAquaLink pool controller, pool, or spa.
       `),
+    pentair_intellicenter_metadata: z
+      .object({
+        installation_id: z
+          .string()
+          .optional()
+          .describe(
+            'ID of the Pentair IntelliCenter installation that the device belongs to.',
+          ),
+        installation_name: z
+          .string()
+          .optional()
+          .describe('Name of the installation, as set in the Pentair app.'),
+        body_id: z
+          .string()
+          .optional()
+          .describe(
+            'ID of the pool or spa within its installation. Only present on a pool or spa.',
+          ),
+        body_name: z
+          .string()
+          .optional()
+          .describe(
+            'Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa.',
+          ),
+      })
+      .partial()
+      .optional().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      Metadata for a Pentair IntelliCenter pool controller, pool, or spa.
+      `),
   })
   .partial().describe(`
           ---

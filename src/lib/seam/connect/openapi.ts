@@ -17172,8 +17172,10 @@ const openapi: OpenAPISpec = {
                 enum: [
                   'hayward_pool_controller',
                   'jandy_pool_controller',
+                  'pentair_pool_controller',
                   'hayward_pool',
                   'jandy_pool',
+                  'pentair_pool',
                 ],
                 type: 'string',
                 'x-undocumented': 'Unreleased.',
@@ -19411,6 +19413,34 @@ const openapi: OpenAPISpec = {
                           },
                         },
                         type: 'object',
+                      },
+                      pentair_intellicenter_metadata: {
+                        description:
+                          'Metadata for a Pentair IntelliCenter pool controller, pool, or spa.',
+                        properties: {
+                          body_id: {
+                            description:
+                              'ID of the pool or spa within its installation. Only present on a pool or spa.',
+                            type: 'string',
+                          },
+                          body_name: {
+                            description:
+                              'Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa.',
+                            type: 'string',
+                          },
+                          installation_id: {
+                            description:
+                              'ID of the Pentair IntelliCenter installation that the device belongs to.',
+                            type: 'string',
+                          },
+                          installation_name: {
+                            description:
+                              'Name of the installation, as set in the Pentair app.',
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                        'x-undocumented': 'Unreleased.',
                       },
                       reolink_metadata: {
                         description: 'Metadata for a Reolink camera.',
@@ -44927,8 +44957,10 @@ const openapi: OpenAPISpec = {
                 enum: [
                   'hayward_pool_controller',
                   'jandy_pool_controller',
+                  'pentair_pool_controller',
                   'hayward_pool',
                   'jandy_pool',
+                  'pentair_pool',
                 ],
                 type: 'string',
                 'x-undocumented': 'Unreleased.',
@@ -60137,8 +60169,10 @@ const openapi: OpenAPISpec = {
                   enum: [
                     'hayward_pool_controller',
                     'jandy_pool_controller',
+                    'pentair_pool_controller',
                     'hayward_pool',
                     'jandy_pool',
+                    'pentair_pool',
                   ],
                   type: 'string',
                   'x-undocumented': 'Unreleased.',
@@ -60253,8 +60287,10 @@ const openapi: OpenAPISpec = {
                     enum: [
                       'hayward_pool_controller',
                       'jandy_pool_controller',
+                      'pentair_pool_controller',
                       'hayward_pool',
                       'jandy_pool',
+                      'pentair_pool',
                     ],
                     type: 'string',
                     'x-undocumented': 'Unreleased.',
@@ -62629,8 +62665,10 @@ const openapi: OpenAPISpec = {
                   enum: [
                     'hayward_pool_controller',
                     'jandy_pool_controller',
+                    'pentair_pool_controller',
                     'hayward_pool',
                     'jandy_pool',
+                    'pentair_pool',
                   ],
                   type: 'string',
                   'x-undocumented': 'Unreleased.',
@@ -62745,8 +62783,10 @@ const openapi: OpenAPISpec = {
                     enum: [
                       'hayward_pool_controller',
                       'jandy_pool_controller',
+                      'pentair_pool_controller',
                       'hayward_pool',
                       'jandy_pool',
+                      'pentair_pool',
                     ],
                     type: 'string',
                     'x-undocumented': 'Unreleased.',
@@ -65611,8 +65651,10 @@ const openapi: OpenAPISpec = {
               enum: [
                 'hayward_pool_controller',
                 'jandy_pool_controller',
+                'pentair_pool_controller',
                 'hayward_pool',
                 'jandy_pool',
+                'pentair_pool',
               ],
               type: 'string',
               'x-undocumented': 'Unreleased.',
@@ -65630,8 +65672,10 @@ const openapi: OpenAPISpec = {
                 enum: [
                   'hayward_pool_controller',
                   'jandy_pool_controller',
+                  'pentair_pool_controller',
                   'hayward_pool',
                   'jandy_pool',
+                  'pentair_pool',
                 ],
                 type: 'string',
                 'x-undocumented': 'Unreleased.',
