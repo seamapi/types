@@ -18877,6 +18877,7 @@ const openapi: OpenAPISpec = {
                           },
                         },
                         type: 'object',
+                        'x-undocumented': 'Unreleased.',
                       },
                       igloo_metadata: {
                         description: 'Metadata for an igloo device.',
