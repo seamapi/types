@@ -66237,6 +66237,61 @@ const openapi: OpenAPISpec = {
           'Internal endpoint for driving Connect Webview flows programmatically.',
       },
     },
+    '/seam/console/v1/billing_portal_sessions/create': {
+      post: {
+        description:
+          'Creates an organization-scoped Stripe billing portal session.',
+        operationId: 'seamConsoleV1BillingPortalSessionsCreatePost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  organization_id: { format: 'uuid', type: 'string' },
+                },
+                required: ['organization_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    billing_portal_session: {
+                      $ref: '#/components/schemas/connect_webview',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['billing_portal_session', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [{ console_session_without_workspace: [] }],
+        summary: '/seam/console/v1/billing_portal_sessions/create',
+        tags: [],
+        'x-fern-sdk-group-name': [
+          'seam',
+          'console',
+          'v1',
+          'billing_portal_sessions',
+        ],
+        'x-fern-sdk-method-name': 'create',
+        'x-fern-sdk-return-value': 'billing_portal_session',
+        'x-response-key': 'billing_portal_session',
+        'x-title': 'Create Billing Portal Session',
+        'x-undocumented': 'Internal endpoint for Console',
+      },
+    },
     '/seam/console/v1/cameras/live_views/create': {
       post: {
         description:
