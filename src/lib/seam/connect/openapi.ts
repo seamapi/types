@@ -17319,6 +17319,7 @@ const openapi: OpenAPISpec = {
                   'igloohome_lock',
                   'four_suites_door',
                   'dormakaba_oracode_door',
+                  'dormakaba_lyazon_lock',
                   'tedee_lock',
                   'akiles_lock',
                   'ultraloq_lock',
@@ -18810,6 +18811,62 @@ const openapi: OpenAPISpec = {
                             description:
                               'Relay name for a ControlByWeb device.',
                             nullable: true,
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      dormakaba_lyazon_metadata: {
+                        description: 'Metadata for a dormakaba Lyazon device.',
+                        properties: {
+                          commissioned: {
+                            description:
+                              'Whether the dormakaba Lyazon device has been commissioned.',
+                            type: 'boolean',
+                          },
+                          credential_operation_mode: {
+                            description:
+                              'Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`.',
+                            type: 'string',
+                          },
+                          device_id: {
+                            description:
+                              'Device ID for a dormakaba Lyazon access device.',
+                            type: 'string',
+                          },
+                          firmware_version: {
+                            description:
+                              'Firmware version of the dormakaba Lyazon device.',
+                            type: 'string',
+                          },
+                          model: {
+                            description:
+                              'Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`.',
+                            type: 'string',
+                          },
+                          name: {
+                            description:
+                              'Name of the dormakaba Lyazon access device.',
+                            type: 'string',
+                          },
+                          operation_mode: {
+                            description:
+                              'Operation mode of the dormakaba Lyazon device, either `online` or `offline`.',
+                            type: 'string',
+                          },
+                          site_id: {
+                            description:
+                              'ID of the site that contains the dormakaba Lyazon device.',
+                            type: 'string',
+                          },
+                          site_name: {
+                            description:
+                              'Name of the site that contains the dormakaba Lyazon device.',
+                            type: 'string',
+                          },
+                          wifi_rssi_state: {
+                            description:
+                              'Wi-Fi signal strength state reported by the dormakaba Lyazon device.',
                             type: 'string',
                           },
                         },
@@ -23711,6 +23768,7 @@ const openapi: OpenAPISpec = {
               'four_suites',
               'dormakaba_oracode',
               'dormakaba_oracode_iho',
+              'dormakaba_lyazon',
               'pti',
               'wyze',
               'seam_passport',
@@ -45060,6 +45118,7 @@ const openapi: OpenAPISpec = {
                   'igloohome_lock',
                   'four_suites_door',
                   'dormakaba_oracode_door',
+                  'dormakaba_lyazon_lock',
                   'tedee_lock',
                   'akiles_lock',
                   'ultraloq_lock',
@@ -56204,6 +56263,7 @@ const openapi: OpenAPISpec = {
                         'four_suites',
                         'dormakaba_oracode',
                         'dormakaba_oracode_iho',
+                        'dormakaba_lyazon',
                         'pti',
                         'wyze',
                         'seam_passport',
@@ -60304,6 +60364,7 @@ const openapi: OpenAPISpec = {
                     'igloohome_lock',
                     'four_suites_door',
                     'dormakaba_oracode_door',
+                    'dormakaba_lyazon_lock',
                     'tedee_lock',
                     'akiles_lock',
                     'ultraloq_lock',
@@ -60423,6 +60484,7 @@ const openapi: OpenAPISpec = {
                       'igloohome_lock',
                       'four_suites_door',
                       'dormakaba_oracode_door',
+                      'dormakaba_lyazon_lock',
                       'tedee_lock',
                       'akiles_lock',
                       'ultraloq_lock',
@@ -60577,6 +60639,7 @@ const openapi: OpenAPISpec = {
                 'guesty',
                 'acuity_scheduling',
                 'omnitec',
+                'dormakaba_lyazon',
                 'kisi',
                 'slack',
                 'yacan',
@@ -62806,6 +62869,7 @@ const openapi: OpenAPISpec = {
                     'igloohome_lock',
                     'four_suites_door',
                     'dormakaba_oracode_door',
+                    'dormakaba_lyazon_lock',
                     'tedee_lock',
                     'akiles_lock',
                     'ultraloq_lock',
@@ -62925,6 +62989,7 @@ const openapi: OpenAPISpec = {
                       'igloohome_lock',
                       'four_suites_door',
                       'dormakaba_oracode_door',
+                      'dormakaba_lyazon_lock',
                       'tedee_lock',
                       'akiles_lock',
                       'ultraloq_lock',
@@ -63079,6 +63144,7 @@ const openapi: OpenAPISpec = {
                 'guesty',
                 'acuity_scheduling',
                 'omnitec',
+                'dormakaba_lyazon',
                 'kisi',
                 'slack',
                 'yacan',
@@ -64457,6 +64523,7 @@ const openapi: OpenAPISpec = {
                 'igloohome_lock',
                 'four_suites_door',
                 'dormakaba_oracode_door',
+                'dormakaba_lyazon_lock',
                 'tedee_lock',
                 'akiles_lock',
                 'ultraloq_lock',
@@ -64505,6 +64572,7 @@ const openapi: OpenAPISpec = {
                   'igloohome_lock',
                   'four_suites_door',
                   'dormakaba_oracode_door',
+                  'dormakaba_lyazon_lock',
                   'tedee_lock',
                   'akiles_lock',
                   'ultraloq_lock',
@@ -64561,6 +64629,7 @@ const openapi: OpenAPISpec = {
                 'ultraloq',
                 'yale_connect',
                 'omnitec',
+                'dormakaba_lyazon',
                 'kisi',
                 'yacan',
                 'tuya',

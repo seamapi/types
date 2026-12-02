@@ -1002,6 +1002,66 @@ export const device_metadata = z
       .partial()
       .describe(`Metadata for an ASSA ABLOY Vostio system.`),
 
+    dormakaba_lyazon_metadata: z
+      .object({
+        device_id: z
+          .string()
+          .optional()
+          .describe(`Device ID for a dormakaba Lyazon access device.`),
+        name: z
+          .string()
+          .optional()
+          .describe(`Name of the dormakaba Lyazon access device.`),
+        site_id: z
+          .string()
+          .optional()
+          .describe(
+            `ID of the site that contains the dormakaba Lyazon device.`,
+          ),
+        site_name: z
+          .string()
+          .optional()
+          .describe(
+            `Name of the site that contains the dormakaba Lyazon device.`,
+          ),
+        model: z
+          .string()
+          .optional()
+          .describe(
+            `Model of the dormakaba Lyazon device, for example \`EVO-LZ-D\` or \`EVO-LZ-M\`.`,
+          ),
+        firmware_version: z
+          .string()
+          .optional()
+          .describe(`Firmware version of the dormakaba Lyazon device.`),
+        operation_mode: z
+          .string()
+          .optional()
+          .describe(
+            `Operation mode of the dormakaba Lyazon device, either \`online\` or \`offline\`.`,
+          ),
+        credential_operation_mode: z
+          .string()
+          .optional()
+          .describe(
+            `Credential operation mode of the dormakaba Lyazon device, either \`online\` or \`offline\`.`,
+          ),
+        wifi_rssi_state: z
+          .string()
+          .optional()
+          .describe(
+            `Wi-Fi signal strength state reported by the dormakaba Lyazon device.`,
+          ),
+        commissioned: z
+          .boolean()
+          .optional()
+          .describe(
+            `Whether the dormakaba Lyazon device has been commissioned.`,
+          ),
+      })
+      .partial()
+      .describe(`Metadata for a dormakaba Lyazon device.`),
+
     omnitec_metadata: z
       .object({
         lock_id: z
