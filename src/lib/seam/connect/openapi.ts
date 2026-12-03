@@ -67175,6 +67175,23 @@ const openapi: OpenAPISpec = {
                           ],
                           type: 'string',
                         },
+                        usage: {
+                          properties: {
+                            managed_device_count: {
+                              format: 'float',
+                              type: 'number',
+                            },
+                            non_sandbox_workspace_count: {
+                              format: 'float',
+                              type: 'number',
+                            },
+                          },
+                          required: [
+                            'managed_device_count',
+                            'non_sandbox_workspace_count',
+                          ],
+                          type: 'object',
+                        },
                       },
                       required: [
                         'organization_id',
@@ -67185,6 +67202,7 @@ const openapi: OpenAPISpec = {
                         'portal_available',
                         'portal_unavailable_reason',
                         'last_reconciled_at',
+                        'usage',
                       ],
                       type: 'object',
                     },
