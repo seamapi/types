@@ -401,7 +401,7 @@ export const access_code_failed_to_revert_external_modifications_event =
     route_path: /access_codes
     undocumented: Unreleased.
     ---
-    Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying \`conflicting_external_modification\` error clears automatically once the device matches.
+    Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying \`conflicting_external_modifications\` error clears automatically once the device matches.
   `)
 
 export type AccessCodeFailedToRevertExternalModificationsEvent = z.infer<

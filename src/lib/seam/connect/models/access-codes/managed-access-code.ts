@@ -43,7 +43,7 @@ const modified_field = z.object({
 const conflicting_external_modification_error = common_access_code_error.extend(
   {
     error_code: z
-      .literal('conflicting_external_modification')
+      .literal('conflicting_external_modifications')
       .describe(error_code_description),
     change_type: z
       .enum(['modified', 'removed', 'deactivated'])
@@ -201,7 +201,7 @@ const _access_code_error_map = z.object({
   no_space_for_access_code_on_device:
     no_space_for_access_code_on_device.optional(),
   duplicate_code_on_device: duplicate_code_on_device.optional(),
-  conflicting_external_modification:
+  conflicting_external_modifications:
     conflicting_external_modification_error.optional(),
   access_code_inactive: access_code_inactive_error.optional(),
   code_constraints_violated: code_constraints_violated.optional(),

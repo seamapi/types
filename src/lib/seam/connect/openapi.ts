@@ -295,7 +295,7 @@ const openapi: OpenAPISpec = {
                     error_code: {
                       description:
                         'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
-                      enum: ['conflicting_external_modification'],
+                      enum: ['conflicting_external_modifications'],
                       type: 'string',
                     },
                     is_access_code_error: {
@@ -26192,7 +26192,7 @@ const openapi: OpenAPISpec = {
           },
           {
             description:
-              'Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `conflicting_external_modification` error clears automatically once the device matches.',
+              'Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `conflicting_external_modifications` error clears automatically once the device matches.',
             properties: {
               access_code_errors: {
                 description: 'Errors associated with the access code.',
@@ -40693,7 +40693,7 @@ const openapi: OpenAPISpec = {
                     error_code: {
                       description:
                         'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
-                      enum: ['conflicting_external_modification'],
+                      enum: ['conflicting_external_modifications'],
                       type: 'string',
                     },
                     is_access_code_error: {
