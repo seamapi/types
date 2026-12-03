@@ -49990,6 +49990,12 @@ const openapi: OpenAPISpec = {
                           'Date and time at which the validity of the new grant starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.',
                         type: 'string',
                       },
+                      workflow_key: {
+                        description:
+                          'Your key for the workflow this Access Grant belongs to, for example a guest stay and the cleaning and inspection visits that serve it. Access codes that Access Grants with the same `workflow_key` place on the same device use credits once, for Access Grants created within 30 days of the first one with that key. Access Grants created from reservations you push with `/customers/push_data` are billed by reservation and do not share credits with Access Grants created here.',
+                        minLength: 1,
+                        type: 'string',
+                      },
                     },
                     required: ['requested_access_methods'],
                     type: 'object',
