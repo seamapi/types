@@ -1574,6 +1574,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -5586,6 +5594,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -11459,6 +11475,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -15316,6 +15340,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -21254,6 +21286,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -23918,6 +23958,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -26760,6 +26808,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -28175,6 +28231,14 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
               error_code: 'access_not_provisioned'
+            }
+          | {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: 'failed_to_delete'
             }
         )[]
         /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -31837,6 +31901,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -32449,6 +32521,14 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
               error_code: 'access_not_provisioned'
+            }
+          | {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: 'failed_to_delete'
             }
         )[]
         /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -34072,6 +34152,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -35484,6 +35572,14 @@ export type Routes = {
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
               error_code: 'access_not_provisioned'
             }
+          | {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: 'failed_to_delete'
+            }
         )[]
         /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
         pending_mutations: (
@@ -35692,6 +35788,14 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
               error_code: 'access_not_provisioned'
+            }
+          | {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: 'failed_to_delete'
             }
         )[]
         /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -41177,6 +41281,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -44106,6 +44218,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -46933,6 +47053,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -50654,6 +50782,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -56336,6 +56472,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -59190,6 +59334,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -74543,6 +74695,25 @@ export type Routes = {
                 occurred_at: string
                 /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
                 event_description: string
+                /** ID of the affected access method. */
+                access_method_id: string
+                /** IDs of the access grants associated with this access method. */
+                access_grant_ids: string[]
+                /** Keys of the access grants associated with this access method (if present). */
+                access_grant_keys?: string[] | undefined
+                event_type: 'access_method.failed_to_delete'
+              }
+            | {
+                /** ID of the event. */
+                event_id: string
+                /** ID of the workspace associated with the event. */
+                workspace_id: string
+                /** Date and time at which the event was created. */
+                created_at: string
+                /** Date and time at which the event occurred. */
+                occurred_at: string
+                /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+                event_description: string
                 /** ID of the connected account. */
                 connected_account_id?: string | undefined
                 /** ID of the access system. */
@@ -77258,6 +77429,7 @@ export type Routes = {
             | 'access_method.created'
             | 'access_method.delay_in_issuing'
             | 'access_method.failed_to_issue'
+            | 'access_method.failed_to_delete'
             | 'acs_system.connected'
             | 'acs_system.added'
             | 'acs_system.disconnected'
@@ -77385,6 +77557,7 @@ export type Routes = {
             | 'access_method.created'
             | 'access_method.delay_in_issuing'
             | 'access_method.failed_to_issue'
+            | 'access_method.failed_to_delete'
             | 'acs_system.connected'
             | 'acs_system.added'
             | 'acs_system.disconnected'
@@ -79274,6 +79447,25 @@ export type Routes = {
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
             event_type: 'access_method.failed_to_issue'
+          }
+        | {
+            /** ID of the event. */
+            event_id: string
+            /** ID of the workspace associated with the event. */
+            workspace_id: string
+            /** Date and time at which the event was created. */
+            created_at: string
+            /** Date and time at which the event occurred. */
+            occurred_at: string
+            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+            event_description: string
+            /** ID of the affected access method. */
+            access_method_id: string
+            /** IDs of the access grants associated with this access method. */
+            access_grant_ids: string[]
+            /** Keys of the access grants associated with this access method (if present). */
+            access_grant_keys?: string[] | undefined
+            event_type: 'access_method.failed_to_delete'
           }
         | {
             /** ID of the event. */
@@ -83825,6 +84017,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -97866,6 +98066,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -100685,6 +100893,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -103502,6 +103718,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -106318,6 +106542,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -114741,6 +114973,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -117576,6 +117816,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -120468,6 +120716,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -124826,6 +125082,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -130448,6 +130712,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -136518,6 +136790,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -139523,6 +139803,7 @@ export type Routes = {
             | 'access_method.created'
             | 'access_method.delay_in_issuing'
             | 'access_method.failed_to_issue'
+            | 'access_method.failed_to_delete'
             | 'acs_system.connected'
             | 'acs_system.added'
             | 'acs_system.disconnected'
@@ -139650,6 +139931,7 @@ export type Routes = {
             | 'access_method.created'
             | 'access_method.delay_in_issuing'
             | 'access_method.failed_to_issue'
+            | 'access_method.failed_to_delete'
             | 'acs_system.connected'
             | 'acs_system.added'
             | 'acs_system.disconnected'
@@ -141509,6 +141791,25 @@ export type Routes = {
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
             event_type: 'access_method.failed_to_issue'
+          }
+        | {
+            /** ID of the event. */
+            event_id: string
+            /** ID of the workspace associated with the event. */
+            workspace_id: string
+            /** Date and time at which the event was created. */
+            created_at: string
+            /** Date and time at which the event occurred. */
+            occurred_at: string
+            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+            event_description: string
+            /** ID of the affected access method. */
+            access_method_id: string
+            /** IDs of the access grants associated with this access method. */
+            access_grant_ids: string[]
+            /** Keys of the access grants associated with this access method (if present). */
+            access_grant_keys?: string[] | undefined
+            event_type: 'access_method.failed_to_delete'
           }
         | {
             /** ID of the event. */
@@ -146813,6 +147114,7 @@ export type Routes = {
         | 'access_method.created'
         | 'access_method.delay_in_issuing'
         | 'access_method.failed_to_issue'
+        | 'access_method.failed_to_delete'
         | 'acs_system.connected'
         | 'acs_system.added'
         | 'acs_system.disconnected'
@@ -146963,6 +147265,7 @@ export type Routes = {
         | 'access_method.created'
         | 'access_method.delay_in_issuing'
         | 'access_method.failed_to_issue'
+        | 'access_method.failed_to_delete'
         | 'acs_system.connected'
         | 'acs_system.added'
         | 'acs_system.disconnected'
@@ -148826,6 +149129,25 @@ export type Routes = {
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
             event_type: 'access_method.failed_to_issue'
+          }
+        | {
+            /** ID of the event. */
+            event_id: string
+            /** ID of the workspace associated with the event. */
+            workspace_id: string
+            /** Date and time at which the event was created. */
+            created_at: string
+            /** Date and time at which the event occurred. */
+            occurred_at: string
+            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+            event_description: string
+            /** ID of the affected access method. */
+            access_method_id: string
+            /** IDs of the access grants associated with this access method. */
+            access_grant_ids: string[]
+            /** Keys of the access grants associated with this access method (if present). */
+            access_grant_keys?: string[] | undefined
+            event_type: 'access_method.failed_to_delete'
           }
         | {
             /** ID of the event. */
@@ -155560,6 +155882,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -157463,6 +157793,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -160280,6 +160618,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -163102,6 +163448,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -165920,6 +166274,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -168742,6 +169104,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -171558,6 +171928,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -174378,6 +174756,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -177194,6 +177580,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -180014,6 +180408,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -182830,6 +183232,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -185651,6 +186061,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -188585,6 +189003,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -194204,6 +194630,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -197028,6 +197462,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -205441,6 +205883,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -208494,6 +208944,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -211348,6 +211806,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -214402,6 +214868,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -217351,6 +217825,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
@@ -233586,6 +234068,14 @@ export type Routes = {
                           /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                           error_code: 'access_not_provisioned'
                         }
+                      | {
+                          /** Date and time at which Seam created the error. */
+                          created_at: string
+                          /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                          message: string
+                          /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                          error_code: 'failed_to_delete'
+                        }
                     )[]
                     /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
                     pending_mutations: (
@@ -236368,6 +236858,14 @@ export type Routes = {
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
                   }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
               pending_mutations: (
@@ -238664,6 +239162,25 @@ export type Routes = {
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
                   event_type: 'access_method.failed_to_issue'
+                }
+              | {
+                  /** ID of the event. */
+                  event_id: string
+                  /** ID of the workspace associated with the event. */
+                  workspace_id: string
+                  /** Date and time at which the event was created. */
+                  created_at: string
+                  /** Date and time at which the event occurred. */
+                  occurred_at: string
+                  /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+                  event_description: string
+                  /** ID of the affected access method. */
+                  access_method_id: string
+                  /** IDs of the access grants associated with this access method. */
+                  access_grant_ids: string[]
+                  /** Keys of the access grants associated with this access method (if present). */
+                  access_grant_keys?: string[] | undefined
+                  event_type: 'access_method.failed_to_delete'
                 }
               | {
                   /** ID of the event. */
@@ -244978,6 +245495,14 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
                     error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
                   }
               )[]
               /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
