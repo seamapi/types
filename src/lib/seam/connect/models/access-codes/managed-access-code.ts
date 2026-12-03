@@ -226,8 +226,8 @@ const common_access_code_warning = z.object({
 const warning_code_description =
   'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.'
 
-const external_modification_in_effect_warning = common_access_code_warning
-  .extend({
+const external_modification_in_effect_warning =
+  common_access_code_warning.extend({
     warning_code: z
       .literal('external_modification_in_effect')
       .describe(warning_code_description),
@@ -243,10 +243,12 @@ const external_modification_in_effect_warning = common_access_code_warning
       .describe(
         'List of fields that were changed externally, with their previous and new values.',
       ),
-  })
-  .describe(
-    'Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.',
-  )
+  }).describe(`
+    ---
+    deprecated: Seam updates the access code to match the device instead. Use \`display_status\` to show that a code was deactivated.
+    ---
+    Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.
+    `)
 
 const code_rotates_periodically = common_access_code_warning
   .extend({

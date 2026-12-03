@@ -477,6 +477,7 @@ export const access_code_modified_external_to_seam_event =
     event_type: z.literal('access_code.modified_external_to_seam'),
   }).describe(`
     ---
+    deprecated: Use \`access_code.code_changed\`, \`access_code.time_frame_changed\`, and \`access_code.failed_to_revert_external_modifications\` instead. When a code does not allow external modifications and Seam sets it back in time, no event is emitted.
     route_path: /access_codes
     ---
     An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was modified outside of Seam.
@@ -491,6 +492,7 @@ export const access_code_deleted_external_to_seam_event =
     event_type: z.literal('access_code.deleted_external_to_seam'),
   }).describe(`
     ---
+    deprecated: Use \`access_code.deleted\` and \`access_code.failed_to_revert_external_modifications\` instead. When a code does not allow external modifications and Seam sets it back in time, no event is emitted.
     route_path: /access_codes
     ---
     An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was deleted outside of Seam.

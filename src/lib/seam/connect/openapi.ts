@@ -1511,6 +1511,7 @@ const openapi: OpenAPISpec = {
                   type: 'object',
                 },
                 {
+                  deprecated: true,
                   description:
                     'Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.',
                   properties: {
@@ -1566,6 +1567,8 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'warning_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Seam updates the access code to match the device instead. Use `display_status` to show that a code was deactivated.',
                 },
                 {
                   description: 'Delay in setting code on device.',
@@ -27357,6 +27360,7 @@ const openapi: OpenAPISpec = {
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was modified outside of Seam.',
             properties: {
@@ -27435,9 +27439,12 @@ const openapi: OpenAPISpec = {
               'event_type',
             ],
             type: 'object',
+            'x-deprecated':
+              'Use `access_code.code_changed`, `access_code.time_frame_changed`, and `access_code.failed_to_revert_external_modifications` instead. When a code does not allow external modifications and Seam sets it back in time, no event is emitted.',
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was deleted outside of Seam.',
             properties: {
@@ -27516,6 +27523,8 @@ const openapi: OpenAPISpec = {
               'event_type',
             ],
             type: 'object',
+            'x-deprecated':
+              'Use `access_code.deleted` and `access_code.failed_to_revert_external_modifications` instead. When a code does not allow external modifications and Seam sets it back in time, no event is emitted.',
             'x-route-path': '/access_codes',
           },
           {
@@ -41587,6 +41596,7 @@ const openapi: OpenAPISpec = {
                   type: 'object',
                 },
                 {
+                  deprecated: true,
                   description:
                     'Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.',
                   properties: {
@@ -41642,6 +41652,8 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'warning_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Seam updates the access code to match the device instead. Use `display_status` to show that a code was deactivated.',
                 },
                 {
                   description: 'Delay in setting code on device.',
