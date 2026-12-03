@@ -607,7 +607,7 @@ export const access_code = z.object({
     .describe(
       'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.',
     ),
-  is_external_modification_allowed: z.boolean().describe(`
+  is_external_modification_allowed: z.boolean().optional().describe(`
       ---
       deprecated: Use \`allow_external_modifications\` instead.
       ---

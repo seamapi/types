@@ -1864,7 +1864,6 @@ const openapi: OpenAPISpec = {
           'display_status',
           'is_backup_access_code_available',
           'allow_external_modifications',
-          'is_external_modification_allowed',
           'is_one_time_use',
           'is_offline_access_code',
           'pending_mutations',

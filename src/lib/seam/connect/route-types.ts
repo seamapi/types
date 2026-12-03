@@ -3316,7 +3316,7 @@ export type Routes = {
         allow_external_modifications: boolean
         /**
          * @deprecated Use `allow_external_modifications` instead.*/
-        is_external_modification_allowed: boolean
+        is_external_modification_allowed?: boolean | undefined
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
         /** Indicates whether the access code is intended for use in offline scenarios. If `true`, this code can be created on a device without a network connection. */
@@ -3931,7 +3931,7 @@ export type Routes = {
         allow_external_modifications: boolean
         /**
          * @deprecated Use `allow_external_modifications` instead.*/
-        is_external_modification_allowed: boolean
+        is_external_modification_allowed?: boolean | undefined
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
         /** Indicates whether the access code is intended for use in offline scenarios. If `true`, this code can be created on a device without a network connection. */
@@ -7365,7 +7365,7 @@ export type Routes = {
         allow_external_modifications: boolean
         /**
          * @deprecated Use `allow_external_modifications` instead.*/
-        is_external_modification_allowed: boolean
+        is_external_modification_allowed?: boolean | undefined
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
         /** Indicates whether the access code is intended for use in offline scenarios. If `true`, this code can be created on a device without a network connection. */
@@ -8089,7 +8089,7 @@ export type Routes = {
         allow_external_modifications: boolean
         /**
          * @deprecated Use `allow_external_modifications` instead.*/
-        is_external_modification_allowed: boolean
+        is_external_modification_allowed?: boolean | undefined
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
         /** Indicates whether the access code is intended for use in offline scenarios. If `true`, this code can be created on a device without a network connection. */
@@ -8691,7 +8691,7 @@ export type Routes = {
         allow_external_modifications: boolean
         /**
          * @deprecated Use `allow_external_modifications` instead.*/
-        is_external_modification_allowed: boolean
+        is_external_modification_allowed?: boolean | undefined
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
         /** Indicates whether the access code is intended for use in offline scenarios. If `true`, this code can be created on a device without a network connection. */
@@ -9270,7 +9270,7 @@ export type Routes = {
         allow_external_modifications: boolean
         /**
          * @deprecated Use `allow_external_modifications` instead.*/
-        is_external_modification_allowed: boolean
+        is_external_modification_allowed?: boolean | undefined
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
         /** Indicates whether the access code is intended for use in offline scenarios. If `true`, this code can be created on a device without a network connection. */
@@ -242796,7 +242796,7 @@ export type Routes = {
               allow_external_modifications: boolean
               /**
                * @deprecated Use `allow_external_modifications` instead.*/
-              is_external_modification_allowed: boolean
+              is_external_modification_allowed?: boolean | undefined
               /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
               is_one_time_use: boolean
               /** Indicates whether the access code is intended for use in offline scenarios. If `true`, this code can be created on a device without a network connection. */
