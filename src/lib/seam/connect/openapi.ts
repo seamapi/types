@@ -12,6 +12,11 @@ const openapi: OpenAPISpec = {
             format: 'uuid',
             type: 'string',
           },
+          allow_external_modifications: {
+            description:
+              'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.',
+            type: 'boolean',
+          },
           code: {
             description:
               'Code used for access. Typically, a numeric or alphanumeric string.',
@@ -1103,9 +1108,9 @@ const openapi: OpenAPISpec = {
             type: 'boolean',
           },
           is_external_modification_allowed: {
-            description:
-              'Indicates whether changes to the access code from external sources are permitted.',
+            deprecated: true,
             type: 'boolean',
+            'x-deprecated': 'Use `allow_external_modifications` instead.',
           },
           is_managed: {
             description: 'Indicates whether Seam manages the access code.',
@@ -1858,6 +1863,7 @@ const openapi: OpenAPISpec = {
           'status',
           'display_status',
           'is_backup_access_code_available',
+          'allow_external_modifications',
           'is_external_modification_allowed',
           'is_one_time_use',
           'is_offline_access_code',
@@ -47914,8 +47920,14 @@ const openapi: OpenAPISpec = {
               schema: {
                 properties: {
                   allow_external_modification: {
+                    deprecated: true,
+                    type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
+                  },
+                  allow_external_modifications: {
                     description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.',
+                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.',
                     type: 'boolean',
                   },
                   attempt_for_offline_device: {
@@ -47947,9 +47959,10 @@ const openapi: OpenAPISpec = {
                     type: 'string',
                   },
                   is_external_modification_allowed: {
-                    description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.',
+                    deprecated: true,
                     type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
                   },
                   is_offline_access_code: {
                     description:
@@ -48056,8 +48069,14 @@ const openapi: OpenAPISpec = {
               schema: {
                 properties: {
                   allow_external_modification: {
+                    deprecated: true,
+                    type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
+                  },
+                  allow_external_modifications: {
                     description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.',
+                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.',
                     type: 'boolean',
                   },
                   attempt_for_offline_device: {
@@ -48090,9 +48109,10 @@ const openapi: OpenAPISpec = {
                     type: 'string',
                   },
                   is_external_modification_allowed: {
-                    description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.',
+                    deprecated: true,
                     type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
                   },
                   name: {
                     description:
@@ -48997,8 +49017,14 @@ const openapi: OpenAPISpec = {
                     type: 'string',
                   },
                   allow_external_modification: {
+                    deprecated: true,
+                    type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
+                  },
+                  allow_external_modifications: {
                     description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the access code is allowed.',
+                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.',
                     type: 'boolean',
                   },
                   force: {
@@ -49007,9 +49033,10 @@ const openapi: OpenAPISpec = {
                     type: 'boolean',
                   },
                   is_external_modification_allowed: {
-                    description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the access code is allowed.',
+                    deprecated: true,
                     type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
                   },
                 },
                 required: ['access_code_id'],
@@ -49305,8 +49332,14 @@ const openapi: OpenAPISpec = {
                     type: 'string',
                   },
                   allow_external_modification: {
+                    deprecated: true,
+                    type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
+                  },
+                  allow_external_modifications: {
                     description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed.',
+                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed.',
                     type: 'boolean',
                   },
                   force: {
@@ -49315,9 +49348,10 @@ const openapi: OpenAPISpec = {
                     type: 'boolean',
                   },
                   is_external_modification_allowed: {
-                    description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed.',
+                    deprecated: true,
                     type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
                   },
                   is_managed: { type: 'boolean' },
                 },
@@ -49375,8 +49409,14 @@ const openapi: OpenAPISpec = {
                     type: 'string',
                   },
                   allow_external_modification: {
+                    deprecated: true,
+                    type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
+                  },
+                  allow_external_modifications: {
                     description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.',
+                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.',
                     type: 'boolean',
                   },
                   attempt_for_offline_device: {
@@ -49402,9 +49442,10 @@ const openapi: OpenAPISpec = {
                     type: 'string',
                   },
                   is_external_modification_allowed: {
-                    description:
-                      'Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.',
+                    deprecated: true,
                     type: 'boolean',
+                    'x-deprecated':
+                      'Use `allow_external_modifications` instead.',
                   },
                   is_managed: {
                     description:
