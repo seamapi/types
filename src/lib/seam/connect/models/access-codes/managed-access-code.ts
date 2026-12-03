@@ -602,11 +602,16 @@ export const access_code = z.object({
     .describe(
       'Identifier of the pulled backup access code. Used to associate the pulled backup access code with the original access code.',
     ),
-  is_external_modification_allowed: z
+  allow_external_modifications: z
     .boolean()
     .describe(
-      'Indicates whether changes to the access code from external sources are permitted.',
+      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.',
     ),
+  is_external_modification_allowed: z.boolean().describe(`
+      ---
+      deprecated: Use \`allow_external_modifications\` instead.
+      ---
+    `),
   is_one_time_use: z
     .boolean()
     .describe(

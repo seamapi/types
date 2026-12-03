@@ -27,9 +27,13 @@ export type Routes = {
       prefer_native_scheduling?: boolean | undefined
       /** Indicates whether to use a [backup access code pool](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/backup-access-codes) provided by Seam. If `true`, you can use [`/access_codes/pull_backup_access_code`](https://www.seam.co/docs/api/access_codes/pull_backup_access_code). */
       use_backup_access_code_pool?: boolean | undefined
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`. */
+      /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`. */
+      allow_external_modifications?: boolean | undefined
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       allow_external_modification?: boolean | undefined
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`. */
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       is_external_modification_allowed?: boolean | undefined
       /** Preferred code length. Only applicable if you do not specify a `code`. If the affected device does not support the preferred code length, Seam reverts to using the shortest supported code length. */
       preferred_code_length?: number | undefined
@@ -3308,7 +3312,10 @@ export type Routes = {
         is_backup?: boolean | undefined
         /** Identifier of the pulled backup access code. Used to associate the pulled backup access code with the original access code. */
         pulled_backup_access_code_id?: (string | null) | undefined
-        /** Indicates whether changes to the access code from external sources are permitted. */
+        /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. */
+        allow_external_modifications: boolean
+        /**
+         * @deprecated Use `allow_external_modifications` instead.*/
         is_external_modification_allowed: boolean
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
@@ -3456,9 +3463,13 @@ export type Routes = {
       attempt_for_offline_device?: boolean
       /** Indicates whether [native scheduling](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#native-scheduling) should be used for time-bound codes when supported by the provider. Default: `true`. */
       prefer_native_scheduling?: boolean | undefined
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`. */
+      /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`. */
+      allow_external_modifications?: boolean | undefined
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       allow_external_modification?: boolean | undefined
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`. */
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       is_external_modification_allowed?: boolean | undefined
       /** Indicates whether to use a [backup access code pool](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/backup-access-codes) provided by Seam. If `true`, you can use [`/access_codes/pull_backup_access_code`](https://www.seam.co/docs/api/access_codes/pull_backup_access_code). */
       use_backup_access_code_pool?: boolean | undefined
@@ -3916,7 +3927,10 @@ export type Routes = {
         is_backup?: boolean | undefined
         /** Identifier of the pulled backup access code. Used to associate the pulled backup access code with the original access code. */
         pulled_backup_access_code_id?: (string | null) | undefined
-        /** Indicates whether changes to the access code from external sources are permitted. */
+        /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. */
+        allow_external_modifications: boolean
+        /**
+         * @deprecated Use `allow_external_modifications` instead.*/
         is_external_modification_allowed: boolean
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
@@ -7347,7 +7361,10 @@ export type Routes = {
         is_backup?: boolean | undefined
         /** Identifier of the pulled backup access code. Used to associate the pulled backup access code with the original access code. */
         pulled_backup_access_code_id?: (string | null) | undefined
-        /** Indicates whether changes to the access code from external sources are permitted. */
+        /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. */
+        allow_external_modifications: boolean
+        /**
+         * @deprecated Use `allow_external_modifications` instead.*/
         is_external_modification_allowed: boolean
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
@@ -8068,7 +8085,10 @@ export type Routes = {
         is_backup?: boolean | undefined
         /** Identifier of the pulled backup access code. Used to associate the pulled backup access code with the original access code. */
         pulled_backup_access_code_id?: (string | null) | undefined
-        /** Indicates whether changes to the access code from external sources are permitted. */
+        /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. */
+        allow_external_modifications: boolean
+        /**
+         * @deprecated Use `allow_external_modifications` instead.*/
         is_external_modification_allowed: boolean
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
@@ -8667,7 +8687,10 @@ export type Routes = {
         is_backup?: boolean | undefined
         /** Identifier of the pulled backup access code. Used to associate the pulled backup access code with the original access code. */
         pulled_backup_access_code_id?: (string | null) | undefined
-        /** Indicates whether changes to the access code from external sources are permitted. */
+        /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. */
+        allow_external_modifications: boolean
+        /**
+         * @deprecated Use `allow_external_modifications` instead.*/
         is_external_modification_allowed: boolean
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
@@ -9243,7 +9266,10 @@ export type Routes = {
         is_backup?: boolean | undefined
         /** Identifier of the pulled backup access code. Used to associate the pulled backup access code with the original access code. */
         pulled_backup_access_code_id?: (string | null) | undefined
-        /** Indicates whether changes to the access code from external sources are permitted. */
+        /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. */
+        allow_external_modifications: boolean
+        /**
+         * @deprecated Use `allow_external_modifications` instead.*/
         is_external_modification_allowed: boolean
         /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
         is_one_time_use: boolean
@@ -9882,9 +9908,13 @@ export type Routes = {
     jsonBody: {
       /** ID of the unmanaged access code that you want to convert to a managed access code. */
       access_code_id: string
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the access code is allowed. */
+      /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. */
+      allow_external_modifications?: boolean | undefined
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       is_external_modification_allowed?: boolean | undefined
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the access code is allowed. */
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       allow_external_modification?: boolean | undefined
       /** Indicates whether to force the access code conversion. To switch management of an access code from one Seam workspace to another, set `force` to `true`. */
       force?: boolean | undefined
@@ -13707,9 +13737,13 @@ export type Routes = {
       /** ID of the unmanaged access code that you want to update. */
       access_code_id: string
       is_managed: boolean
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. */
+      /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. */
+      allow_external_modifications?: boolean | undefined
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       allow_external_modification?: boolean | undefined
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. */
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       is_external_modification_allowed?: boolean | undefined
       /** Indicates whether to force the unmanaged access code update. */
       force?: boolean | undefined
@@ -13739,9 +13773,13 @@ export type Routes = {
       /** Code to be used for access. */
       code?: string | undefined
       attempt_for_offline_device?: boolean
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`. */
+      /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`. */
+      allow_external_modifications?: boolean | undefined
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       allow_external_modification?: boolean | undefined
-      /** Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`. */
+      /**
+       * @deprecated Use `allow_external_modifications` instead.*/
       is_external_modification_allowed?: boolean | undefined
       /** ID of the access code that you want to update. */
       access_code_id: string
@@ -242754,7 +242792,10 @@ export type Routes = {
               is_backup?: boolean | undefined
               /** Identifier of the pulled backup access code. Used to associate the pulled backup access code with the original access code. */
               pulled_backup_access_code_id?: (string | null) | undefined
-              /** Indicates whether changes to the access code from external sources are permitted. */
+              /** Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. */
+              allow_external_modifications: boolean
+              /**
+               * @deprecated Use `allow_external_modifications` instead.*/
               is_external_modification_allowed: boolean
               /** Indicates whether the access code can only be used once. If `true`, the code becomes invalid after the first use. */
               is_one_time_use: boolean
