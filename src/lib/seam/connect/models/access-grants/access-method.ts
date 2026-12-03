@@ -169,10 +169,20 @@ const access_not_provisioned_error = common_access_method_error.extend({
     Indicates that the access system rejected the access that Seam tried to set up for this access method, so its credential cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access.
   `)
 
+const failed_to_delete_error = common_access_method_error.extend({
+  error_code: z.literal('failed_to_delete').describe(error_code_description),
+}).describe(`
+    ---
+    resource_type: access_method
+    ---
+    Indicates that Seam has not removed this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and this error clears automatically once the access method is removed.
+  `)
+
 const access_method_error = z
   .discriminatedUnion('error_code', [
     failed_to_issue_error,
     access_not_provisioned_error,
+    failed_to_delete_error,
   ])
   .describe(
     'Error associated with the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant).',
@@ -181,6 +191,7 @@ const access_method_error = z
 const _access_method_error_map = z.object({
   failed_to_issue: failed_to_issue_error.optional(),
   access_not_provisioned: access_not_provisioned_error.optional(),
+  failed_to_delete: failed_to_delete_error.optional(),
 })
 
 export type AccessMethodErrorMap = z.infer<typeof _access_method_error_map>

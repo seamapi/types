@@ -115,6 +115,15 @@ export const access_method_failed_to_issue_event = access_method_event.extend({
     Seam was unable to issue this access method before its access grant started, so the recipient may be unable to access the space. This usually points to a problem that needs attention, such as an offline or disconnected device. Seam keeps retrying, and the accompanying \`failed_to_issue\` error clears automatically if the access method is eventually issued.
   `)
 
+export const access_method_failed_to_delete_event = access_method_event.extend({
+  event_type: z.literal('access_method.failed_to_delete'),
+}).describe(`
+    ---
+    route_path: /access_methods
+    ---
+    Seam has not removed this access method from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and the accompanying \`failed_to_delete\` error clears automatically once the access method is removed.
+  `)
+
 export type AccessMethodCreatedEvent = z.infer<
   typeof access_method_created_event
 >
@@ -132,4 +141,5 @@ export const access_method_events = [
   access_method_created_event,
   access_method_delay_in_issuing_event,
   access_method_failed_to_issue_event,
+  access_method_failed_to_delete_event,
 ] as const

@@ -2707,6 +2707,32 @@ const openapi: OpenAPISpec = {
                   type: 'object',
                   'x-resource-type': 'access_method',
                 },
+                {
+                  description:
+                    'Indicates that Seam has not removed this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and this error clears automatically once the access method is removed.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the error.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    error_code: {
+                      description:
+                        'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                      enum: ['failed_to_delete'],
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'error_code'],
+                  type: 'object',
+                  'x-resource-type': 'access_method',
+                },
               ],
             },
             type: 'array',
@@ -10618,6 +10644,32 @@ const openapi: OpenAPISpec = {
                               description:
                                 'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
                               enum: ['access_not_provisioned'],
+                              type: 'string',
+                            },
+                            message: {
+                              description:
+                                'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                              type: 'string',
+                            },
+                          },
+                          required: ['created_at', 'message', 'error_code'],
+                          type: 'object',
+                          'x-resource-type': 'access_method',
+                        },
+                        {
+                          description:
+                            'Indicates that Seam has not removed this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and this error clears automatically once the access method is removed.',
+                          properties: {
+                            created_at: {
+                              description:
+                                'Date and time at which Seam created the error.',
+                              format: 'date-time',
+                              type: 'string',
+                            },
+                            error_code: {
+                              description:
+                                'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                              enum: ['failed_to_delete'],
                               type: 'string',
                             },
                             message: {
@@ -29020,6 +29072,70 @@ const openapi: OpenAPISpec = {
           },
           {
             description:
+              'Seam has not removed this access method from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and the accompanying `failed_to_delete` error clears automatically once the access method is removed.',
+            properties: {
+              access_grant_ids: {
+                description:
+                  'IDs of the access grants associated with this access method.',
+                items: { format: 'uuid', type: 'string' },
+                type: 'array',
+              },
+              access_grant_keys: {
+                description:
+                  'Keys of the access grants associated with this access method (if present).',
+                items: { type: 'string' },
+                type: 'array',
+              },
+              access_method_id: {
+                description: 'ID of the affected access method.',
+                format: 'uuid',
+                type: 'string',
+              },
+              created_at: {
+                description: 'Date and time at which the event was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              event_description: {
+                description:
+                  'Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.',
+                type: 'string',
+              },
+              event_id: {
+                description: 'ID of the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+              event_type: {
+                enum: ['access_method.failed_to_delete'],
+                type: 'string',
+              },
+              occurred_at: {
+                description: 'Date and time at which the event occurred.',
+                format: 'date-time',
+                type: 'string',
+              },
+              workspace_id: {
+                description: 'ID of the workspace associated with the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+            },
+            required: [
+              'event_id',
+              'workspace_id',
+              'created_at',
+              'occurred_at',
+              'event_description',
+              'access_method_id',
+              'access_grant_ids',
+              'event_type',
+            ],
+            type: 'object',
+            'x-route-path': '/access_methods',
+          },
+          {
+            description:
               'An [access system](https://www.seam.co/docs/low-level-apis/access-systems) was connected.',
             properties: {
               acs_system_id: {
@@ -42734,6 +42850,32 @@ const openapi: OpenAPISpec = {
                       description:
                         'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
                       enum: ['access_not_provisioned'],
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'error_code'],
+                  type: 'object',
+                  'x-resource-type': 'access_method',
+                },
+                {
+                  description:
+                    'Indicates that Seam has not removed this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and this error clears automatically once the access method is removed.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the error.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    error_code: {
+                      description:
+                        'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                      enum: ['failed_to_delete'],
                       type: 'string',
                     },
                     message: {
@@ -64146,6 +64288,7 @@ const openapi: OpenAPISpec = {
                 'access_method.created',
                 'access_method.delay_in_issuing',
                 'access_method.failed_to_issue',
+                'access_method.failed_to_delete',
                 'acs_system.connected',
                 'acs_system.added',
                 'acs_system.disconnected',
@@ -64279,6 +64422,7 @@ const openapi: OpenAPISpec = {
                   'access_method.created',
                   'access_method.delay_in_issuing',
                   'access_method.failed_to_issue',
+                  'access_method.failed_to_delete',
                   'acs_system.connected',
                   'acs_system.added',
                   'acs_system.disconnected',
@@ -78363,6 +78507,7 @@ const openapi: OpenAPISpec = {
                 'access_method.created',
                 'access_method.delay_in_issuing',
                 'access_method.failed_to_issue',
+                'access_method.failed_to_delete',
                 'acs_system.connected',
                 'acs_system.added',
                 'acs_system.disconnected',
@@ -78497,6 +78642,7 @@ const openapi: OpenAPISpec = {
                   'access_method.created',
                   'access_method.delay_in_issuing',
                   'access_method.failed_to_issue',
+                  'access_method.failed_to_delete',
                   'acs_system.connected',
                   'acs_system.added',
                   'acs_system.disconnected',
@@ -82254,6 +82400,7 @@ const openapi: OpenAPISpec = {
                       'access_method.created',
                       'access_method.delay_in_issuing',
                       'access_method.failed_to_issue',
+                      'access_method.failed_to_delete',
                       'acs_system.connected',
                       'acs_system.added',
                       'acs_system.disconnected',
@@ -82473,6 +82620,7 @@ const openapi: OpenAPISpec = {
                       'access_method.created',
                       'access_method.delay_in_issuing',
                       'access_method.failed_to_issue',
+                      'access_method.failed_to_delete',
                       'acs_system.connected',
                       'acs_system.added',
                       'acs_system.disconnected',
