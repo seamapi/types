@@ -361,6 +361,53 @@ export type AccessCodeFailedToUpdateEvent = z.infer<
   typeof access_code_failed_to_update_event
 >
 
+const access_code_external_modification_values = z.object({
+  code: z.string().nullable().optional().describe('PIN code.'),
+  starts_at: z.string().nullable().optional().describe('Start time.'),
+  ends_at: z.string().nullable().optional().describe('End time.'),
+})
+
+export const access_code_failed_to_revert_external_modifications_event =
+  access_code_event
+    .extend({
+      event_type: z.literal(
+        'access_code.failed_to_revert_external_modifications',
+      ),
+      modified_from: access_code_external_modification_values
+        .optional()
+        .describe(
+          'Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device.',
+        ),
+      modified_to: access_code_external_modification_values
+        .optional()
+        .describe(
+          'Values found on the device for the properties that were changed outside Seam.',
+        ),
+      is_access_code_deleted_externally: z
+        .boolean()
+        .optional()
+        .describe(
+          'Indicates whether the access code was removed from the device outside Seam.',
+        ),
+      is_access_code_deactivated_externally: z
+        .boolean()
+        .optional()
+        .describe(
+          'Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended.',
+        ),
+    })
+    .extend(access_code_event_issue_properties).describe(`
+    ---
+    route_path: /access_codes
+    undocumented: Unreleased.
+    ---
+    Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying \`conflicting_external_modification\` error clears automatically once the device matches.
+  `)
+
+export type AccessCodeFailedToRevertExternalModificationsEvent = z.infer<
+  typeof access_code_failed_to_revert_external_modifications_event
+>
+
 export const access_code_failed_to_delete_event = access_code_event
   .extend({
     event_type: z.literal('access_code.failed_to_delete'),
@@ -544,6 +591,7 @@ export const access_code_events = [
   access_code_delay_in_issuing_event,
   access_code_failed_to_issue_event,
   access_code_failed_to_update_event,
+  access_code_failed_to_revert_external_modifications_event,
   access_code_failed_to_delete_event,
   access_code_deleted_event,
   access_code_delay_in_removing_from_device_event,
