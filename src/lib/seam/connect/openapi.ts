@@ -66781,6 +66781,9 @@ const openapi: OpenAPISpec = {
                           ],
                           type: 'object',
                         },
+                        is_open_outside_notice_total_complete: {
+                          type: 'boolean',
+                        },
                         last_reconciled_at: {
                           format: 'date-time',
                           nullable: true,
@@ -66822,6 +66825,7 @@ const openapi: OpenAPISpec = {
                         'service_status',
                         'collections_case',
                         'open_outside_notice_by_currency',
+                        'is_open_outside_notice_total_complete',
                         'portal_available',
                         'portal_unavailable_reason',
                         'last_reconciled_at',
