@@ -2947,7 +2947,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -3562,7 +3562,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -6996,7 +6996,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -7720,7 +7720,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -8322,7 +8322,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -8901,7 +8901,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -9513,7 +9513,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -12846,7 +12846,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -13332,7 +13332,7 @@ export type Routes = {
               /** Date and time at which Seam created the error. */
               created_at?: string | undefined
               /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-              error_code: 'conflicting_external_modification'
+              error_code: 'conflicting_external_modifications'
               /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
               change_type?: ('modified' | 'removed' | 'deactivated') | undefined
               /** List of fields that were changed externally, with their previous and new values. */
@@ -241951,7 +241951,7 @@ export type Routes = {
                     /** Date and time at which Seam created the error. */
                     created_at?: string | undefined
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-                    error_code: 'conflicting_external_modification'
+                    error_code: 'conflicting_external_modifications'
                     /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
                     change_type?:
                       ('modified' | 'removed' | 'deactivated') | undefined
@@ -242425,7 +242425,7 @@ export type Routes = {
                     /** Date and time at which Seam created the error. */
                     created_at?: string | undefined
                     /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
-                    error_code: 'conflicting_external_modification'
+                    error_code: 'conflicting_external_modifications'
                     /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
                     change_type?:
                       ('modified' | 'removed' | 'deactivated') | undefined
