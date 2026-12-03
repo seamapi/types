@@ -133704,7 +133704,7 @@ export type Routes = {
           referred_at: string
           /** How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown. */
           referred_name: string | null
-          /** Whether the referred organization has signed up only, or has also paid Seam. */
+          /** Whether the referred organization has only signed up, or has also earned the organization a commission. */
           status: 'signed_up' | 'paying'
           /** Rewards earned from this referral, in cents. */
           earned_cents: number
@@ -133774,7 +133774,7 @@ export type Routes = {
           referred_at: string
           /** How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown. */
           referred_name: string | null
-          /** Whether the referred organization has signed up only, or has also paid Seam. */
+          /** Whether the referred organization has only signed up, or has also earned the organization a commission. */
           status: 'signed_up' | 'paying'
           /** Rewards earned from this referral, in cents. */
           earned_cents: number
@@ -133844,7 +133844,7 @@ export type Routes = {
           referred_at: string
           /** How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown. */
           referred_name: string | null
-          /** Whether the referred organization has signed up only, or has also paid Seam. */
+          /** Whether the referred organization has only signed up, or has also earned the organization a commission. */
           status: 'signed_up' | 'paying'
           /** Rewards earned from this referral, in cents. */
           earned_cents: number
@@ -133914,7 +133914,7 @@ export type Routes = {
           referred_at: string
           /** How to show who signed up: first name and last initial, otherwise a masked email, or null if unknown. */
           referred_name: string | null
-          /** Whether the referred organization has signed up only, or has also paid Seam. */
+          /** Whether the referred organization has only signed up, or has also earned the organization a commission. */
           status: 'signed_up' | 'paying'
           /** Rewards earned from this referral, in cents. */
           earned_cents: number
