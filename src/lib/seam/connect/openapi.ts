@@ -67413,6 +67413,20 @@ const openapi: OpenAPISpec = {
                           type: 'array',
                         },
                         organization_id: { format: 'uuid', type: 'string' },
+                        plan: {
+                          properties: {
+                            plan_kind: {
+                              enum: ['enterprise', 'self_serve', 'unknown'],
+                              type: 'string',
+                            },
+                            subscription_status: {
+                              nullable: true,
+                              type: 'string',
+                            },
+                          },
+                          required: ['plan_kind', 'subscription_status'],
+                          type: 'object',
+                        },
                         portal_available: { type: 'boolean' },
                         portal_unavailable_reason: {
                           enum: [
@@ -67433,6 +67447,10 @@ const openapi: OpenAPISpec = {
                         },
                         usage: {
                           properties: {
+                            acs_entrance_count: {
+                              format: 'float',
+                              type: 'number',
+                            },
                             managed_device_count: {
                               format: 'float',
                               type: 'number',
@@ -67441,10 +67459,16 @@ const openapi: OpenAPISpec = {
                               format: 'float',
                               type: 'number',
                             },
+                            total_billable_count: {
+                              format: 'float',
+                              type: 'number',
+                            },
                           },
                           required: [
                             'managed_device_count',
                             'non_sandbox_workspace_count',
+                            'acs_entrance_count',
+                            'total_billable_count',
                           ],
                           type: 'object',
                         },
@@ -67459,6 +67483,7 @@ const openapi: OpenAPISpec = {
                         'portal_unavailable_reason',
                         'last_reconciled_at',
                         'usage',
+                        'plan',
                       ],
                       type: 'object',
                     },

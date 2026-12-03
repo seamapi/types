@@ -132570,6 +132570,12 @@ export type Routes = {
         usage: {
           managed_device_count: number
           non_sandbox_workspace_count: number
+          acs_entrance_count: number
+          total_billable_count: number
+        }
+        plan: {
+          plan_kind: 'enterprise' | 'self_serve' | 'unknown'
+          subscription_status: string | null
         }
       }
     }
