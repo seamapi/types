@@ -74539,6 +74539,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.issued'
                 /** The actual PIN code for code access methods (only present when mode is 'code'). */
                 code?: string | undefined
@@ -74562,6 +74565,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.revoked'
               }
             | {
@@ -74581,6 +74587,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.card_encoding_required'
               }
             | {
@@ -74600,6 +74609,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.deleted'
                 /** IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device. */
                 failed_to_delete_access_code_ids?: string[] | undefined
@@ -74621,6 +74633,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.reissued'
                 /** The actual PIN code for code access methods (only present when mode is 'code'). */
                 code?: string | undefined
@@ -74644,6 +74659,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.created'
               }
             | {
@@ -74663,6 +74681,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.delay_in_issuing'
               }
             | {
@@ -74682,6 +74703,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.failed_to_issue'
               }
             | {
@@ -74701,6 +74725,9 @@ export type Routes = {
                 access_grant_ids: string[]
                 /** Keys of the access grants associated with this access method (if present). */
                 access_grant_keys?: string[] | undefined
+                /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                mode?:
+                  ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                 event_type: 'access_method.failed_to_delete'
               }
             | {
@@ -79303,6 +79330,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.issued'
             /** The actual PIN code for code access methods (only present when mode is 'code'). */
             code?: string | undefined
@@ -79326,6 +79355,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.revoked'
           }
         | {
@@ -79345,6 +79376,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.card_encoding_required'
           }
         | {
@@ -79364,6 +79397,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.deleted'
             /** IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device. */
             failed_to_delete_access_code_ids?: string[] | undefined
@@ -79385,6 +79420,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.reissued'
             /** The actual PIN code for code access methods (only present when mode is 'code'). */
             code?: string | undefined
@@ -79408,6 +79445,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.created'
           }
         | {
@@ -79427,6 +79466,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.delay_in_issuing'
           }
         | {
@@ -79446,6 +79487,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.failed_to_issue'
           }
         | {
@@ -79465,6 +79508,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.failed_to_delete'
           }
         | {
@@ -141647,6 +141692,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.issued'
             /** The actual PIN code for code access methods (only present when mode is 'code'). */
             code?: string | undefined
@@ -141670,6 +141717,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.revoked'
           }
         | {
@@ -141689,6 +141738,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.card_encoding_required'
           }
         | {
@@ -141708,6 +141759,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.deleted'
             /** IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device. */
             failed_to_delete_access_code_ids?: string[] | undefined
@@ -141729,6 +141782,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.reissued'
             /** The actual PIN code for code access methods (only present when mode is 'code'). */
             code?: string | undefined
@@ -141752,6 +141807,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.created'
           }
         | {
@@ -141771,6 +141828,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.delay_in_issuing'
           }
         | {
@@ -141790,6 +141849,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.failed_to_issue'
           }
         | {
@@ -141809,6 +141870,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.failed_to_delete'
           }
         | {
@@ -148985,6 +149048,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.issued'
             /** The actual PIN code for code access methods (only present when mode is 'code'). */
             code?: string | undefined
@@ -149008,6 +149073,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.revoked'
           }
         | {
@@ -149027,6 +149094,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.card_encoding_required'
           }
         | {
@@ -149046,6 +149115,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.deleted'
             /** IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device. */
             failed_to_delete_access_code_ids?: string[] | undefined
@@ -149067,6 +149138,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.reissued'
             /** The actual PIN code for code access methods (only present when mode is 'code'). */
             code?: string | undefined
@@ -149090,6 +149163,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.created'
           }
         | {
@@ -149109,6 +149184,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.delay_in_issuing'
           }
         | {
@@ -149128,6 +149205,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.failed_to_issue'
           }
         | {
@@ -149147,6 +149226,8 @@ export type Routes = {
             access_grant_ids: string[]
             /** Keys of the access grants associated with this access method (if present). */
             access_grant_keys?: string[] | undefined
+            /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+            mode?: ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
             event_type: 'access_method.failed_to_delete'
           }
         | {
@@ -239018,6 +239099,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.issued'
                   /** The actual PIN code for code access methods (only present when mode is 'code'). */
                   code?: string | undefined
@@ -239041,6 +239125,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.revoked'
                 }
               | {
@@ -239060,6 +239147,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.card_encoding_required'
                 }
               | {
@@ -239079,6 +239169,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.deleted'
                   /** IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device. */
                   failed_to_delete_access_code_ids?: string[] | undefined
@@ -239100,6 +239193,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.reissued'
                   /** The actual PIN code for code access methods (only present when mode is 'code'). */
                   code?: string | undefined
@@ -239123,6 +239219,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.created'
                 }
               | {
@@ -239142,6 +239241,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.delay_in_issuing'
                 }
               | {
@@ -239161,6 +239263,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.failed_to_issue'
                 }
               | {
@@ -239180,6 +239285,9 @@ export type Routes = {
                   access_grant_ids: string[]
                   /** Keys of the access grants associated with this access method (if present). */
                   access_grant_keys?: string[] | undefined
+                  /** Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`. */
+                  mode?:
+                    ('code' | 'card' | 'mobile_key' | 'cloud_key') | undefined
                   event_type: 'access_method.failed_to_delete'
                 }
               | {

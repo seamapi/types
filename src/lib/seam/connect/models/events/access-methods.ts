@@ -16,6 +16,12 @@ const access_method_event = common_event.extend({
     .describe(
       'Keys of the access grants associated with this access method (if present).',
     ),
+  mode: z
+    .enum(['code', 'card', 'mobile_key', 'cloud_key'])
+    .optional()
+    .describe(
+      'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+    ),
 })
 
 export const access_method_issued_event = access_method_event.extend({

@@ -28598,6 +28598,12 @@ const openapi: OpenAPISpec = {
                   "Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).",
                 type: 'boolean',
               },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                type: 'string',
+              },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
                 format: 'date-time',
@@ -28658,6 +28664,12 @@ const openapi: OpenAPISpec = {
                 type: 'string',
               },
               event_type: { enum: ['access_method.revoked'], type: 'string' },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                type: 'string',
+              },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
                 format: 'date-time',
@@ -28720,6 +28732,12 @@ const openapi: OpenAPISpec = {
               },
               event_type: {
                 enum: ['access_method.card_encoding_required'],
+                type: 'string',
+              },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
                 type: 'string',
               },
               occurred_at: {
@@ -28787,6 +28805,12 @@ const openapi: OpenAPISpec = {
                   'IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device.',
                 items: { format: 'uuid', type: 'string' },
                 type: 'array',
+              },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                type: 'string',
               },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
@@ -28858,6 +28882,12 @@ const openapi: OpenAPISpec = {
                   "Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).",
                 type: 'boolean',
               },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                type: 'string',
+              },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
                 format: 'date-time',
@@ -28918,6 +28948,12 @@ const openapi: OpenAPISpec = {
                 type: 'string',
               },
               event_type: { enum: ['access_method.created'], type: 'string' },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                type: 'string',
+              },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
                 format: 'date-time',
@@ -28980,6 +29016,12 @@ const openapi: OpenAPISpec = {
               },
               event_type: {
                 enum: ['access_method.delay_in_issuing'],
+                type: 'string',
+              },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
                 type: 'string',
               },
               occurred_at: {
@@ -29046,6 +29088,12 @@ const openapi: OpenAPISpec = {
                 enum: ['access_method.failed_to_issue'],
                 type: 'string',
               },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                type: 'string',
+              },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
                 format: 'date-time',
@@ -29108,6 +29156,12 @@ const openapi: OpenAPISpec = {
               },
               event_type: {
                 enum: ['access_method.failed_to_delete'],
+                type: 'string',
+              },
+              mode: {
+                description:
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
                 type: 'string',
               },
               occurred_at: {
