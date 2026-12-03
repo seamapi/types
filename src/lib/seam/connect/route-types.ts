@@ -131918,6 +131918,7 @@ export type Routes = {
           currency: string
           amount_cents: number
         }[]
+        is_open_outside_notice_total_complete: boolean
         portal_available: boolean
         portal_unavailable_reason:
           | (
