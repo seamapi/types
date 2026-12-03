@@ -33888,6 +33888,27 @@ const openapi: OpenAPISpec = {
                 format: 'uuid',
                 type: 'string',
               },
+              actuation_labels: {
+                description:
+                  'Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks.',
+                items: {
+                  description:
+                    'Label describing how a lock was locked or unlocked, based on what the provider reports. Physical controls, for a `manual` action: `thumbturn` (the inside thumbturn), `inside_button` (a button on the inside of the lock), `keypad_lock_button` (the lock button on the outside keypad, pressed without entering a code), `mechanical_key` (a physical key in the cylinder), `interior_handle` (the inside handle or lever), `exterior_handle` (the outside handle or lever), `request_to_exit` (a request-to-exit device). Side of the door: `inside` or `outside`. Not all providers report every label.',
+                  enum: [
+                    'thumbturn',
+                    'inside_button',
+                    'keypad_lock_button',
+                    'mechanical_key',
+                    'interior_handle',
+                    'exterior_handle',
+                    'request_to_exit',
+                    'inside',
+                    'outside',
+                  ],
+                  type: 'string',
+                },
+                type: 'array',
+              },
               code: {
                 description:
                   '\n      Code (PIN) that was used to lock the device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.\n    ',
@@ -34038,6 +34059,27 @@ const openapi: OpenAPISpec = {
                   'ID of the Seam action attempt that triggered this unlock. Present only when the unlock was initiated through Seam (via an `UNLOCK_DOOR` action attempt).',
                 format: 'uuid',
                 type: 'string',
+              },
+              actuation_labels: {
+                description:
+                  'Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks.',
+                items: {
+                  description:
+                    'Label describing how a lock was locked or unlocked, based on what the provider reports. Physical controls, for a `manual` action: `thumbturn` (the inside thumbturn), `inside_button` (a button on the inside of the lock), `keypad_lock_button` (the lock button on the outside keypad, pressed without entering a code), `mechanical_key` (a physical key in the cylinder), `interior_handle` (the inside handle or lever), `exterior_handle` (the outside handle or lever), `request_to_exit` (a request-to-exit device). Side of the door: `inside` or `outside`. Not all providers report every label.',
+                  enum: [
+                    'thumbturn',
+                    'inside_button',
+                    'keypad_lock_button',
+                    'mechanical_key',
+                    'interior_handle',
+                    'exterior_handle',
+                    'request_to_exit',
+                    'inside',
+                    'outside',
+                  ],
+                  type: 'string',
+                },
+                type: 'array',
               },
               code: {
                 description:

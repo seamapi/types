@@ -71,3 +71,21 @@ export const lock_access_denied_reason = z
   )
 
 export type LockAccessDeniedReason = z.infer<typeof lock_access_denied_reason>
+
+export const lock_actuation_label = z
+  .enum([
+    'thumbturn',
+    'inside_button',
+    'keypad_lock_button',
+    'mechanical_key',
+    'interior_handle',
+    'exterior_handle',
+    'request_to_exit',
+    'inside',
+    'outside',
+  ])
+  .describe(
+    'Label describing how a lock was locked or unlocked, based on what the provider reports. Physical controls, for a `manual` action: `thumbturn` (the inside thumbturn), `inside_button` (a button on the inside of the lock), `keypad_lock_button` (the lock button on the outside keypad, pressed without entering a code), `mechanical_key` (a physical key in the cylinder), `interior_handle` (the inside handle or lever), `exterior_handle` (the outside handle or lever), `request_to_exit` (a request-to-exit device). Side of the door: `inside` or `outside`. Not all providers report every label.',
+  )
+
+export type LockActuationLabel = z.infer<typeof lock_actuation_label>
