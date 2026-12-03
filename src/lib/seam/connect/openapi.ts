@@ -71125,7 +71125,7 @@ const openapi: OpenAPISpec = {
                               },
                               status: {
                                 description:
-                                  'Whether the referred organization has signed up only, or has also paid Seam.',
+                                  'Whether the referred organization has only signed up, or has also earned the organization a commission.',
                                 enum: ['signed_up', 'paying'],
                                 type: 'string',
                               },
@@ -71359,7 +71359,7 @@ const openapi: OpenAPISpec = {
                               },
                               status: {
                                 description:
-                                  'Whether the referred organization has signed up only, or has also paid Seam.',
+                                  'Whether the referred organization has only signed up, or has also earned the organization a commission.',
                                 enum: ['signed_up', 'paying'],
                                 type: 'string',
                               },
@@ -71587,7 +71587,7 @@ const openapi: OpenAPISpec = {
                               },
                               status: {
                                 description:
-                                  'Whether the referred organization has signed up only, or has also paid Seam.',
+                                  'Whether the referred organization has only signed up, or has also earned the organization a commission.',
                                 enum: ['signed_up', 'paying'],
                                 type: 'string',
                               },
@@ -71816,7 +71816,7 @@ const openapi: OpenAPISpec = {
                               },
                               status: {
                                 description:
-                                  'Whether the referred organization has signed up only, or has also paid Seam.',
+                                  'Whether the referred organization has only signed up, or has also earned the organization a commission.',
                                 enum: ['signed_up', 'paying'],
                                 type: 'string',
                               },
