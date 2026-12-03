@@ -76283,6 +76283,20 @@ export type Routes = {
               Whether the lock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
              */
                 is_via_nfc?: boolean | undefined
+                /** Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks. */
+                actuation_labels?:
+                  | (
+                      | 'thumbturn'
+                      | 'inside_button'
+                      | 'keypad_lock_button'
+                      | 'mechanical_key'
+                      | 'interior_handle'
+                      | 'exterior_handle'
+                      | 'request_to_exit'
+                      | 'inside'
+                      | 'outside'
+                    )[]
+                  | undefined
               }
             | {
                 /** ID of the event. */
@@ -76349,6 +76363,20 @@ export type Routes = {
               Whether the unlock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
              */
                 is_via_nfc?: boolean | undefined
+                /** Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks. */
+                actuation_labels?:
+                  | (
+                      | 'thumbturn'
+                      | 'inside_button'
+                      | 'keypad_lock_button'
+                      | 'mechanical_key'
+                      | 'interior_handle'
+                      | 'exterior_handle'
+                      | 'request_to_exit'
+                      | 'inside'
+                      | 'outside'
+                    )[]
+                  | undefined
               }
             | {
                 /** ID of the event. */
@@ -80998,6 +81026,20 @@ export type Routes = {
               Whether the lock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
              */
             is_via_nfc?: boolean | undefined
+            /** Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks. */
+            actuation_labels?:
+              | (
+                  | 'thumbturn'
+                  | 'inside_button'
+                  | 'keypad_lock_button'
+                  | 'mechanical_key'
+                  | 'interior_handle'
+                  | 'exterior_handle'
+                  | 'request_to_exit'
+                  | 'inside'
+                  | 'outside'
+                )[]
+              | undefined
           }
         | {
             /** ID of the event. */
@@ -81064,6 +81106,20 @@ export type Routes = {
               Whether the unlock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
              */
             is_via_nfc?: boolean | undefined
+            /** Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks. */
+            actuation_labels?:
+              | (
+                  | 'thumbturn'
+                  | 'inside_button'
+                  | 'keypad_lock_button'
+                  | 'mechanical_key'
+                  | 'interior_handle'
+                  | 'exterior_handle'
+                  | 'request_to_exit'
+                  | 'inside'
+                  | 'outside'
+                )[]
+              | undefined
           }
         | {
             /** ID of the event. */
@@ -143201,6 +143257,20 @@ export type Routes = {
               Whether the lock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
              */
             is_via_nfc?: boolean | undefined
+            /** Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks. */
+            actuation_labels?:
+              | (
+                  | 'thumbturn'
+                  | 'inside_button'
+                  | 'keypad_lock_button'
+                  | 'mechanical_key'
+                  | 'interior_handle'
+                  | 'exterior_handle'
+                  | 'request_to_exit'
+                  | 'inside'
+                  | 'outside'
+                )[]
+              | undefined
           }
         | {
             /** ID of the event. */
@@ -143267,6 +143337,20 @@ export type Routes = {
               Whether the unlock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
              */
             is_via_nfc?: boolean | undefined
+            /** Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks. */
+            actuation_labels?:
+              | (
+                  | 'thumbturn'
+                  | 'inside_button'
+                  | 'keypad_lock_button'
+                  | 'mechanical_key'
+                  | 'interior_handle'
+                  | 'exterior_handle'
+                  | 'request_to_exit'
+                  | 'inside'
+                  | 'outside'
+                )[]
+              | undefined
           }
         | {
             /** ID of the event. */
@@ -150490,6 +150574,20 @@ export type Routes = {
               Whether the lock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
              */
             is_via_nfc?: boolean | undefined
+            /** Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks. */
+            actuation_labels?:
+              | (
+                  | 'thumbturn'
+                  | 'inside_button'
+                  | 'keypad_lock_button'
+                  | 'mechanical_key'
+                  | 'interior_handle'
+                  | 'exterior_handle'
+                  | 'request_to_exit'
+                  | 'inside'
+                  | 'outside'
+                )[]
+              | undefined
           }
         | {
             /** ID of the event. */
@@ -150556,6 +150654,20 @@ export type Routes = {
               Whether the unlock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
              */
             is_via_nfc?: boolean | undefined
+            /** Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks. */
+            actuation_labels?:
+              | (
+                  | 'thumbturn'
+                  | 'inside_button'
+                  | 'keypad_lock_button'
+                  | 'mechanical_key'
+                  | 'interior_handle'
+                  | 'exterior_handle'
+                  | 'request_to_exit'
+                  | 'inside'
+                  | 'outside'
+                )[]
+              | undefined
           }
         | {
             /** ID of the event. */
@@ -240300,6 +240412,20 @@ export type Routes = {
                   Whether the lock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
                  */
                   is_via_nfc?: boolean | undefined
+                  /** Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks. */
+                  actuation_labels?:
+                    | (
+                        | 'thumbturn'
+                        | 'inside_button'
+                        | 'keypad_lock_button'
+                        | 'mechanical_key'
+                        | 'interior_handle'
+                        | 'exterior_handle'
+                        | 'request_to_exit'
+                        | 'inside'
+                        | 'outside'
+                      )[]
+                    | undefined
                 }
               | {
                   /** ID of the event. */
@@ -240366,6 +240492,20 @@ export type Routes = {
                   Whether the unlock action was performed by an NFC credential tap (such as an Apple Home Key or an NFC key fob) presented to the lock, rather than a direct physical interaction or a Seam-initiated remote action.
                  */
                   is_via_nfc?: boolean | undefined
+                  /** Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks. */
+                  actuation_labels?:
+                    | (
+                        | 'thumbturn'
+                        | 'inside_button'
+                        | 'keypad_lock_button'
+                        | 'mechanical_key'
+                        | 'interior_handle'
+                        | 'exterior_handle'
+                        | 'request_to_exit'
+                        | 'inside'
+                        | 'outside'
+                      )[]
+                    | undefined
                 }
               | {
                   /** ID of the event. */
