@@ -132210,6 +132210,10 @@ export type Routes = {
             )
           | null
         last_reconciled_at: string | null
+        usage: {
+          managed_device_count: number
+          non_sandbox_workspace_count: number
+        }
       }
     }
     maxDuration: undefined
