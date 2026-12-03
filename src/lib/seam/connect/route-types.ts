@@ -7497,6 +7497,7 @@ export type Routes = {
             | 'access_code.delay_in_issuing'
             | 'access_code.failed_to_issue'
             | 'access_code.failed_to_update'
+            | 'access_code.failed_to_revert_external_modifications'
             | 'access_code.failed_to_delete'
             | 'access_code.scheduled_on_device'
             | 'access_code.set_on_device'
@@ -7535,6 +7536,7 @@ export type Routes = {
           | 'access_code.delay_in_issuing'
           | 'access_code.failed_to_issue'
           | 'access_code.failed_to_update'
+          | 'access_code.failed_to_revert_external_modifications'
           | 'access_code.failed_to_delete'
           | 'access_code.scheduled_on_device'
           | 'access_code.set_on_device'
@@ -73566,6 +73568,117 @@ export type Routes = {
                       [x: string]: string | boolean
                     }
                   | undefined
+                event_type: 'access_code.failed_to_revert_external_modifications'
+                /** Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device. */
+                modified_from?:
+                  | {
+                      /** PIN code. */
+                      code?: (string | null) | undefined
+                      /** Start time. */
+                      starts_at?: (string | null) | undefined
+                      /** End time. */
+                      ends_at?: (string | null) | undefined
+                    }
+                  | undefined
+                /** Values found on the device for the properties that were changed outside Seam. */
+                modified_to?:
+                  | {
+                      /** PIN code. */
+                      code?: (string | null) | undefined
+                      /** Start time. */
+                      starts_at?: (string | null) | undefined
+                      /** End time. */
+                      ends_at?: (string | null) | undefined
+                    }
+                  | undefined
+                /** Indicates whether the access code was removed from the device outside Seam. */
+                is_access_code_deleted_externally?: boolean | undefined
+                /** Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended. */
+                is_access_code_deactivated_externally?: boolean | undefined
+                /** Errors associated with the connected account. */
+                connected_account_errors: {
+                  /** Date and time at which Seam created the error. */
+                  created_at: string
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                  /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                  error_code: string
+                }[]
+                /** Warnings associated with the connected account. */
+                connected_account_warnings: {
+                  /** Date and time at which Seam created the warning. */
+                  created_at: string
+                  /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                  /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                  warning_code: string
+                }[]
+                /** Errors associated with the device. */
+                device_errors: {
+                  /** Date and time at which Seam created the error. */
+                  created_at: string
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                  /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                  error_code: string
+                }[]
+                /** Warnings associated with the device. */
+                device_warnings: {
+                  /** Date and time at which Seam created the warning. */
+                  created_at: string
+                  /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                  /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                  warning_code: string
+                }[]
+                /** Errors associated with the access code. */
+                access_code_errors: {
+                  /** Date and time at which Seam created the error. */
+                  created_at: string
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                  /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                  error_code: string
+                }[]
+                /** Warnings associated with the access code. */
+                access_code_warnings: {
+                  /** Date and time at which Seam created the warning. */
+                  created_at: string
+                  /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                  /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                  warning_code: string
+                }[]
+              }
+            | {
+                /** ID of the event. */
+                event_id: string
+                /** ID of the workspace associated with the event. */
+                workspace_id: string
+                /** Date and time at which the event was created. */
+                created_at: string
+                /** Date and time at which the event occurred. */
+                occurred_at: string
+                /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+                event_description: string
+                /** ID of the affected access code. */
+                access_code_id: string
+                /** ID of the device associated with the affected access code. */
+                device_id: string
+                /** ID of the connected account associated with the affected access code. */
+                connected_account_id: string
+                /** Custom metadata of the device, present when device_id is provided. */
+                device_custom_metadata?:
+                  | {
+                      [x: string]: string | boolean
+                    }
+                  | undefined
+                /** Custom metadata of the connected account, present when connected_account_id is provided. */
+                connected_account_custom_metadata?:
+                  | {
+                      [x: string]: string | boolean
+                    }
+                  | undefined
                 event_type: 'access_code.failed_to_delete'
                 /** Errors associated with the connected account. */
                 connected_account_errors: {
@@ -77052,6 +77165,7 @@ export type Routes = {
             | 'access_code.delay_in_issuing'
             | 'access_code.failed_to_issue'
             | 'access_code.failed_to_update'
+            | 'access_code.failed_to_revert_external_modifications'
             | 'access_code.failed_to_delete'
             | 'access_code.deleted'
             | 'access_code.delay_in_removing_from_device'
@@ -77178,6 +77292,7 @@ export type Routes = {
             | 'access_code.delay_in_issuing'
             | 'access_code.failed_to_issue'
             | 'access_code.failed_to_update'
+            | 'access_code.failed_to_revert_external_modifications'
             | 'access_code.failed_to_delete'
             | 'access_code.deleted'
             | 'access_code.delay_in_removing_from_device'
@@ -78084,6 +78199,117 @@ export type Routes = {
                 }
               | undefined
             event_type: 'access_code.failed_to_update'
+            /** Errors associated with the connected account. */
+            connected_account_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the connected account. */
+            connected_account_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+            /** Errors associated with the device. */
+            device_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the device. */
+            device_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+            /** Errors associated with the access code. */
+            access_code_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the access code. */
+            access_code_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+          }
+        | {
+            /** ID of the event. */
+            event_id: string
+            /** ID of the workspace associated with the event. */
+            workspace_id: string
+            /** Date and time at which the event was created. */
+            created_at: string
+            /** Date and time at which the event occurred. */
+            occurred_at: string
+            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+            event_description: string
+            /** ID of the affected access code. */
+            access_code_id: string
+            /** ID of the device associated with the affected access code. */
+            device_id: string
+            /** ID of the connected account associated with the affected access code. */
+            connected_account_id: string
+            /** Custom metadata of the device, present when device_id is provided. */
+            device_custom_metadata?:
+              | {
+                  [x: string]: string | boolean
+                }
+              | undefined
+            /** Custom metadata of the connected account, present when connected_account_id is provided. */
+            connected_account_custom_metadata?:
+              | {
+                  [x: string]: string | boolean
+                }
+              | undefined
+            event_type: 'access_code.failed_to_revert_external_modifications'
+            /** Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device. */
+            modified_from?:
+              | {
+                  /** PIN code. */
+                  code?: (string | null) | undefined
+                  /** Start time. */
+                  starts_at?: (string | null) | undefined
+                  /** End time. */
+                  ends_at?: (string | null) | undefined
+                }
+              | undefined
+            /** Values found on the device for the properties that were changed outside Seam. */
+            modified_to?:
+              | {
+                  /** PIN code. */
+                  code?: (string | null) | undefined
+                  /** Start time. */
+                  starts_at?: (string | null) | undefined
+                  /** End time. */
+                  ends_at?: (string | null) | undefined
+                }
+              | undefined
+            /** Indicates whether the access code was removed from the device outside Seam. */
+            is_access_code_deleted_externally?: boolean | undefined
+            /** Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended. */
+            is_access_code_deactivated_externally?: boolean | undefined
             /** Errors associated with the connected account. */
             connected_account_errors: {
               /** Date and time at which Seam created the error. */
@@ -139172,6 +139398,7 @@ export type Routes = {
             | 'access_code.delay_in_issuing'
             | 'access_code.failed_to_issue'
             | 'access_code.failed_to_update'
+            | 'access_code.failed_to_revert_external_modifications'
             | 'access_code.failed_to_delete'
             | 'access_code.deleted'
             | 'access_code.delay_in_removing_from_device'
@@ -139298,6 +139525,7 @@ export type Routes = {
             | 'access_code.delay_in_issuing'
             | 'access_code.failed_to_issue'
             | 'access_code.failed_to_update'
+            | 'access_code.failed_to_revert_external_modifications'
             | 'access_code.failed_to_delete'
             | 'access_code.deleted'
             | 'access_code.delay_in_removing_from_device'
@@ -140174,6 +140402,117 @@ export type Routes = {
                 }
               | undefined
             event_type: 'access_code.failed_to_update'
+            /** Errors associated with the connected account. */
+            connected_account_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the connected account. */
+            connected_account_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+            /** Errors associated with the device. */
+            device_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the device. */
+            device_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+            /** Errors associated with the access code. */
+            access_code_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the access code. */
+            access_code_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+          }
+        | {
+            /** ID of the event. */
+            event_id: string
+            /** ID of the workspace associated with the event. */
+            workspace_id: string
+            /** Date and time at which the event was created. */
+            created_at: string
+            /** Date and time at which the event occurred. */
+            occurred_at: string
+            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+            event_description: string
+            /** ID of the affected access code. */
+            access_code_id: string
+            /** ID of the device associated with the affected access code. */
+            device_id: string
+            /** ID of the connected account associated with the affected access code. */
+            connected_account_id: string
+            /** Custom metadata of the device, present when device_id is provided. */
+            device_custom_metadata?:
+              | {
+                  [x: string]: string | boolean
+                }
+              | undefined
+            /** Custom metadata of the connected account, present when connected_account_id is provided. */
+            connected_account_custom_metadata?:
+              | {
+                  [x: string]: string | boolean
+                }
+              | undefined
+            event_type: 'access_code.failed_to_revert_external_modifications'
+            /** Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device. */
+            modified_from?:
+              | {
+                  /** PIN code. */
+                  code?: (string | null) | undefined
+                  /** Start time. */
+                  starts_at?: (string | null) | undefined
+                  /** End time. */
+                  ends_at?: (string | null) | undefined
+                }
+              | undefined
+            /** Values found on the device for the properties that were changed outside Seam. */
+            modified_to?:
+              | {
+                  /** PIN code. */
+                  code?: (string | null) | undefined
+                  /** Start time. */
+                  starts_at?: (string | null) | undefined
+                  /** End time. */
+                  ends_at?: (string | null) | undefined
+                }
+              | undefined
+            /** Indicates whether the access code was removed from the device outside Seam. */
+            is_access_code_deleted_externally?: boolean | undefined
+            /** Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended. */
+            is_access_code_deactivated_externally?: boolean | undefined
             /** Errors associated with the connected account. */
             connected_account_errors: {
               /** Date and time at which Seam created the error. */
@@ -146321,6 +146660,7 @@ export type Routes = {
         | 'access_code.delay_in_issuing'
         | 'access_code.failed_to_issue'
         | 'access_code.failed_to_update'
+        | 'access_code.failed_to_revert_external_modifications'
         | 'access_code.failed_to_delete'
         | 'access_code.deleted'
         | 'access_code.delay_in_removing_from_device'
@@ -146470,6 +146810,7 @@ export type Routes = {
         | 'access_code.delay_in_issuing'
         | 'access_code.failed_to_issue'
         | 'access_code.failed_to_update'
+        | 'access_code.failed_to_revert_external_modifications'
         | 'access_code.failed_to_delete'
         | 'access_code.deleted'
         | 'access_code.delay_in_removing_from_device'
@@ -147350,6 +147691,117 @@ export type Routes = {
                 }
               | undefined
             event_type: 'access_code.failed_to_update'
+            /** Errors associated with the connected account. */
+            connected_account_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the connected account. */
+            connected_account_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+            /** Errors associated with the device. */
+            device_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the device. */
+            device_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+            /** Errors associated with the access code. */
+            access_code_errors: {
+              /** Date and time at which Seam created the error. */
+              created_at: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+              error_code: string
+            }[]
+            /** Warnings associated with the access code. */
+            access_code_warnings: {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: string
+            }[]
+          }
+        | {
+            /** ID of the event. */
+            event_id: string
+            /** ID of the workspace associated with the event. */
+            workspace_id: string
+            /** Date and time at which the event was created. */
+            created_at: string
+            /** Date and time at which the event occurred. */
+            occurred_at: string
+            /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+            event_description: string
+            /** ID of the affected access code. */
+            access_code_id: string
+            /** ID of the device associated with the affected access code. */
+            device_id: string
+            /** ID of the connected account associated with the affected access code. */
+            connected_account_id: string
+            /** Custom metadata of the device, present when device_id is provided. */
+            device_custom_metadata?:
+              | {
+                  [x: string]: string | boolean
+                }
+              | undefined
+            /** Custom metadata of the connected account, present when connected_account_id is provided. */
+            connected_account_custom_metadata?:
+              | {
+                  [x: string]: string | boolean
+                }
+              | undefined
+            event_type: 'access_code.failed_to_revert_external_modifications'
+            /** Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device. */
+            modified_from?:
+              | {
+                  /** PIN code. */
+                  code?: (string | null) | undefined
+                  /** Start time. */
+                  starts_at?: (string | null) | undefined
+                  /** End time. */
+                  ends_at?: (string | null) | undefined
+                }
+              | undefined
+            /** Values found on the device for the properties that were changed outside Seam. */
+            modified_to?:
+              | {
+                  /** PIN code. */
+                  code?: (string | null) | undefined
+                  /** Start time. */
+                  starts_at?: (string | null) | undefined
+                  /** End time. */
+                  ends_at?: (string | null) | undefined
+                }
+              | undefined
+            /** Indicates whether the access code was removed from the device outside Seam. */
+            is_access_code_deleted_externally?: boolean | undefined
+            /** Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended. */
+            is_access_code_deactivated_externally?: boolean | undefined
             /** Errors associated with the connected account. */
             connected_account_errors: {
               /** Date and time at which Seam created the error. */
@@ -237049,6 +237501,117 @@ export type Routes = {
                       }
                     | undefined
                   event_type: 'access_code.failed_to_update'
+                  /** Errors associated with the connected account. */
+                  connected_account_errors: {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: string
+                  }[]
+                  /** Warnings associated with the connected account. */
+                  connected_account_warnings: {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: string
+                  }[]
+                  /** Errors associated with the device. */
+                  device_errors: {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: string
+                  }[]
+                  /** Warnings associated with the device. */
+                  device_warnings: {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: string
+                  }[]
+                  /** Errors associated with the access code. */
+                  access_code_errors: {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: string
+                  }[]
+                  /** Warnings associated with the access code. */
+                  access_code_warnings: {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: string
+                  }[]
+                }
+              | {
+                  /** ID of the event. */
+                  event_id: string
+                  /** ID of the workspace associated with the event. */
+                  workspace_id: string
+                  /** Date and time at which the event was created. */
+                  created_at: string
+                  /** Date and time at which the event occurred. */
+                  occurred_at: string
+                  /** Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event. */
+                  event_description: string
+                  /** ID of the affected access code. */
+                  access_code_id: string
+                  /** ID of the device associated with the affected access code. */
+                  device_id: string
+                  /** ID of the connected account associated with the affected access code. */
+                  connected_account_id: string
+                  /** Custom metadata of the device, present when device_id is provided. */
+                  device_custom_metadata?:
+                    | {
+                        [x: string]: string | boolean
+                      }
+                    | undefined
+                  /** Custom metadata of the connected account, present when connected_account_id is provided. */
+                  connected_account_custom_metadata?:
+                    | {
+                        [x: string]: string | boolean
+                      }
+                    | undefined
+                  event_type: 'access_code.failed_to_revert_external_modifications'
+                  /** Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device. */
+                  modified_from?:
+                    | {
+                        /** PIN code. */
+                        code?: (string | null) | undefined
+                        /** Start time. */
+                        starts_at?: (string | null) | undefined
+                        /** End time. */
+                        ends_at?: (string | null) | undefined
+                      }
+                    | undefined
+                  /** Values found on the device for the properties that were changed outside Seam. */
+                  modified_to?:
+                    | {
+                        /** PIN code. */
+                        code?: (string | null) | undefined
+                        /** Start time. */
+                        starts_at?: (string | null) | undefined
+                        /** End time. */
+                        ends_at?: (string | null) | undefined
+                      }
+                    | undefined
+                  /** Indicates whether the access code was removed from the device outside Seam. */
+                  is_access_code_deleted_externally?: boolean | undefined
+                  /** Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended. */
+                  is_access_code_deactivated_externally?: boolean | undefined
                   /** Errors associated with the connected account. */
                   connected_account_errors: {
                     /** Date and time at which Seam created the error. */
