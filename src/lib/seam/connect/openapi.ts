@@ -26186,6 +26186,316 @@ const openapi: OpenAPISpec = {
           },
           {
             description:
+              'Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `conflicting_external_modification` error clears automatically once the device matches.',
+            properties: {
+              access_code_errors: {
+                description: 'Errors associated with the access code.',
+                items: {
+                  description:
+                    'Error associated with the resource, including the error code, message, and creation timestamp.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the error.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    error_code: {
+                      description:
+                        'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'error_code'],
+                  type: 'object',
+                },
+                type: 'array',
+              },
+              access_code_id: {
+                description: 'ID of the affected access code.',
+                format: 'uuid',
+                type: 'string',
+              },
+              access_code_warnings: {
+                description: 'Warnings associated with the access code.',
+                items: {
+                  description:
+                    'Warning associated with the resource, including the warning code, message, and creation timestamp.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'warning_code'],
+                  type: 'object',
+                },
+                type: 'array',
+              },
+              connected_account_custom_metadata: {
+                additionalProperties: {
+                  oneOf: [{ type: 'string' }, { type: 'boolean' }],
+                },
+                description:
+                  'Custom metadata of the connected account, present when connected_account_id is provided.',
+                type: 'object',
+              },
+              connected_account_errors: {
+                description: 'Errors associated with the connected account.',
+                items: {
+                  description:
+                    'Error associated with the resource, including the error code, message, and creation timestamp.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the error.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    error_code: {
+                      description:
+                        'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'error_code'],
+                  type: 'object',
+                },
+                type: 'array',
+              },
+              connected_account_id: {
+                description:
+                  'ID of the connected account associated with the affected access code.',
+                format: 'uuid',
+                type: 'string',
+              },
+              connected_account_warnings: {
+                description: 'Warnings associated with the connected account.',
+                items: {
+                  description:
+                    'Warning associated with the resource, including the warning code, message, and creation timestamp.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'warning_code'],
+                  type: 'object',
+                },
+                type: 'array',
+              },
+              created_at: {
+                description: 'Date and time at which the event was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              device_custom_metadata: {
+                additionalProperties: {
+                  oneOf: [{ type: 'string' }, { type: 'boolean' }],
+                },
+                description:
+                  'Custom metadata of the device, present when device_id is provided.',
+                type: 'object',
+              },
+              device_errors: {
+                description: 'Errors associated with the device.',
+                items: {
+                  description:
+                    'Error associated with the resource, including the error code, message, and creation timestamp.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the error.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    error_code: {
+                      description:
+                        'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'error_code'],
+                  type: 'object',
+                },
+                type: 'array',
+              },
+              device_id: {
+                description:
+                  'ID of the device associated with the affected access code.',
+                format: 'uuid',
+                type: 'string',
+              },
+              device_warnings: {
+                description: 'Warnings associated with the device.',
+                items: {
+                  description:
+                    'Warning associated with the resource, including the warning code, message, and creation timestamp.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'warning_code'],
+                  type: 'object',
+                },
+                type: 'array',
+              },
+              event_description: {
+                description:
+                  'Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.',
+                type: 'string',
+              },
+              event_id: {
+                description: 'ID of the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+              event_type: {
+                enum: ['access_code.failed_to_revert_external_modifications'],
+                type: 'string',
+              },
+              is_access_code_deactivated_externally: {
+                description:
+                  'Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended.',
+                type: 'boolean',
+              },
+              is_access_code_deleted_externally: {
+                description:
+                  'Indicates whether the access code was removed from the device outside Seam.',
+                type: 'boolean',
+              },
+              modified_from: {
+                description:
+                  'Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device.',
+                properties: {
+                  code: {
+                    description: 'PIN code.',
+                    nullable: true,
+                    type: 'string',
+                  },
+                  ends_at: {
+                    description: 'End time.',
+                    nullable: true,
+                    type: 'string',
+                  },
+                  starts_at: {
+                    description: 'Start time.',
+                    nullable: true,
+                    type: 'string',
+                  },
+                },
+                type: 'object',
+              },
+              modified_to: {
+                description:
+                  'Values found on the device for the properties that were changed outside Seam.',
+                properties: {
+                  code: {
+                    description: 'PIN code.',
+                    nullable: true,
+                    type: 'string',
+                  },
+                  ends_at: {
+                    description: 'End time.',
+                    nullable: true,
+                    type: 'string',
+                  },
+                  starts_at: {
+                    description: 'Start time.',
+                    nullable: true,
+                    type: 'string',
+                  },
+                },
+                type: 'object',
+              },
+              occurred_at: {
+                description: 'Date and time at which the event occurred.',
+                format: 'date-time',
+                type: 'string',
+              },
+              workspace_id: {
+                description: 'ID of the workspace associated with the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+            },
+            required: [
+              'event_id',
+              'workspace_id',
+              'created_at',
+              'occurred_at',
+              'event_description',
+              'access_code_id',
+              'device_id',
+              'connected_account_id',
+              'event_type',
+              'connected_account_errors',
+              'connected_account_warnings',
+              'device_errors',
+              'device_warnings',
+              'access_code_errors',
+              'access_code_warnings',
+            ],
+            type: 'object',
+            'x-route-path': '/access_codes',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description:
               'Seam was unable to remove an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) from the device in time after it was deleted or its `ends_at` passed, so the recipient may still be able to unlock the device. Seam keeps trying to delete it, and the accompanying `failed_to_delete` error clears automatically once the access code is no longer usable on the device.',
             properties: {
               access_code_errors: {
@@ -48082,6 +48392,7 @@ const openapi: OpenAPISpec = {
                   'access_code.delay_in_issuing',
                   'access_code.failed_to_issue',
                   'access_code.failed_to_update',
+                  'access_code.failed_to_revert_external_modifications',
                   'access_code.failed_to_delete',
                   'access_code.scheduled_on_device',
                   'access_code.set_on_device',
@@ -48183,6 +48494,7 @@ const openapi: OpenAPISpec = {
                               'access_code.delay_in_issuing',
                               'access_code.failed_to_issue',
                               'access_code.failed_to_update',
+                              'access_code.failed_to_revert_external_modifications',
                               'access_code.failed_to_delete',
                               'access_code.scheduled_on_device',
                               'access_code.set_on_device',
@@ -63713,6 +64025,7 @@ const openapi: OpenAPISpec = {
                 'access_code.delay_in_issuing',
                 'access_code.failed_to_issue',
                 'access_code.failed_to_update',
+                'access_code.failed_to_revert_external_modifications',
                 'access_code.failed_to_delete',
                 'access_code.deleted',
                 'access_code.delay_in_removing_from_device',
@@ -63845,6 +64158,7 @@ const openapi: OpenAPISpec = {
                   'access_code.delay_in_issuing',
                   'access_code.failed_to_issue',
                   'access_code.failed_to_update',
+                  'access_code.failed_to_revert_external_modifications',
                   'access_code.failed_to_delete',
                   'access_code.deleted',
                   'access_code.delay_in_removing_from_device',
@@ -77910,6 +78224,7 @@ const openapi: OpenAPISpec = {
                 'access_code.delay_in_issuing',
                 'access_code.failed_to_issue',
                 'access_code.failed_to_update',
+                'access_code.failed_to_revert_external_modifications',
                 'access_code.failed_to_delete',
                 'access_code.deleted',
                 'access_code.delay_in_removing_from_device',
@@ -78043,6 +78358,7 @@ const openapi: OpenAPISpec = {
                   'access_code.delay_in_issuing',
                   'access_code.failed_to_issue',
                   'access_code.failed_to_update',
+                  'access_code.failed_to_revert_external_modifications',
                   'access_code.failed_to_delete',
                   'access_code.deleted',
                   'access_code.delay_in_removing_from_device',
@@ -81799,6 +82115,7 @@ const openapi: OpenAPISpec = {
                       'access_code.delay_in_issuing',
                       'access_code.failed_to_issue',
                       'access_code.failed_to_update',
+                      'access_code.failed_to_revert_external_modifications',
                       'access_code.failed_to_delete',
                       'access_code.deleted',
                       'access_code.delay_in_removing_from_device',
@@ -82017,6 +82334,7 @@ const openapi: OpenAPISpec = {
                       'access_code.delay_in_issuing',
                       'access_code.failed_to_issue',
                       'access_code.failed_to_update',
+                      'access_code.failed_to_revert_external_modifications',
                       'access_code.failed_to_delete',
                       'access_code.deleted',
                       'access_code.delay_in_removing_from_device',
