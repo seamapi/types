@@ -129225,6 +129225,282 @@ export type Routes = {
     }
     maxDuration: undefined
   }
+  '/pools/schedules/create': {
+    route: '/pools/schedules/create'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      /** ID of the device for the pool or spa water that the schedule heats. */
+      device_id: string
+      /** Name of the pool schedule. */
+      name?: string | undefined
+      /** Your key for the pool schedule, for example the ID of the reservation it heats the pool for. Use it to find the schedule with `/pools/schedules/list`. */
+      pool_schedule_key?: string | undefined
+      /** Date and time at which Seam starts heating the water, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Heating can take hours, so set this early enough for the water to reach the set point. */
+      starts_at: string
+      /** Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+      ends_at: string
+      /** Temperature setting that Seam applies during the schedule. */
+      temperature_setting: {
+        /** Temperature to which Seam heats the water, in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
+        heating_set_point_celsius?: number | undefined
+        /** Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
+        heating_set_point_fahrenheit?: number | undefined
+      }
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      /** Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. Pool heating needs circulating water, and Seam never starts pumps or moves valves. */
+      pool_schedule: {
+        /** ID of the pool schedule. */
+        pool_schedule_id: string
+        /** ID of the device for the pool or spa water that the schedule heats. */
+        device_id: string
+        /** ID of the workspace that contains the pool schedule. */
+        workspace_id: string
+        /** User-friendly name to identify the pool schedule. */
+        name: string | null
+        /** Your key for the pool schedule, for example the ID of the reservation it heats the pool for. Pool schedules that reservation automations create use the reservation key. */
+        pool_schedule_key?: string | undefined
+        /** Date and time at which Seam starts heating the pool or spa, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Heating can take hours, so set this early enough for the water to reach the set point. */
+        starts_at: string
+        /** Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Unless another schedule is active, Seam turns the heating off. */
+        ends_at: string
+        /** Temperature setting that Seam applies during the schedule. */
+        temperature_setting: {
+          /** Temperature to which Seam heats the water during the schedule, in °C. */
+          heating_set_point_celsius: number
+          /** Temperature to which Seam heats the water during the schedule, in °F. */
+          heating_set_point_fahrenheit: number
+        }
+        /** Date and time at which the pool schedule was created. */
+        created_at: string
+        /** Errors associated with the pool schedule. */
+        errors: {
+          /** Date and time at which Seam created the issue. */
+          created_at: string
+          /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+          message: string
+          /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+          error_code: 'heating_set_point_out_of_range'
+        }[]
+        /** Warnings associated with the pool schedule. */
+        warnings: (
+          | {
+              /** Date and time at which Seam created the issue. */
+              created_at: string
+              /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'water_not_circulating'
+            }
+          | {
+              /** Date and time at which Seam created the issue. */
+              created_at: string
+              /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'schedule_activation_may_fail'
+            }
+        )[]
+      }
+    }
+    maxDuration: undefined
+  }
+  '/pools/schedules/delete': {
+    route: '/pools/schedules/delete'
+    method: 'DELETE' | 'POST'
+    queryParams: {}
+    jsonBody: {}
+    commonParams: {
+      /** ID of the pool schedule that you want to delete. */
+      pool_schedule_id: string
+    }
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
+  '/pools/schedules/get': {
+    route: '/pools/schedules/get'
+    method: 'GET' | 'POST'
+    queryParams: {}
+    jsonBody: {}
+    commonParams: {
+      /** ID of the pool schedule that you want to get. */
+      pool_schedule_id: string
+    }
+    formData: {}
+    jsonResponse: {
+      /** Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. Pool heating needs circulating water, and Seam never starts pumps or moves valves. */
+      pool_schedule: {
+        /** ID of the pool schedule. */
+        pool_schedule_id: string
+        /** ID of the device for the pool or spa water that the schedule heats. */
+        device_id: string
+        /** ID of the workspace that contains the pool schedule. */
+        workspace_id: string
+        /** User-friendly name to identify the pool schedule. */
+        name: string | null
+        /** Your key for the pool schedule, for example the ID of the reservation it heats the pool for. Pool schedules that reservation automations create use the reservation key. */
+        pool_schedule_key?: string | undefined
+        /** Date and time at which Seam starts heating the pool or spa, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Heating can take hours, so set this early enough for the water to reach the set point. */
+        starts_at: string
+        /** Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Unless another schedule is active, Seam turns the heating off. */
+        ends_at: string
+        /** Temperature setting that Seam applies during the schedule. */
+        temperature_setting: {
+          /** Temperature to which Seam heats the water during the schedule, in °C. */
+          heating_set_point_celsius: number
+          /** Temperature to which Seam heats the water during the schedule, in °F. */
+          heating_set_point_fahrenheit: number
+        }
+        /** Date and time at which the pool schedule was created. */
+        created_at: string
+        /** Errors associated with the pool schedule. */
+        errors: {
+          /** Date and time at which Seam created the issue. */
+          created_at: string
+          /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+          message: string
+          /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+          error_code: 'heating_set_point_out_of_range'
+        }[]
+        /** Warnings associated with the pool schedule. */
+        warnings: (
+          | {
+              /** Date and time at which Seam created the issue. */
+              created_at: string
+              /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'water_not_circulating'
+            }
+          | {
+              /** Date and time at which Seam created the issue. */
+              created_at: string
+              /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'schedule_activation_may_fail'
+            }
+        )[]
+      }
+    }
+    maxDuration: undefined
+  }
+  '/pools/schedules/list': {
+    route: '/pools/schedules/list'
+    method: 'GET' | 'POST'
+    queryParams: {}
+    jsonBody: {}
+    commonParams: {
+      /** IDs of the pool or spa devices for which you want to list schedules. */
+      device_ids?: string[] | undefined
+      /** Key of the pool schedules that you want to list. */
+      pool_schedule_key?: string | undefined
+      /** Maximum number of records to return per page. */
+      limit?: number
+      /** Identifies the specific page of results to return, obtained from the previous page's `next_page_cursor`. */
+      page_cursor?: (string | undefined) | null
+    }
+    formData: {}
+    jsonResponse: {
+      pool_schedules: {
+        /** ID of the pool schedule. */
+        pool_schedule_id: string
+        /** ID of the device for the pool or spa water that the schedule heats. */
+        device_id: string
+        /** ID of the workspace that contains the pool schedule. */
+        workspace_id: string
+        /** User-friendly name to identify the pool schedule. */
+        name: string | null
+        /** Your key for the pool schedule, for example the ID of the reservation it heats the pool for. Pool schedules that reservation automations create use the reservation key. */
+        pool_schedule_key?: string | undefined
+        /** Date and time at which Seam starts heating the pool or spa, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Heating can take hours, so set this early enough for the water to reach the set point. */
+        starts_at: string
+        /** Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Unless another schedule is active, Seam turns the heating off. */
+        ends_at: string
+        /** Temperature setting that Seam applies during the schedule. */
+        temperature_setting: {
+          /** Temperature to which Seam heats the water during the schedule, in °C. */
+          heating_set_point_celsius: number
+          /** Temperature to which Seam heats the water during the schedule, in °F. */
+          heating_set_point_fahrenheit: number
+        }
+        /** Date and time at which the pool schedule was created. */
+        created_at: string
+        /** Errors associated with the pool schedule. */
+        errors: {
+          /** Date and time at which Seam created the issue. */
+          created_at: string
+          /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+          message: string
+          /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+          error_code: 'heating_set_point_out_of_range'
+        }[]
+        /** Warnings associated with the pool schedule. */
+        warnings: (
+          | {
+              /** Date and time at which Seam created the issue. */
+              created_at: string
+              /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'water_not_circulating'
+            }
+          | {
+              /** Date and time at which Seam created the issue. */
+              created_at: string
+              /** Detailed description of the issue. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'schedule_activation_may_fail'
+            }
+        )[]
+      }[]
+      /** Information about the current page of results. */
+      pagination: {
+        /** Opaque value that can be used to select the next page of results via the `page_cursor` parameter. */
+        next_page_cursor: string | null
+        /** Indicates whether there is another page of results after this one. */
+        has_next_page: boolean
+        /** URL to get the next page of results. */
+        next_page_url: string | null
+      }
+    }
+    maxDuration: undefined
+  }
+  '/pools/schedules/update': {
+    route: '/pools/schedules/update'
+    method: 'PATCH' | 'POST'
+    queryParams: {}
+    jsonBody: {
+      /** ID of the pool schedule that you want to update. */
+      pool_schedule_id: string
+      /** Name of the pool schedule. */
+      name?: string | undefined
+      /** Your key for the pool schedule. */
+      pool_schedule_key?: string | undefined
+      /** Date and time at which Seam starts heating the water, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+      starts_at?: string | undefined
+      /** Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+      ends_at?: string | undefined
+      /** Temperature setting that Seam applies during the schedule. */
+      temperature_setting?:
+        | {
+            /** Temperature to which Seam heats the water, in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
+            heating_set_point_celsius?: number | undefined
+            /** Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
+            heating_set_point_fahrenheit?: number | undefined
+          }
+        | undefined
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
   '/pools/turn_off': {
     route: '/pools/turn_off'
     method: 'POST'
