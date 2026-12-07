@@ -61080,7 +61080,7 @@ export type Routes = {
     method: 'POST'
     queryParams: {}
     jsonBody: {
-      /**  */
+      /** Whether the user chooses which devices Seam manages after connecting a new account. With `single` or `multiple`, the Connect Webview waits for the account's devices to sync, then asks the user to select one device or one or more devices. Seam manages the selected devices; the account's other devices, and devices added to it later, are unmanaged. Defaults to `none`, which skips the step. */
       device_selection_mode?: ('none' | 'single' | 'multiple') | undefined
       /** URL that you want to redirect the user to after the provider login is complete. */
       custom_redirect_url?: string | undefined
