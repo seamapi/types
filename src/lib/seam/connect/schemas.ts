@@ -28,6 +28,7 @@ export {
   media,
   noise_threshold,
   pagination,
+  pool_schedule,
   seam_event,
   staff_member_resource,
   thermostat_daily_program,

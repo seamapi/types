@@ -40092,6 +40092,192 @@ const openapi: OpenAPISpec = {
         'x-route-path': '/seam/mobile_sdk/v1/phone_sessions',
         'x-undocumented': 'Seam Mobile SDK only.',
       },
+      pool_schedule: {
+        description:
+          'Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. Pool heating needs circulating water, and Seam never starts pumps or moves valves.',
+        properties: {
+          created_at: {
+            description:
+              'Date and time at which the pool schedule was created.',
+            format: 'date-time',
+            type: 'string',
+          },
+          device_id: {
+            description:
+              'ID of the device for the pool or spa water that the schedule heats.',
+            format: 'uuid',
+            type: 'string',
+          },
+          ends_at: {
+            description:
+              'Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Unless another schedule is active, Seam turns the heating off.',
+            format: 'date-time',
+            type: 'string',
+          },
+          errors: {
+            description: 'Errors associated with the pool schedule.',
+            items: {
+              description: 'Error associated with the pool schedule.',
+              discriminator: { propertyName: 'error_code' },
+              oneOf: [
+                {
+                  description:
+                    "Indicates that the pool schedule's set point is outside the range the pool or spa now accepts, so Seam will not heat to it. Update the schedule to a set point within the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` range.",
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the issue.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    error_code: {
+                      description:
+                        'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                      enum: ['heating_set_point_out_of_range'],
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the issue. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'error_code'],
+                  type: 'object',
+                  'x-resource-type': 'pool_schedule',
+                },
+              ],
+            },
+            type: 'array',
+          },
+          name: {
+            description: 'User-friendly name to identify the pool schedule.',
+            nullable: true,
+            type: 'string',
+          },
+          pool_schedule_id: {
+            description: 'ID of the pool schedule.',
+            format: 'uuid',
+            type: 'string',
+          },
+          pool_schedule_key: {
+            description:
+              'Your key for the pool schedule, for example the ID of the reservation it heats the pool for. Pool schedules that reservation automations create use the reservation key.',
+            type: 'string',
+          },
+          starts_at: {
+            description:
+              'Date and time at which Seam starts heating the pool or spa, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Heating can take hours, so set this early enough for the water to reach the set point.',
+            format: 'date-time',
+            type: 'string',
+          },
+          temperature_setting: {
+            description:
+              'Temperature setting that Seam applies during the schedule.',
+            properties: {
+              heating_set_point_celsius: {
+                description:
+                  'Temperature to which Seam heats the water during the schedule, in °C.',
+                format: 'float',
+                type: 'number',
+              },
+              heating_set_point_fahrenheit: {
+                description:
+                  'Temperature to which Seam heats the water during the schedule, in °F.',
+                format: 'float',
+                type: 'number',
+              },
+            },
+            required: [
+              'heating_set_point_celsius',
+              'heating_set_point_fahrenheit',
+            ],
+            type: 'object',
+          },
+          warnings: {
+            description: 'Warnings associated with the pool schedule.',
+            items: {
+              description: 'Warning associated with the pool schedule.',
+              discriminator: { propertyName: 'warning_code' },
+              oneOf: [
+                {
+                  description:
+                    "Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Seam never starts pumps; the water heats once the pool's own pump schedule or someone at the pool starts the pump.",
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the issue.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the issue. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      enum: ['water_not_circulating'],
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'warning_code'],
+                  type: 'object',
+                  'x-resource-type': 'pool_schedule',
+                },
+                {
+                  description:
+                    'Indicates that Seam may be unable to change the pool or spa heating when the pool schedule starts or ends. The warning message explains the cause, for example the pool controller being offline or in service mode. Present while the schedule is active or starts within an hour; Seam keeps retrying and the warning clears once the cause does.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the issue.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the issue. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      enum: ['schedule_activation_may_fail'],
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'warning_code'],
+                  type: 'object',
+                  'x-resource-type': 'pool_schedule',
+                },
+              ],
+            },
+            type: 'array',
+          },
+          workspace_id: {
+            description: 'ID of the workspace that contains the pool schedule.',
+            format: 'uuid',
+            type: 'string',
+          },
+        },
+        required: [
+          'pool_schedule_id',
+          'device_id',
+          'workspace_id',
+          'name',
+          'starts_at',
+          'ends_at',
+          'temperature_setting',
+          'created_at',
+          'errors',
+          'warnings',
+        ],
+        type: 'object',
+        'x-route-path': '/pools/schedules',
+        'x-undocumented': 'Unreleased.',
+      },
       space: {
         description:
           'Represents a space that is a logical grouping of devices and entrances. You can assign access to an entire space, thereby making granting access more efficient.',
@@ -66620,6 +66806,393 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-return-value': 'devices',
         'x-response-key': 'devices',
         'x-title': 'List Pool Devices',
+        'x-undocumented': 'Unreleased.',
+      },
+    },
+    '/pools/schedules/create': {
+      post: {
+        description:
+          "Creates a pool schedule, which heats specified pool or spa water to a set point from `starts_at` until `ends_at`. When the schedule ends, Seam turns the heating off unless another schedule is active. When schedules on the same water overlap, Seam heats to the highest set point among them. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields.",
+        operationId: 'poolsSchedulesCreatePost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  device_id: {
+                    description:
+                      'ID of the device for the pool or spa water that the schedule heats.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                  ends_at: {
+                    description:
+                      'Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.',
+                    type: 'string',
+                  },
+                  name: {
+                    description: 'Name of the pool schedule.',
+                    type: 'string',
+                  },
+                  pool_schedule_key: {
+                    description:
+                      'Your key for the pool schedule, for example the ID of the reservation it heats the pool for. Use it to find the schedule with `/pools/schedules/list`.',
+                    minLength: 1,
+                    type: 'string',
+                  },
+                  starts_at: {
+                    description:
+                      'Date and time at which Seam starts heating the water, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Heating can take hours, so set this early enough for the water to reach the set point.',
+                    type: 'string',
+                  },
+                  temperature_setting: {
+                    description:
+                      'Temperature setting that Seam applies during the schedule.',
+                    properties: {
+                      heating_set_point_celsius: {
+                        description:
+                          'Temperature to which Seam heats the water, in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.',
+                        format: 'float',
+                        type: 'number',
+                      },
+                      heating_set_point_fahrenheit: {
+                        description:
+                          'Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.',
+                        format: 'float',
+                        type: 'number',
+                      },
+                    },
+                    type: 'object',
+                  },
+                },
+                required: [
+                  'device_id',
+                  'starts_at',
+                  'ends_at',
+                  'temperature_setting',
+                ],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    ok: { type: 'boolean' },
+                    pool_schedule: {
+                      $ref: '#/components/schemas/pool_schedule',
+                    },
+                  },
+                  required: ['pool_schedule', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session_with_customer: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/pools/schedules/create',
+        tags: [],
+        'x-fern-sdk-group-name': ['pools', 'schedules'],
+        'x-fern-sdk-method-name': 'create',
+        'x-fern-sdk-return-value': 'pool_schedule',
+        'x-response-key': 'pool_schedule',
+        'x-title': 'Create a Pool Schedule',
+        'x-undocumented': 'Unreleased.',
+      },
+    },
+    '/pools/schedules/delete': {
+      delete: {
+        description:
+          'Deletes a specified pool schedule. If the schedule is active, Seam turns the heating off right away unless another schedule is active. A client session for a customer can delete only the pool schedules that it created.',
+        operationId: 'poolsSchedulesDeleteDelete',
+        parameters: [
+          {
+            in: 'query',
+            name: 'pool_schedule_id',
+            required: true,
+            schema: {
+              description: 'ID of the pool schedule that you want to delete.',
+              format: 'uuid',
+              type: 'string',
+            },
+          },
+        ],
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: { ok: { type: 'boolean' } },
+                  required: ['ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session_with_customer: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/pools/schedules/delete',
+        tags: [],
+        'x-fern-sdk-group-name': ['pools', 'schedules'],
+        'x-fern-sdk-method-name': 'delete',
+        'x-response-key': null,
+        'x-title': 'Delete a Pool Schedule',
+        'x-undocumented': 'Unreleased.',
+      },
+    },
+    '/pools/schedules/get': {
+      get: {
+        description: 'Returns a specified pool schedule.',
+        operationId: 'poolsSchedulesGetGet',
+        parameters: [
+          {
+            in: 'query',
+            name: 'pool_schedule_id',
+            required: true,
+            schema: {
+              description: 'ID of the pool schedule that you want to get.',
+              format: 'uuid',
+              type: 'string',
+            },
+          },
+        ],
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    ok: { type: 'boolean' },
+                    pool_schedule: {
+                      $ref: '#/components/schemas/pool_schedule',
+                    },
+                  },
+                  required: ['pool_schedule', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session: [] },
+          { client_session_with_customer: [] },
+          { client_session_with_customer_ro: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/pools/schedules/get',
+        tags: [],
+        'x-fern-sdk-group-name': ['pools', 'schedules'],
+        'x-fern-sdk-method-name': 'get',
+        'x-fern-sdk-return-value': 'pool_schedule',
+        'x-response-key': 'pool_schedule',
+        'x-title': 'Get a Pool Schedule',
+        'x-undocumented': 'Unreleased.',
+      },
+    },
+    '/pools/schedules/list': {
+      get: {
+        description: 'Returns a list of pool schedules, newest first.',
+        operationId: 'poolsSchedulesListGet',
+        parameters: [
+          {
+            in: 'query',
+            name: 'device_ids',
+            schema: {
+              description:
+                'IDs of the pool or spa devices for which you want to list schedules.',
+              items: { format: 'uuid', type: 'string' },
+              maxItems: 100,
+              type: 'array',
+            },
+          },
+          {
+            in: 'query',
+            name: 'pool_schedule_key',
+            schema: {
+              description: 'Key of the pool schedules that you want to list.',
+              minLength: 1,
+              type: 'string',
+            },
+          },
+          {
+            in: 'query',
+            name: 'limit',
+            schema: {
+              default: 500,
+              description: 'Maximum number of records to return per page.',
+              maximum: 500,
+              minimum: 1,
+              type: 'integer',
+            },
+          },
+          {
+            in: 'query',
+            name: 'page_cursor',
+            schema: {
+              description:
+                "Identifies the specific page of results to return, obtained from the previous page's `next_page_cursor`.",
+              nullable: true,
+              type: 'string',
+            },
+          },
+        ],
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    ok: { type: 'boolean' },
+                    pagination: { $ref: '#/components/schemas/pagination' },
+                    pool_schedules: {
+                      items: { $ref: '#/components/schemas/pool_schedule' },
+                      type: 'array',
+                    },
+                  },
+                  required: ['pool_schedules', 'pagination', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session: [] },
+          { client_session_with_customer: [] },
+          { client_session_with_customer_ro: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/pools/schedules/list',
+        tags: [],
+        'x-fern-sdk-group-name': ['pools', 'schedules'],
+        'x-fern-sdk-method-name': 'list',
+        'x-fern-sdk-return-value': 'pool_schedules',
+        'x-response-key': 'pool_schedules',
+        'x-title': 'List Pool Schedules',
+        'x-undocumented': 'Unreleased.',
+      },
+    },
+    '/pools/schedules/update': {
+      patch: {
+        description:
+          'Updates a specified pool schedule. Seam applies the change to the pool or spa right away if it affects the heating now. A client session for a customer can update only the pool schedules that it created.',
+        operationId: 'poolsSchedulesUpdatePatch',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  ends_at: {
+                    description:
+                      'Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.',
+                    type: 'string',
+                  },
+                  name: {
+                    description: 'Name of the pool schedule.',
+                    type: 'string',
+                  },
+                  pool_schedule_id: {
+                    description:
+                      'ID of the pool schedule that you want to update.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                  pool_schedule_key: {
+                    description: 'Your key for the pool schedule.',
+                    minLength: 1,
+                    type: 'string',
+                  },
+                  starts_at: {
+                    description:
+                      'Date and time at which Seam starts heating the water, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.',
+                    type: 'string',
+                  },
+                  temperature_setting: {
+                    description:
+                      'Temperature setting that Seam applies during the schedule.',
+                    properties: {
+                      heating_set_point_celsius: {
+                        description:
+                          'Temperature to which Seam heats the water, in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.',
+                        format: 'float',
+                        type: 'number',
+                      },
+                      heating_set_point_fahrenheit: {
+                        description:
+                          'Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.',
+                        format: 'float',
+                        type: 'number',
+                      },
+                    },
+                    type: 'object',
+                  },
+                },
+                required: ['pool_schedule_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: { ok: { type: 'boolean' } },
+                  required: ['ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session_with_customer: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/pools/schedules/update',
+        tags: [],
+        'x-fern-sdk-group-name': ['pools', 'schedules'],
+        'x-fern-sdk-method-name': 'update',
+        'x-response-key': null,
+        'x-title': 'Update a Pool Schedule',
         'x-undocumented': 'Unreleased.',
       },
     },
