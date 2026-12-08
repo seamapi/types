@@ -80017,9 +80017,6 @@ export type Routes = {
                 event_type: 'camera.activated'
                 /** Whether motion detection activated the camera, if known. */
                 is_motion_detected?: boolean | undefined
-                /** deprecated: Use `detected_objects` for new camera activations. */
-                motion_sub_type?:
-                  ('human' | 'vehicle' | 'package' | 'other') | undefined
                 /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
                 detected_objects?:
                   ('human' | 'vehicle' | 'package')[] | undefined
@@ -84799,9 +84796,6 @@ export type Routes = {
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
-            /** deprecated: Use `detected_objects` for new camera activations. */
-            motion_sub_type?:
-              ('human' | 'vehicle' | 'package' | 'other') | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
             /** URL to a thumbnail image captured at the time of activation. */
@@ -149835,9 +149829,6 @@ export type Routes = {
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
-            /** deprecated: Use `detected_objects` for new camera activations. */
-            motion_sub_type?:
-              ('human' | 'vehicle' | 'package' | 'other') | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
             /** URL to a thumbnail image captured at the time of activation. */
@@ -157193,9 +157184,6 @@ export type Routes = {
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
-            /** deprecated: Use `detected_objects` for new camera activations. */
-            motion_sub_type?:
-              ('human' | 'vehicle' | 'package' | 'other') | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
             /** URL to a thumbnail image captured at the time of activation. */
@@ -251611,9 +251599,6 @@ export type Routes = {
                   event_type: 'camera.activated'
                   /** Whether motion detection activated the camera, if known. */
                   is_motion_detected?: boolean | undefined
-                  /** deprecated: Use `detected_objects` for new camera activations. */
-                  motion_sub_type?:
-                    ('human' | 'vehicle' | 'package' | 'other') | undefined
                   /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
                   detected_objects?:
                     ('human' | 'vehicle' | 'package')[] | undefined
