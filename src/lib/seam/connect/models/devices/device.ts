@@ -565,6 +565,18 @@ const temperature_threshold_exceeded = common_device_warning.extend({
     Indicates that the temperature threshold has been exceeded.
     `)
 
+const weekly_program_not_confirmed = common_device_warning.extend({
+  warning_code: z
+    .literal('weekly_program_not_confirmed')
+    .describe(warning_code_description),
+}).describe(`
+    ---
+    variant_group_key: thermostats
+    undocumented: Unreleased.
+    ---
+    Indicates that the thermostat accepted a weekly program from \`/thermostats/set_weekly_program\`, but Seam hasn't yet read it back from the thermostat. \`properties.weekly_program\` shows the week the thermostat last reported. Seam reads the week again, and the warning clears once the thermostat reports the week that was set.
+    `)
+
 const device_communication_degraded = common_device_warning
   .extend({
     warning_code: z
@@ -790,6 +802,7 @@ const device_warning = z.discriminatedUnion('warning_code', [
   ttlock_weak_gateway_signal,
   power_saving_mode,
   temperature_threshold_exceeded,
+  weekly_program_not_confirmed,
   device_communication_degraded,
   scheduled_maintenance_window,
   device_has_flaky_connection,
@@ -829,6 +842,7 @@ export const device_warning_map = z.object({
   ttlock_weak_gateway_signal: ttlock_weak_gateway_signal.optional(),
   power_saving_mode: power_saving_mode.optional(),
   temperature_threshold_exceeded: temperature_threshold_exceeded.optional(),
+  weekly_program_not_confirmed: weekly_program_not_confirmed.optional(),
   device_communication_degraded: device_communication_degraded.optional(),
   scheduled_maintenance_window: scheduled_maintenance_window.optional(),
   salto_ks_office_mode: salto_ks_office_mode.optional(),

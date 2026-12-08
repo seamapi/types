@@ -62,23 +62,23 @@ export type WeeklyProgramPeriodInput = z.infer<
 const buildWeeklyProgramSchema = <T extends z.ZodTypeAny>(period: T) => {
   const periods = (description: string) => z.array(period).describe(description)
 
-  return z.discriminatedUnion('program_type', [
+  return z.discriminatedUnion('weekly_program_type', [
     z
       .object({
-        program_type: z.literal('same_every_day'),
+        weekly_program_type: z.literal('same_every_day'),
         daily_periods: periods('Periods for every day of the week.'),
       })
       .strict(),
     z
       .object({
-        program_type: z.literal('weekday_weekend'),
+        weekly_program_type: z.literal('weekday_weekend'),
         weekday_periods: periods('Periods for Monday through Friday.'),
         weekend_periods: periods('Periods for Saturday and Sunday.'),
       })
       .strict(),
     z
       .object({
-        program_type: z.literal('per_day'),
+        weekly_program_type: z.literal('per_day'),
         monday_periods: periods('Periods for Monday.'),
         tuesday_periods: periods('Periods for Tuesday.'),
         wednesday_periods: periods('Periods for Wednesday.'),
@@ -96,13 +96,13 @@ export const weekly_program = buildWeeklyProgramSchema(weekly_program_period)
   ---
   undocumented: Unreleased.
   ---
-  The weekly program the thermostat runs, in the same shape as \`/thermostats/set_weekly_program\`. \`program_type\` is the narrowest type that fits the week. An empty list of periods is an empty day: it keeps the previous day's last setting.
+  The weekly program the thermostat runs, in the same shape as \`/thermostats/set_weekly_program\`. \`weekly_program_type\` is the narrowest type that fits the week. An empty list of periods is an empty day: it keeps the previous day's last setting.
 `)
 
 export type WeeklyProgram = z.infer<typeof weekly_program>
 
 export const weekly_program_constraints = z.object({
-  available_program_types: z
+  available_weekly_program_types: z
     .array(weekly_program_type)
     .describe(
       'Program types the thermostat accepts. A narrower type is also accepted: `same_every_day` where `weekday_weekend` is listed, and both where `per_day` is listed.',
