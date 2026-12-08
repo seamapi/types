@@ -24,7 +24,7 @@ export const unmanaged_access_code = access_code
     is_managed: z
       .literal(false)
       .describe('Indicates that Seam does not manage the access code.'),
-    status: z.enum(['set', 'unset']).describe(`
+    status: z.enum(['set', 'unset']).optional().describe(`
       ---
       deprecated: Use \`display_status\` to show a person the code's state.
       ---

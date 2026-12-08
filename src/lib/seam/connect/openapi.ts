@@ -1133,9 +1133,12 @@ const openapi: OpenAPISpec = {
             type: 'boolean',
           },
           is_waiting_for_code_assignment: {
+            deprecated: true,
             description:
               'Indicates whether the access code is waiting for a code assignment.',
             type: 'boolean',
+            'x-deprecated':
+              'Use `pending_mutations` to track outstanding changes.',
           },
           name: {
             description:
@@ -1863,7 +1866,6 @@ const openapi: OpenAPISpec = {
           'errors',
           'warnings',
           'is_managed',
-          'status',
           'display_status',
           'is_backup_access_code_available',
           'allow_external_modifications',
@@ -43021,7 +43023,6 @@ const openapi: OpenAPISpec = {
           'errors',
           'warnings',
           'is_managed',
-          'status',
           'display_status',
         ],
         type: 'object',

@@ -485,12 +485,12 @@ export const access_code = z.object({
     .describe(
       'Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration.',
     ),
-  is_waiting_for_code_assignment: z
-    .boolean()
-    .optional()
-    .describe(
-      'Indicates whether the access code is waiting for a code assignment.',
-    ),
+  is_waiting_for_code_assignment: z.boolean().optional().describe(`
+      ---
+      deprecated: Use \`pending_mutations\` to track outstanding changes.
+      ---
+      Indicates whether the access code is waiting for a code assignment.
+    `),
   access_code_id: z
     .string()
     .uuid()
@@ -576,7 +576,8 @@ export const access_code = z.object({
     .describe(
       'Date and time after which the time-bound access code becomes inactive.',
     ),
-  status: z.enum(['setting', 'set', 'unset', 'removing', 'unknown']).describe(`
+  status: z.enum(['setting', 'set', 'unset', 'removing', 'unknown']).optional()
+    .describe(`
       ---
       deprecated: Use \`display_status\` to show a person the code's state. To make decisions, read \`pending_mutations\`, \`errors\`, \`warnings\`, \`starts_at\`, and \`ends_at\`.
       ---
