@@ -33,9 +33,12 @@ export const connect_webview = z.object({
     .describe(
       'URL for the Connect Webview. You use the URL to display the Connect Webview flow to your user.',
     ),
-  device_selection_mode: connect_webview_device_selection_mode.describe(
-    'Device selection mode of the Connect Webview. Supported values: `none`, `single`, `multiple`.',
-  ),
+  device_selection_mode: connect_webview_device_selection_mode.describe(`
+    ---
+    deprecated: Has no effect. Will be removed.
+    ---
+    Device selection mode of the Connect Webview. Supported values: \`none\`, \`single\`, \`multiple\`.
+    `),
 
   // TODO: Use enum value.
   accepted_providers: z
