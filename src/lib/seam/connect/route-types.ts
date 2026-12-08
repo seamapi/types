@@ -16726,6 +16726,8 @@ export type Routes = {
       ends_at?: (string | undefined) | null
       /** ID of the customization profile to apply to the Access Grant and its access methods. */
       customization_profile_id?: string | undefined
+      /** Customer key of the customer that owns the new Access Grant. The spaces, devices, and entrances must belong to this customer or to no customer. Not allowed with a client session that already belongs to a customer. */
+      customer_key?: string | undefined
     }
     commonParams: {}
     formData: {}
