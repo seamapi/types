@@ -86997,6 +86997,12 @@ const openapi: OpenAPISpec = {
                         enum: ['same_every_day'],
                         type: 'string',
                       },
+                      will_unconditionally_replace_program: {
+                        default: false,
+                        description:
+                          "Whether to set the week even if the thermostat's week differs from `device.properties.weekly_program`, for example after a change in the provider's app that Seam hasn't read yet. By default (`false`), Seam reads the thermostat's week first; if it differs, Seam sends nothing, updates `weekly_program` to the thermostat's week, and fails the action attempt with `weekly_program_changed_on_device`, so you can read the week again, apply your change and retry. Set `true` to replace whatever the thermostat runs.",
+                        type: 'boolean',
+                      },
                     },
                     required: ['device_id', 'program_type', 'daily_periods'],
                     type: 'object',
@@ -87135,6 +87141,12 @@ const openapi: OpenAPISpec = {
                           'x-undocumented': 'Unreleased.',
                         },
                         type: 'array',
+                      },
+                      will_unconditionally_replace_program: {
+                        default: false,
+                        description:
+                          "Whether to set the week even if the thermostat's week differs from `device.properties.weekly_program`, for example after a change in the provider's app that Seam hasn't read yet. By default (`false`), Seam reads the thermostat's week first; if it differs, Seam sends nothing, updates `weekly_program` to the thermostat's week, and fails the action attempt with `weekly_program_changed_on_device`, so you can read the week again, apply your change and retry. Set `true` to replace whatever the thermostat runs.",
+                        type: 'boolean',
                       },
                     },
                     required: [
@@ -87578,6 +87590,12 @@ const openapi: OpenAPISpec = {
                           'x-undocumented': 'Unreleased.',
                         },
                         type: 'array',
+                      },
+                      will_unconditionally_replace_program: {
+                        default: false,
+                        description:
+                          "Whether to set the week even if the thermostat's week differs from `device.properties.weekly_program`, for example after a change in the provider's app that Seam hasn't read yet. By default (`false`), Seam reads the thermostat's week first; if it differs, Seam sends nothing, updates `weekly_program` to the thermostat's week, and fails the action attempt with `weekly_program_changed_on_device`, so you can read the week again, apply your change and retry. Set `true` to replace whatever the thermostat runs.",
+                        type: 'boolean',
                       },
                     },
                     required: [
