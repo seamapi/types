@@ -95,6 +95,7 @@ export const access_code_changed_event = access_code_event.extend({
     ),
 }).describe(`
     ---
+    deprecated: Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use \`access_code.code_changed\`, \`access_code.name_changed\`, and \`access_code.time_frame_changed\` to confirm the corresponding property changes, not as one-to-one replacements.
     route_path: /access_codes
     ---
     An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was changed.

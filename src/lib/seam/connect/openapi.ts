@@ -24734,6 +24734,7 @@ const openapi: OpenAPISpec = {
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was changed.',
             properties: {
@@ -24843,6 +24844,8 @@ const openapi: OpenAPISpec = {
               'event_type',
             ],
             type: 'object',
+            'x-deprecated':
+              'Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.code_changed`, `access_code.name_changed`, and `access_code.time_frame_changed` to confirm the corresponding property changes, not as one-to-one replacements.',
             'x-route-path': '/access_codes',
           },
           {
