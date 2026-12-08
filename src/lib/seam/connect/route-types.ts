@@ -213493,6 +213493,8 @@ export type Routes = {
       | {
           /** ID of the thermostat device whose weekly program you want to set. */
           device_id: string
+          /** Whether to set the week even if the thermostat's week differs from `device.properties.weekly_program`, for example after a change in the provider's app that Seam hasn't read yet. By default (`false`), Seam reads the thermostat's week first; if it differs, Seam sends nothing, updates `weekly_program` to the thermostat's week, and fails the action attempt with `weekly_program_changed_on_device`, so you can read the week again, apply your change and retry. Set `true` to replace whatever the thermostat runs. */
+          will_unconditionally_replace_program?: boolean
           /** Every day of the week runs `daily_periods`. */
           program_type: 'same_every_day'
           /** Periods for every day of the week. */
@@ -213519,6 +213521,8 @@ export type Routes = {
       | {
           /** ID of the thermostat device whose weekly program you want to set. */
           device_id: string
+          /** Whether to set the week even if the thermostat's week differs from `device.properties.weekly_program`, for example after a change in the provider's app that Seam hasn't read yet. By default (`false`), Seam reads the thermostat's week first; if it differs, Seam sends nothing, updates `weekly_program` to the thermostat's week, and fails the action attempt with `weekly_program_changed_on_device`, so you can read the week again, apply your change and retry. Set `true` to replace whatever the thermostat runs. */
+          will_unconditionally_replace_program?: boolean
           /** Monday to Friday run `weekday_periods`; Saturday and Sunday run `weekend_periods`. */
           program_type: 'weekday_weekend'
           /** Periods for Monday through Friday. */
@@ -213565,6 +213569,8 @@ export type Routes = {
       | {
           /** ID of the thermostat device whose weekly program you want to set. */
           device_id: string
+          /** Whether to set the week even if the thermostat's week differs from `device.properties.weekly_program`, for example after a change in the provider's app that Seam hasn't read yet. By default (`false`), Seam reads the thermostat's week first; if it differs, Seam sends nothing, updates `weekly_program` to the thermostat's week, and fails the action attempt with `weekly_program_changed_on_device`, so you can read the week again, apply your change and retry. Set `true` to replace whatever the thermostat runs. */
+          will_unconditionally_replace_program?: boolean
           /** Each day runs its own list of periods. */
           program_type: 'per_day'
           /** Periods for Monday. */
