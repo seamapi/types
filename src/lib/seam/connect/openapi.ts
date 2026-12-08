@@ -50055,6 +50055,12 @@ const openapi: OpenAPISpec = {
                         maxItems: 500,
                         type: 'array',
                       },
+                      customer_key: {
+                        description:
+                          'Customer key of the customer that owns the new Access Grant. The spaces, devices, and entrances must belong to this customer or to no customer. Not allowed with a client session that already belongs to a customer.',
+                        minLength: 1,
+                        type: 'string',
+                      },
                       customization_profile_id: {
                         description:
                           'ID of the customization profile to apply to the Access Grant and its access methods.',
