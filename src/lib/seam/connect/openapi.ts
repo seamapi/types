@@ -16164,10 +16164,12 @@ const openapi: OpenAPISpec = {
               'Applies to Connect Webview v2, which is unreleased, as are customization profiles.',
           },
           device_selection_mode: {
+            deprecated: true,
             description:
               'Device selection mode of the Connect Webview. Supported values: `none`, `single`, `multiple`.',
             enum: ['none', 'single', 'multiple'],
             type: 'string',
+            'x-deprecated': 'Has no effect. Will be removed.',
           },
           locale: {
             description:
@@ -57902,12 +57904,11 @@ const openapi: OpenAPISpec = {
                       'Applies to Connect Webview v2, which is unreleased, as are customization profiles.',
                   },
                   device_selection_mode: {
-                    description:
-                      "Whether the user chooses which devices Seam manages after connecting a new account. With `single` or `multiple`, the Connect Webview waits for the account's devices to sync, then asks the user to select one device or one or more devices. Seam manages the selected devices; the account's other devices, and devices added to it later, are unmanaged. Defaults to `none`, which skips the step.",
+                    deprecated: true,
                     enum: ['none', 'single', 'multiple'],
                     type: 'string',
-                    'x-undocumented':
-                      'Only some providers show the device selection step so far.',
+                    'x-deprecated': 'Has no effect. Will be removed.',
+                    'x-undocumented': 'Not supported.',
                   },
                   excluded_providers: {
                     description:
