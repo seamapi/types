@@ -1,5 +1,6 @@
 import * as z from 'zod/v3'
 
+import { weekly_program } from '../thermostats/weekly-program.js'
 import {
   common_failed_action_attempt,
   common_pending_action_attempt,
@@ -24,7 +25,13 @@ const error = z
   })
   .describe('Error associated with the action.')
 
-const result = z.object({}).describe('Result of the action.')
+const result = z
+  .object({
+    weekly_program: weekly_program.nullable().optional().describe(`
+      The weekly program the thermostat reported after setting it, the same as \`device.properties.weekly_program\`. \`null\` when the thermostat runs no program. If the thermostat didn't show the new week in time, this is the week it last reported, and the device has a \`weekly_program_not_confirmed\` warning until it does. Left out when Seam has never read the thermostat's week.
+    `),
+  })
+  .describe('Result of the action.')
 
 export const set_thermostat_weekly_program_action_attempt =
   z.discriminatedUnion('status', [
