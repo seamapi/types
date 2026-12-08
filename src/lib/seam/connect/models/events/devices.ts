@@ -1027,10 +1027,6 @@ export const camera_activated_event = device_event.extend({
     .boolean()
     .optional()
     .describe('Whether motion detection activated the camera, if known.'),
-  motion_sub_type: z
-    .enum(['human', 'vehicle', 'package', 'other'])
-    .optional()
-    .describe('deprecated: Use `detected_objects` for new camera activations.'),
   detected_objects: z
     .array(z.enum(['human', 'vehicle', 'package']))
     .optional()

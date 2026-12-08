@@ -36684,12 +36684,6 @@ const openapi: OpenAPISpec = {
                 items: { format: 'uuid', type: 'string' },
                 type: 'array',
               },
-              motion_sub_type: {
-                description:
-                  'deprecated: Use `detected_objects` for new camera activations.',
-                enum: ['human', 'vehicle', 'package', 'other'],
-                type: 'string',
-              },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
                 format: 'date-time',
