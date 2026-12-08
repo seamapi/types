@@ -36631,6 +36631,15 @@ const openapi: OpenAPISpec = {
                   'The customer key associated with the device, if any.',
                 type: 'string',
               },
+              detected_objects: {
+                description:
+                  'Unique objects detected by the camera. Omitted when no recognized object type was detected.',
+                items: {
+                  enum: ['human', 'vehicle', 'package'],
+                  type: 'string',
+                },
+                type: 'array',
+              },
               device_custom_metadata: {
                 additionalProperties: {
                   oneOf: [{ type: 'string' }, { type: 'boolean' }],
@@ -36673,7 +36682,8 @@ const openapi: OpenAPISpec = {
                 type: 'array',
               },
               motion_sub_type: {
-                description: 'Sub-type of motion detected, if available.',
+                description:
+                  'deprecated: Use `detected_objects` for new camera activations.',
                 enum: ['human', 'vehicle', 'package', 'other'],
                 type: 'string',
               },

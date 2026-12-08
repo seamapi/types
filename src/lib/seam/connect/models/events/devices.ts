@@ -1030,7 +1030,13 @@ export const camera_activated_event = device_event.extend({
   motion_sub_type: z
     .enum(['human', 'vehicle', 'package', 'other'])
     .optional()
-    .describe('Sub-type of motion detected, if available.'),
+    .describe('deprecated: Use `detected_objects` for new camera activations.'),
+  detected_objects: z
+    .array(z.enum(['human', 'vehicle', 'package']))
+    .optional()
+    .describe(
+      'Unique objects detected by the camera. Omitted when no recognized object type was detected.',
+    ),
   image_url: z
     .string()
     .url()
