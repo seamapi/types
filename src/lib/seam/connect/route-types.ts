@@ -3089,7 +3089,8 @@ export type Routes = {
         is_scheduled_on_device?: boolean | undefined
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
-        /** Indicates whether the access code is waiting for a code assignment. */
+        /** Indicates whether the access code is waiting for a code assignment.
+         * @deprecated Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -3521,7 +3522,8 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
          * @deprecated Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`.*/
-        status: 'setting' | 'set' | 'unset' | 'removing' | 'unknown'
+        status?:
+          ('setting' | 'set' | 'unset' | 'removing' | 'unknown') | undefined
         /** Human-readable label for where this access code sits in its lifecycle, for example `Active`, `Issuing`, or `Expired`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`. */
         display_status: string
         /** Indicates whether a backup access code is available for use if the primary access code is lost or compromised. */
@@ -3704,7 +3706,8 @@ export type Routes = {
         is_scheduled_on_device?: boolean | undefined
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
-        /** Indicates whether the access code is waiting for a code assignment. */
+        /** Indicates whether the access code is waiting for a code assignment.
+         * @deprecated Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -4136,7 +4139,8 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
          * @deprecated Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`.*/
-        status: 'setting' | 'set' | 'unset' | 'removing' | 'unknown'
+        status?:
+          ('setting' | 'set' | 'unset' | 'removing' | 'unknown') | undefined
         /** Human-readable label for where this access code sits in its lifecycle, for example `Active`, `Issuing`, or `Expired`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`. */
         display_status: string
         /** Indicates whether a backup access code is available for use if the primary access code is lost or compromised. */
@@ -7356,7 +7360,8 @@ export type Routes = {
         is_scheduled_on_device?: boolean | undefined
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
-        /** Indicates whether the access code is waiting for a code assignment. */
+        /** Indicates whether the access code is waiting for a code assignment.
+         * @deprecated Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -7788,7 +7793,8 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
          * @deprecated Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`.*/
-        status: 'setting' | 'set' | 'unset' | 'removing' | 'unknown'
+        status?:
+          ('setting' | 'set' | 'unset' | 'removing' | 'unknown') | undefined
         /** Human-readable label for where this access code sits in its lifecycle, for example `Active`, `Issuing`, or `Expired`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`. */
         display_status: string
         /** Indicates whether a backup access code is available for use if the primary access code is lost or compromised. */
@@ -8080,7 +8086,8 @@ export type Routes = {
         is_scheduled_on_device?: boolean | undefined
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
-        /** Indicates whether the access code is waiting for a code assignment. */
+        /** Indicates whether the access code is waiting for a code assignment.
+         * @deprecated Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -8512,7 +8519,8 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
          * @deprecated Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`.*/
-        status: 'setting' | 'set' | 'unset' | 'removing' | 'unknown'
+        status?:
+          ('setting' | 'set' | 'unset' | 'removing' | 'unknown') | undefined
         /** Human-readable label for where this access code sits in its lifecycle, for example `Active`, `Issuing`, or `Expired`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`. */
         display_status: string
         /** Indicates whether a backup access code is available for use if the primary access code is lost or compromised. */
@@ -8682,7 +8690,8 @@ export type Routes = {
         is_scheduled_on_device?: boolean | undefined
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
-        /** Indicates whether the access code is waiting for a code assignment. */
+        /** Indicates whether the access code is waiting for a code assignment.
+         * @deprecated Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -9114,7 +9123,8 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
          * @deprecated Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`.*/
-        status: 'setting' | 'set' | 'unset' | 'removing' | 'unknown'
+        status?:
+          ('setting' | 'set' | 'unset' | 'removing' | 'unknown') | undefined
         /** Human-readable label for where this access code sits in its lifecycle, for example `Active`, `Issuing`, or `Expired`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`. */
         display_status: string
         /** Indicates whether a backup access code is available for use if the primary access code is lost or compromised. */
@@ -9261,7 +9271,8 @@ export type Routes = {
         is_scheduled_on_device?: boolean | undefined
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
-        /** Indicates whether the access code is waiting for a code assignment. */
+        /** Indicates whether the access code is waiting for a code assignment.
+         * @deprecated Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -9693,7 +9704,8 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
          * @deprecated Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`.*/
-        status: 'setting' | 'set' | 'unset' | 'removing' | 'unknown'
+        status?:
+          ('setting' | 'set' | 'unset' | 'removing' | 'unknown') | undefined
         /** Human-readable label for where this access code sits in its lifecycle, for example `Active`, `Issuing`, or `Expired`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`. */
         display_status: string
         /** Indicates whether a backup access code is available for use if the primary access code is lost or compromised. */
@@ -10305,7 +10317,7 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. `set` indicates that the code is active and operational. `unset` indicates that the code exists on the provider but is not usable on the device.
          * @deprecated Use `display_status` to show a person the code's state.*/
-        status: 'set' | 'unset'
+        status?: ('set' | 'unset') | undefined
         /** Human-readable label for the code's state: `Active` or `Not active`, based on whether the code is set on the device, or `Deleting` while the code is being removed from the device. For display only. The wording is not stable and is not an enumeration — never compare against or branch on it. */
         display_status: string
         /** Indicates that Seam cannot convert this unmanaged access code to a managed access code. Some providers do not support management of unmanaged access codes through API integrations. */
@@ -13856,7 +13868,7 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. `set` indicates that the code is active and operational. `unset` indicates that the code exists on the provider but is not usable on the device.
          * @deprecated Use `display_status` to show a person the code's state.*/
-        status: 'set' | 'unset'
+        status?: ('set' | 'unset') | undefined
         /** Human-readable label for the code's state: `Active` or `Not active`, based on whether the code is set on the device, or `Deleting` while the code is being removed from the device. For display only. The wording is not stable and is not an enumeration — never compare against or branch on it. */
         display_status: string
         /** Indicates that Seam cannot convert this unmanaged access code to a managed access code. Some providers do not support management of unmanaged access codes through API integrations. */
@@ -14342,7 +14354,7 @@ export type Routes = {
         ends_at?: (string | null) | undefined
         /** Current status of the access code within the operational lifecycle. `set` indicates that the code is active and operational. `unset` indicates that the code exists on the provider but is not usable on the device.
          * @deprecated Use `display_status` to show a person the code's state.*/
-        status: 'set' | 'unset'
+        status?: ('set' | 'unset') | undefined
         /** Human-readable label for the code's state: `Active` or `Not active`, based on whether the code is set on the device, or `Deleting` while the code is being removed from the device. For display only. The wording is not stable and is not an enumeration — never compare against or branch on it. */
         display_status: string
         /** Indicates that Seam cannot convert this unmanaged access code to a managed access code. Some providers do not support management of unmanaged access codes through API integrations. */
@@ -80017,9 +80029,6 @@ export type Routes = {
                 event_type: 'camera.activated'
                 /** Whether motion detection activated the camera, if known. */
                 is_motion_detected?: boolean | undefined
-                /** deprecated: Use `detected_objects` for new camera activations. */
-                motion_sub_type?:
-                  ('human' | 'vehicle' | 'package' | 'other') | undefined
                 /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
                 detected_objects?:
                   ('human' | 'vehicle' | 'package')[] | undefined
@@ -84799,9 +84808,6 @@ export type Routes = {
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
-            /** deprecated: Use `detected_objects` for new camera activations. */
-            motion_sub_type?:
-              ('human' | 'vehicle' | 'package' | 'other') | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
             /** URL to a thumbnail image captured at the time of activation. */
@@ -149835,9 +149841,6 @@ export type Routes = {
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
-            /** deprecated: Use `detected_objects` for new camera activations. */
-            motion_sub_type?:
-              ('human' | 'vehicle' | 'package' | 'other') | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
             /** URL to a thumbnail image captured at the time of activation. */
@@ -157193,9 +157196,6 @@ export type Routes = {
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
-            /** deprecated: Use `detected_objects` for new camera activations. */
-            motion_sub_type?:
-              ('human' | 'vehicle' | 'package' | 'other') | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
             /** URL to a thumbnail image captured at the time of activation. */
@@ -251611,9 +251611,6 @@ export type Routes = {
                   event_type: 'camera.activated'
                   /** Whether motion detection activated the camera, if known. */
                   is_motion_detected?: boolean | undefined
-                  /** deprecated: Use `detected_objects` for new camera activations. */
-                  motion_sub_type?:
-                    ('human' | 'vehicle' | 'package' | 'other') | undefined
                   /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
                   detected_objects?:
                     ('human' | 'vehicle' | 'package')[] | undefined
@@ -252756,7 +252753,7 @@ export type Routes = {
               ends_at?: (string | null) | undefined
               /** Current status of the access code within the operational lifecycle. `set` indicates that the code is active and operational. `unset` indicates that the code exists on the provider but is not usable on the device.
                * @deprecated Use `display_status` to show a person the code's state.*/
-              status: 'set' | 'unset'
+              status?: ('set' | 'unset') | undefined
               /** Human-readable label for the code's state: `Active` or `Not active`, based on whether the code is set on the device, or `Deleting` while the code is being removed from the device. For display only. The wording is not stable and is not an enumeration — never compare against or branch on it. */
               display_status: string
               /** Indicates that Seam cannot convert this unmanaged access code to a managed access code. Some providers do not support management of unmanaged access codes through API integrations. */
@@ -252796,7 +252793,8 @@ export type Routes = {
               is_scheduled_on_device?: boolean | undefined
               /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
               type: 'time_bound' | 'ongoing'
-              /** Indicates whether the access code is waiting for a code assignment. */
+              /** Indicates whether the access code is waiting for a code assignment.
+               * @deprecated Use `pending_mutations` to track outstanding changes.*/
               is_waiting_for_code_assignment?: boolean | undefined
               /** Unique identifier for the access code. */
               access_code_id: string
@@ -253230,7 +253228,9 @@ export type Routes = {
               ends_at?: (string | null) | undefined
               /** Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
                * @deprecated Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`.*/
-              status: 'setting' | 'set' | 'unset' | 'removing' | 'unknown'
+              status?:
+                | ('setting' | 'set' | 'unset' | 'removing' | 'unknown')
+                | undefined
               /** Human-readable label for where this access code sits in its lifecycle, for example `Active`, `Issuing`, or `Expired`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`. */
               display_status: string
               /** Indicates whether a backup access code is available for use if the primary access code is lost or compromised. */
