@@ -235,6 +235,7 @@ export const access_code_scheduled_on_device_event = access_code_event.extend({
   code,
 }).describe(`
     ---
+    deprecated: Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use \`access_code.issued\` instead.
     route_path: /access_codes
     ---
     An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was [scheduled natively](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#native-scheduling) on a device.
@@ -249,6 +250,7 @@ export const access_code_set_on_device_event = access_code_event.extend({
   code,
 }).describe(`
     ---
+    deprecated: Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use \`access_code.issued\` instead, or the change events for an update.
     route_path: /access_codes
     ---
     An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was set on a device.
@@ -278,6 +280,7 @@ export const access_code_delay_in_setting_on_device_event = access_code_event
   })
   .extend(access_code_event_issue_properties).describe(`
     ---
+    deprecated: Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use \`access_code.delay_in_issuing\` instead, or \`access_code.failed_to_update\` for an update.
     route_path: /access_codes
     ---
     There was an unusually long delay in setting an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) on a device.
@@ -293,6 +296,7 @@ export const access_code_failed_to_set_on_device_event = access_code_event
   })
   .extend(access_code_event_issue_properties).describe(`
     ---
+    deprecated: Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use \`access_code.failed_to_issue\` instead, or \`access_code.failed_to_update\` for an update.
     route_path: /access_codes
     ---
     An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) failed to be set on a device.
@@ -308,7 +312,6 @@ export const access_code_issued_event = access_code_event.extend({
 }).describe(`
     ---
     route_path: /access_codes
-    undocumented: Unreleased.
     ---
     An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was issued.
   `)
@@ -322,7 +325,6 @@ export const access_code_delay_in_issuing_event = access_code_event
   .extend(access_code_event_issue_properties).describe(`
     ---
     route_path: /access_codes
-    undocumented: Unreleased.
     ---
     Seam has not yet issued this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes), even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and the accompanying \`delay_in_issuing\` warning clears automatically once issuance succeeds.
   `)
@@ -338,7 +340,6 @@ export const access_code_failed_to_issue_event = access_code_event
   .extend(access_code_event_issue_properties).describe(`
     ---
     route_path: /access_codes
-    undocumented: Unreleased.
     ---
     Seam was unable to issue this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) before its start time, so the recipient may be unable to unlock the device. This usually points to a problem that needs attention, such as an offline or disconnected device. The accompanying \`failed_to_issue\` error clears automatically if the access code is eventually issued.
   `)
@@ -354,7 +355,6 @@ export const access_code_failed_to_update_event = access_code_event
   .extend(access_code_event_issue_properties).describe(`
     ---
     route_path: /access_codes
-    undocumented: Unreleased.
     ---
     Seam was unable to apply this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes)'s requested update to the device, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying \`failed_to_update\` error clears automatically once the update is applied.
   `)
@@ -401,7 +401,6 @@ export const access_code_failed_to_revert_external_modifications_event =
     .extend(access_code_event_issue_properties).describe(`
     ---
     route_path: /access_codes
-    undocumented: Unreleased.
     ---
     Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying \`failed_to_revert_external_modifications\` error clears automatically once the device matches.
   `)
@@ -448,7 +447,7 @@ export const access_code_delay_in_removing_from_device_event = access_code_event
   })
   .extend(access_code_event_issue_properties).describe(`
     ---
-    deprecated: Seam no longer emits this event. Use \`access_code.failed_to_remove_from_device\` instead.
+    deprecated: Seam no longer emits this event. Use \`access_code.failed_to_delete\` instead.
     route_path: /access_codes
     ---
     There was an unusually long delay in removing an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) from a device.
@@ -465,6 +464,7 @@ export const access_code_failed_to_remove_from_device_event = access_code_event
   })
   .extend(access_code_event_issue_properties).describe(`
     ---
+    deprecated: Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use \`access_code.failed_to_delete\` instead.
     route_path: /access_codes
     ---
     An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) failed to be removed from a device.
