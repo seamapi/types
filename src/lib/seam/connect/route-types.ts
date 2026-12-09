@@ -18224,7 +18224,7 @@ export type Routes = {
               acs_entrance_count: number
               /** Customer key associated with the space. */
               customer_key?: string | undefined
-              /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+              /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
               customer_data?:
                 | {
                     /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -29777,7 +29777,7 @@ export type Routes = {
               acs_entrance_count: number
               /** Customer key associated with the space. */
               customer_key?: string | undefined
-              /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+              /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
               customer_data?:
                 | {
                     /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -140015,7 +140015,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -140109,7 +140109,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -140195,7 +140195,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -151493,7 +151493,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -151582,7 +151582,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -157861,7 +157861,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -157961,7 +157961,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -158067,7 +158067,7 @@ export type Routes = {
               acs_entrance_count: number
               /** Customer key associated with the space. */
               customer_key?: string | undefined
-              /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+              /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
               customer_data?:
                 | {
                     /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -161983,7 +161983,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -162116,7 +162116,7 @@ export type Routes = {
             address?: (string | null) | undefined
           }
         | undefined
-      /** Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until the connected PMS reports different coordinates for the space. */
+      /** Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until a connector syncs different coordinates for the space. */
       geolocation?:
         | ({
             /** Latitude of the space, in decimal degrees. */
@@ -162153,7 +162153,7 @@ export type Routes = {
         acs_entrance_count: number
         /** Customer key associated with the space. */
         customer_key?: string | undefined
-        /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+        /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
         customer_data?:
           | {
               /** IANA time zone for the space, e.g. America/Los_Angeles. */
@@ -247160,7 +247160,7 @@ export type Routes = {
               acs_entrance_count: number
               /** Customer key associated with the space. */
               customer_key?: string | undefined
-              /** Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam). */
+              /** Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam). */
               customer_data?:
                 | {
                     /** IANA time zone for the space, e.g. America/Los_Angeles. */

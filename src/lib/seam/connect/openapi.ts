@@ -41161,7 +41161,7 @@ const openapi: OpenAPISpec = {
           customer_data: {
             additionalProperties: { nullable: true, type: 'string' },
             description:
-              'Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam).',
+              'Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam).',
             properties: {
               address: {
                 description: 'Postal address for the space.',
@@ -85349,7 +85349,7 @@ const openapi: OpenAPISpec = {
                   },
                   geolocation: {
                     description:
-                      'Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until the connected PMS reports different coordinates for the space.',
+                      'Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until a connector syncs different coordinates for the space.',
                     nullable: true,
                     properties: {
                       latitude: {
