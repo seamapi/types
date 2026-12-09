@@ -13,6 +13,7 @@ import { play_speaker_audio_clip_action_attempt } from './play-speaker-audio-cli
 import { play_speaker_chime_action_attempt } from './play-speaker-chime.js'
 import { play_speaker_favorite_action_attempt } from './play-speaker-favorite.js'
 import { push_thermostat_programs_action_attempt } from './push-thermostat-programs.js'
+import { replace_thermostat_weekly_program_action_attempt } from './replace-thermostat-weekly-program.js'
 import { reset_sandbox_workspace_action_attempt } from './reset-sandbox-workspace.js'
 import { resume_speaker_playback_action_attempt } from './resume-speaker-playback.js'
 import { scan_credential_action_attempt } from './scan-credential.js'
@@ -22,7 +23,6 @@ import { set_hvac_mode_action_attempt } from './set-hvac-mode.js'
 import { set_speaker_mute_action_attempt } from './set-speaker-mute.js'
 import { set_speaker_volume_action_attempt } from './set-speaker-volume.js'
 import { set_temperature_controller_mode_action_attempt } from './set-temperature-controller-mode.js'
-import { set_thermostat_weekly_program_action_attempt } from './set-thermostat-weekly-program.js'
 import { simulate_keypad_code_entry_action_attempt } from './simulate-keypad-code-entry.js'
 import { simulate_manual_lock_via_keypad_action_attempt } from './simulate-manual-lock-via-keypad.js'
 import { unlock_door_action_attempt } from './unlock-door.js'
@@ -42,7 +42,7 @@ export const action_attempt = z.union([
   ...simulate_keypad_code_entry_action_attempt.options,
   ...simulate_manual_lock_via_keypad_action_attempt.options,
   ...push_thermostat_programs_action_attempt.options,
-  ...set_thermostat_weekly_program_action_attempt.options,
+  ...replace_thermostat_weekly_program_action_attempt.options,
   ...configure_auto_lock_action_attempt.options,
   ...convert_access_code_to_managed_action_attempt.options,
   ...set_speaker_volume_action_attempt.options,
