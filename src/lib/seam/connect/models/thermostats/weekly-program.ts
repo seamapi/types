@@ -3,13 +3,13 @@ import * as z from 'zod/v3'
 import { climate_preset } from './climate-preset.js'
 import { hvac_mode_setting } from './modes.js'
 
-export const weekly_program_type = z
+export const weekly_program_mode = z
   .enum(['same_every_day', 'weekday_weekend', 'per_day'])
   .describe(
     'How the week is split: `same_every_day` uses `daily_periods`, `weekday_weekend` uses `weekday_periods` and `weekend_periods`, and `per_day` uses `monday_periods` through `sunday_periods`.',
   )
 
-export type WeeklyProgramType = z.infer<typeof weekly_program_type>
+export type WeeklyProgramMode = z.infer<typeof weekly_program_mode>
 
 const starts_at_time = z
   .string()
@@ -62,23 +62,23 @@ export type WeeklyProgramPeriodInput = z.infer<
 const buildWeeklyProgramSchema = <T extends z.ZodTypeAny>(period: T) => {
   const periods = (description: string) => z.array(period).describe(description)
 
-  return z.discriminatedUnion('weekly_program_type', [
+  return z.discriminatedUnion('weekly_program_mode', [
     z
       .object({
-        weekly_program_type: z.literal('same_every_day'),
+        weekly_program_mode: z.literal('same_every_day'),
         daily_periods: periods('Periods for every day of the week.'),
       })
       .strict(),
     z
       .object({
-        weekly_program_type: z.literal('weekday_weekend'),
+        weekly_program_mode: z.literal('weekday_weekend'),
         weekday_periods: periods('Periods for Monday through Friday.'),
         weekend_periods: periods('Periods for Saturday and Sunday.'),
       })
       .strict(),
     z
       .object({
-        weekly_program_type: z.literal('per_day'),
+        weekly_program_mode: z.literal('per_day'),
         monday_periods: periods('Periods for Monday.'),
         tuesday_periods: periods('Periods for Tuesday.'),
         wednesday_periods: periods('Periods for Wednesday.'),
@@ -96,49 +96,93 @@ export const weekly_program = buildWeeklyProgramSchema(weekly_program_period)
   ---
   undocumented: Unreleased.
   ---
-  The weekly program the thermostat runs, in the same shape as \`/thermostats/set_weekly_program\`. \`weekly_program_type\` is the narrowest type that fits the week. An empty list of periods is an empty day: it keeps the previous day's last setting.
+  The weekly program the thermostat runs, in the same shape as \`/thermostats/replace_weekly_program\`. \`weekly_program_mode\` is the narrowest mode that fits the week. An empty list of periods is an empty day: it keeps the previous day's last setting.
 `)
 
 export type WeeklyProgram = z.infer<typeof weekly_program>
 
-export const weekly_program_constraints = z.object({
-  available_weekly_program_types: z
-    .array(weekly_program_type)
-    .describe(
-      'Program types the thermostat accepts. A narrower type is also accepted: `same_every_day` where `weekday_weekend` is listed, and both where `per_day` is listed.',
-    ),
-  period_precision_minutes: z
+const constraint_description = z
+  .string()
+  .describe('Description of the constraint, for display.')
+
+const period_precision_constraint = z.object({
+  constraint_name: z.literal('period_precision'),
+  description: constraint_description,
+  precision_minutes: z
     .number()
     .describe(
       'Period start times must fall on this interval, counted from the top of the hour.',
-    ),
-  max_periods_per_day: z
-    .number()
-    .nullable()
-    .describe(
-      'Maximum number of periods in each list of periods. `null` means no limit.',
-    ),
-  max_unique_climate_presets: z
-    .number()
-    .nullable()
-    .describe(
-      'Maximum number of distinct settings across the whole week. `null` means no limit.',
-    ),
-  available_hvac_mode_settings: z
-    .array(hvac_mode_setting)
-    .describe('HVAC mode settings a period can use.'),
-  requires_one_hvac_mode: z
-    .boolean()
-    .describe(
-      'Whether every period in the week must use the same HVAC mode setting.',
     ),
 }).describe(`
     ---
     undocumented: Unreleased.
     ---
-    What a weekly program for this thermostat can contain. Seam checks \`/thermostats/set_weekly_program\` requests against these constraints before sending the week to the thermostat.
+    Period start times must fall on a fixed interval.
   `)
 
-export type WeeklyProgramConstraints = z.infer<
-  typeof weekly_program_constraints
->
+const limited_periods_constraint = z.object({
+  constraint_name: z.literal('limited_periods'),
+  description: constraint_description,
+  max_periods_per_day: z
+    .number()
+    .describe('Maximum number of periods in each list of periods.'),
+}).describe(`
+    ---
+    undocumented: Unreleased.
+    ---
+    Each day can have only so many periods. Absent when there is no limit.
+  `)
+
+const limited_unique_settings_constraint = z.object({
+  constraint_name: z.literal('limited_unique_settings'),
+  description: constraint_description,
+  max_unique_settings_per_week: z
+    .number()
+    .describe('Maximum number of distinct settings across the whole week.'),
+}).describe(`
+    ---
+    undocumented: Unreleased.
+    ---
+    The week can use only so many distinct settings. Absent when there is no limit.
+  `)
+
+const one_hvac_mode_per_week_constraint = z.object({
+  constraint_name: z.literal('one_hvac_mode_per_week'),
+  description: constraint_description,
+}).describe(`
+    ---
+    undocumented: Unreleased.
+    ---
+    Every period in the week must use the same HVAC mode setting.
+  `)
+
+const limited_hvac_mode_settings_constraint = z.object({
+  constraint_name: z.literal('limited_hvac_mode_settings'),
+  description: constraint_description,
+  available_hvac_mode_settings: z
+    .array(hvac_mode_setting)
+    .describe('HVAC mode settings a period can use.'),
+}).describe(`
+    ---
+    undocumented: Unreleased.
+    ---
+    Periods can use only some HVAC mode settings, which may be fewer than the device's \`available_hvac_mode_settings\`.
+  `)
+
+export const weekly_program_constraint = z.discriminatedUnion(
+  'constraint_name',
+  [
+    period_precision_constraint,
+    limited_periods_constraint,
+    limited_unique_settings_constraint,
+    one_hvac_mode_per_week_constraint,
+    limited_hvac_mode_settings_constraint,
+  ],
+).describe(`
+    ---
+    undocumented: Unreleased.
+    ---
+    A rule a weekly program for this thermostat must follow. Seam checks \`/thermostats/replace_weekly_program\` requests against every constraint before sending the week to the thermostat.
+  `)
+
+export type WeeklyProgramConstraint = z.infer<typeof weekly_program_constraint>

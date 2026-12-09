@@ -7,11 +7,11 @@ import {
   common_succeeded_action_attempt,
 } from './common.js'
 
-const action_type = z.literal('SET_THERMOSTAT_WEEKLY_PROGRAM').describe(`
+const action_type = z.literal('REPLACE_THERMOSTAT_WEEKLY_PROGRAM').describe(`
     ---
     undocumented: Unreleased.
     ---
-    Action attempt to track the status of setting a thermostat's weekly program.
+    Action attempt to track the status of replacing a thermostat's weekly program.
     `)
 
 const error = z
@@ -28,12 +28,12 @@ const error = z
 const result = z
   .object({
     weekly_program: weekly_program.nullable().optional().describe(`
-      The weekly program the thermostat reported after setting it, the same as \`device.properties.weekly_program\`. \`null\` when the thermostat runs no program. If the thermostat didn't show the new week in time, this is the week it last reported, and the device has a \`weekly_program_not_confirmed\` warning until it does. Left out when Seam has never read the thermostat's week.
+      The weekly program the thermostat reported after replacing it, the same as \`device.properties.weekly_program\`. \`null\` when the thermostat runs no program. If the thermostat didn't show the new week in time, this is the week it last reported, and the device has a \`weekly_program_not_confirmed\` warning until it does. Left out when Seam has never read the thermostat's week.
     `),
   })
   .describe('Result of the action.')
 
-export const set_thermostat_weekly_program_action_attempt =
+export const replace_thermostat_weekly_program_action_attempt =
   z.discriminatedUnion('status', [
     common_pending_action_attempt.extend({
       action_type,
@@ -41,7 +41,7 @@ export const set_thermostat_weekly_program_action_attempt =
     ---
     undocumented: Unreleased.
     ---
-    Setting the weekly program is pending.
+    Replacing the weekly program is pending.
     `),
     common_succeeded_action_attempt.extend({
       action_type,
@@ -50,12 +50,12 @@ export const set_thermostat_weekly_program_action_attempt =
     ---
     undocumented: Unreleased.
     ---
-    Setting the weekly program succeeded.
+    Replacing the weekly program succeeded.
     `),
     common_failed_action_attempt.extend({ action_type, error }).describe(`
     ---
     undocumented: Unreleased.
     ---
-    Setting the weekly program failed.
+    Replacing the weekly program failed.
     `),
   ])

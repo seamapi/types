@@ -574,7 +574,7 @@ const weekly_program_not_confirmed = common_device_warning.extend({
     variant_group_key: thermostats
     undocumented: Unreleased.
     ---
-    Indicates that the thermostat accepted a weekly program from \`/thermostats/set_weekly_program\`, but Seam hasn't yet read it back from the thermostat. \`properties.weekly_program\` shows the week the thermostat last reported. Seam reads the week again, and the warning clears once the thermostat reports the week that was set.
+    Indicates that the thermostat accepted a weekly program from \`/thermostats/replace_weekly_program\`, but Seam hasn't yet read it back from the thermostat. \`properties.weekly_program\` shows the week the thermostat last reported. Seam reads the week again, and the warning clears once the thermostat reports the week that was set.
     `)
 
 const device_communication_degraded = common_device_warning

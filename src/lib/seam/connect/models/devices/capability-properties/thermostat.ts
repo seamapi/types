@@ -10,7 +10,8 @@ import {
   thermostat_schedule,
   thermostat_weekly_program,
   weekly_program,
-  weekly_program_constraints,
+  weekly_program_constraint,
+  weekly_program_mode,
 } from '../../thermostats/index.js'
 
 export const thermostat_capability_properties = z
@@ -143,14 +144,23 @@ export const thermostat_capability_properties = z
           property_group_key: thermostats
           undocumented: Unreleased.
           ---
-          The weekly program the thermostat runs, read back from the thermostat in the same shape as \`/thermostats/set_weekly_program\`. \`null\` when the thermostat has no weekly program.
+          The weekly program the thermostat runs, read back from the thermostat in the same shape as \`/thermostats/replace_weekly_program\`. \`null\` when the thermostat has no weekly program.
           `),
-    weekly_program_constraints: weekly_program_constraints.optional().describe(`
+    available_weekly_program_modes: z.array(weekly_program_mode).optional()
+      .describe(`
           ---
           property_group_key: thermostats
           undocumented: Unreleased.
           ---
-          What a weekly program for this thermostat can contain. Absent when the thermostat can't run a weekly program set through Seam.
+          Weekly program modes the thermostat accepts in \`/thermostats/replace_weekly_program\`. A narrower mode is also accepted: \`same_every_day\` where \`weekday_weekend\` is listed, and both where \`per_day\` is listed. Absent when the thermostat can't run a weekly program set through Seam.
+          `),
+    weekly_program_constraints: z.array(weekly_program_constraint).optional()
+      .describe(`
+          ---
+          property_group_key: thermostats
+          undocumented: Unreleased.
+          ---
+          Rules a weekly program for this thermostat must follow. Absent when the thermostat can't run a weekly program set through Seam.
           `),
     min_cooling_set_point_celsius: z.number().describe(`
           ---
