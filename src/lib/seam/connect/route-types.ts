@@ -3090,7 +3090,7 @@ export type Routes = {
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
-         * @deprecated Use `pending_mutations` to track outstanding changes.*/
+         * @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -3717,7 +3717,7 @@ export type Routes = {
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
-         * @deprecated Use `pending_mutations` to track outstanding changes.*/
+         * @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -7381,7 +7381,7 @@ export type Routes = {
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
-         * @deprecated Use `pending_mutations` to track outstanding changes.*/
+         * @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -8117,7 +8117,7 @@ export type Routes = {
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
-         * @deprecated Use `pending_mutations` to track outstanding changes.*/
+         * @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -8731,7 +8731,7 @@ export type Routes = {
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
-         * @deprecated Use `pending_mutations` to track outstanding changes.*/
+         * @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -9322,7 +9322,7 @@ export type Routes = {
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
-         * @deprecated Use `pending_mutations` to track outstanding changes.*/
+         * @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.*/
         is_waiting_for_code_assignment?: boolean | undefined
         /** Unique identifier for the access code. */
         access_code_id: string
@@ -253378,7 +253378,7 @@ export type Routes = {
               /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
               type: 'time_bound' | 'ongoing'
               /** Indicates whether the access code is waiting for a code assignment.
-               * @deprecated Use `pending_mutations` to track outstanding changes.*/
+               * @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.*/
               is_waiting_for_code_assignment?: boolean | undefined
               /** Unique identifier for the access code. */
               access_code_id: string
