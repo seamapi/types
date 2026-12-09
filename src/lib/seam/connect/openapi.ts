@@ -277,6 +277,7 @@ const openapi: OpenAPISpec = {
                   'x-resource-type': 'access_code',
                 },
                 {
+                  deprecated: true,
                   description:
                     'Code was modified or removed externally after Seam successfully set it on the device. The external change conflicts with the state that Seam is trying to apply, so Seam will attempt to set the code on the device again.',
                   properties: {
@@ -338,6 +339,8 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the `failed_to_revert_external_modifications` error to learn that Seam could not revert an external modification in time.',
                   'x-resource-type': 'access_code',
                 },
                 {
@@ -501,6 +504,39 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
                   'x-resource-type': 'access_code',
+                },
+                {
+                  description:
+                    'Seam was unable to revert changes made outside Seam to this access code, which does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the device matches.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the error.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    error_code: {
+                      description:
+                        'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                      enum: ['failed_to_revert_external_modifications'],
+                      type: 'string',
+                    },
+                    is_access_code_error: {
+                      description:
+                        'Indicates that this is an access code error.',
+                      enum: [true],
+                      type: 'boolean',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['message', 'is_access_code_error', 'error_code'],
+                  type: 'object',
+                  'x-resource-type': 'access_code',
+                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description: 'Indicates that the account is disconnected.',
@@ -25491,6 +25527,7 @@ const openapi: OpenAPISpec = {
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was removed from a device.',
             properties: {
@@ -25569,6 +25606,8 @@ const openapi: OpenAPISpec = {
               'event_type',
             ],
             type: 'object',
+            'x-deprecated':
+              'Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.deleted` to learn that the access code was deleted. A deleted access code is not always removed from the device.',
             'x-route-path': '/access_codes',
           },
           {
@@ -26935,7 +26974,7 @@ const openapi: OpenAPISpec = {
           },
           {
             description:
-              'Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `conflicting_external_modifications` error clears automatically once the device matches.',
+              'Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `failed_to_revert_external_modifications` error clears automatically once the device matches.',
             properties: {
               access_code_errors: {
                 description: 'Errors associated with the access code.',
@@ -41759,6 +41798,7 @@ const openapi: OpenAPISpec = {
                   'x-resource-type': 'access_code',
                 },
                 {
+                  deprecated: true,
                   description:
                     'Code was modified or removed externally after Seam successfully set it on the device. The external change conflicts with the state that Seam is trying to apply, so Seam will attempt to set the code on the device again.',
                   properties: {
@@ -41820,6 +41860,8 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the `failed_to_revert_external_modifications` error to learn that Seam could not revert an external modification in time.',
                   'x-resource-type': 'access_code',
                 },
                 {
@@ -41983,6 +42025,39 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
                   'x-resource-type': 'access_code',
+                },
+                {
+                  description:
+                    'Seam was unable to revert changes made outside Seam to this access code, which does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the device matches.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the error.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    error_code: {
+                      description:
+                        'Unique identifier of the type of error. Enables quick recognition and categorization of the issue.',
+                      enum: ['failed_to_revert_external_modifications'],
+                      type: 'string',
+                    },
+                    is_access_code_error: {
+                      description:
+                        'Indicates that this is an access code error.',
+                      enum: [true],
+                      type: 'boolean',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                  },
+                  required: ['message', 'is_access_code_error', 'error_code'],
+                  type: 'object',
+                  'x-resource-type': 'access_code',
+                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description: 'Indicates that the account is disconnected.',

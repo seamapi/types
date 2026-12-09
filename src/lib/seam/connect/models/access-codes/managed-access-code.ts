@@ -61,6 +61,7 @@ const conflicting_external_modification_error = common_access_code_error.extend(
 ).describe(`
     ---
     resource_type: access_code
+    deprecated: Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the \`failed_to_revert_external_modifications\` error to learn that Seam could not revert an external modification in time.
     ---
     Code was modified or removed externally after Seam successfully set it on the device. The external change conflicts with the state that Seam is trying to apply, so Seam will attempt to set the code on the device again.
     `)
@@ -152,6 +153,20 @@ const failed_to_delete = common_access_code_error.extend({
     Seam was unable to remove this access code from the device in time after it was deleted or its \`ends_at\` passed, so the recipient may still be able to unlock the device. Seam keeps trying to delete it, and this error clears automatically once the access code is no longer usable on the device.
     `)
 
+const failed_to_revert_external_modifications = common_access_code_error.extend(
+  {
+    error_code: z
+      .literal('failed_to_revert_external_modifications')
+      .describe(error_code_description),
+  },
+).describe(`
+    ---
+    resource_type: access_code
+    undocumented: Unreleased.
+    ---
+    Seam was unable to revert changes made outside Seam to this access code, which does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the device matches.
+    `)
+
 const access_code_inactive_error = common_access_code_error.extend({
   error_code: z
     .literal('access_code_inactive')
@@ -187,6 +202,7 @@ const access_code_error = z
     failed_to_issue,
     failed_to_update,
     failed_to_delete,
+    failed_to_revert_external_modifications,
   ])
   .describe(
     'Errors associated with the [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes).',
@@ -208,6 +224,8 @@ const _access_code_error_map = z.object({
   failed_to_issue: failed_to_issue.optional(),
   failed_to_update: failed_to_update.optional(),
   failed_to_delete: failed_to_delete.optional(),
+  failed_to_revert_external_modifications:
+    failed_to_revert_external_modifications.optional(),
 })
 
 export type AccessCodeErrorMap = z.infer<typeof _access_code_error_map>
