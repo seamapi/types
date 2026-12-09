@@ -141,6 +141,7 @@ const openapi: OpenAPISpec = {
                   'x-resource-type': 'access_code',
                 },
                 {
+                  deprecated: true,
                   description: 'Failed to set code on device.',
                   properties: {
                     created_at: {
@@ -169,9 +170,12 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the `failed_to_issue` error instead, or the `failed_to_update` error for an update.',
                   'x-resource-type': 'access_code',
                 },
                 {
+                  deprecated: true,
                   description: 'Failed to remove code from device.',
                   properties: {
                     created_at: {
@@ -200,6 +204,8 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the `failed_to_delete` error instead.',
                   'x-resource-type': 'access_code',
                 },
                 {
@@ -438,7 +444,6 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
                   'x-resource-type': 'access_code',
-                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description:
@@ -471,7 +476,6 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
                   'x-resource-type': 'access_code',
-                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description:
@@ -536,7 +540,6 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
                   'x-resource-type': 'access_code',
-                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description: 'Indicates that the account is disconnected.',
@@ -1174,7 +1177,7 @@ const openapi: OpenAPISpec = {
               'Indicates whether the access code is waiting for a code assignment.',
             type: 'boolean',
             'x-deprecated':
-              'Use `pending_mutations` to track outstanding changes.',
+              'Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.',
           },
           name: {
             description:
@@ -1610,6 +1613,7 @@ const openapi: OpenAPISpec = {
                     'Seam updates the access code to match the device instead. Use `display_status` to show that a code was deactivated.',
                 },
                 {
+                  deprecated: true,
                   description: 'Delay in setting code on device.',
                   properties: {
                     created_at: {
@@ -1632,6 +1636,8 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'warning_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the `delay_in_issuing` warning instead, or the `failed_to_update` error for an update.',
                 },
                 {
                   deprecated: true,
@@ -1658,7 +1664,7 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'warning_code'],
                   type: 'object',
                   'x-deprecated':
-                    'Seam no longer sets this warning. Use the `failed_to_remove_from_device` error instead.',
+                    'Seam no longer sets this warning. Use the `failed_to_delete` error instead.',
                 },
                 {
                   description:
@@ -1684,7 +1690,6 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'warning_code'],
                   type: 'object',
-                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description:
@@ -25461,6 +25466,7 @@ const openapi: OpenAPISpec = {
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was [scheduled natively](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#native-scheduling) on a device.',
             properties: {
@@ -25544,9 +25550,12 @@ const openapi: OpenAPISpec = {
               'code',
             ],
             type: 'object',
+            'x-deprecated':
+              'Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.issued` instead.',
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was set on a device.',
             properties: {
@@ -25630,6 +25639,8 @@ const openapi: OpenAPISpec = {
               'code',
             ],
             type: 'object',
+            'x-deprecated':
+              'Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.issued` instead, or the change events for an update.',
             'x-route-path': '/access_codes',
           },
           {
@@ -25717,6 +25728,7 @@ const openapi: OpenAPISpec = {
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'There was an unusually long delay in setting an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) on a device.',
             properties: {
@@ -25969,9 +25981,12 @@ const openapi: OpenAPISpec = {
               'access_code_warnings',
             ],
             type: 'object',
+            'x-deprecated':
+              'Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.delay_in_issuing` instead, or `access_code.failed_to_update` for an update.',
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) failed to be set on a device.',
             properties: {
@@ -26224,6 +26239,8 @@ const openapi: OpenAPISpec = {
               'access_code_warnings',
             ],
             type: 'object',
+            'x-deprecated':
+              'Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.failed_to_issue` instead, or `access_code.failed_to_update` for an update.',
             'x-route-path': '/access_codes',
           },
           {
@@ -26308,7 +26325,6 @@ const openapi: OpenAPISpec = {
             ],
             type: 'object',
             'x-route-path': '/access_codes',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description:
@@ -26564,7 +26580,6 @@ const openapi: OpenAPISpec = {
             ],
             type: 'object',
             'x-route-path': '/access_codes',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description:
@@ -26820,7 +26835,6 @@ const openapi: OpenAPISpec = {
             ],
             type: 'object',
             'x-route-path': '/access_codes',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description:
@@ -27076,7 +27090,6 @@ const openapi: OpenAPISpec = {
             ],
             type: 'object',
             'x-route-path': '/access_codes',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description:
@@ -27386,7 +27399,6 @@ const openapi: OpenAPISpec = {
             ],
             type: 'object',
             'x-route-path': '/access_codes',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description:
@@ -27987,10 +27999,11 @@ const openapi: OpenAPISpec = {
             ],
             type: 'object',
             'x-deprecated':
-              'Seam no longer emits this event. Use `access_code.failed_to_remove_from_device` instead.',
+              'Seam no longer emits this event. Use `access_code.failed_to_delete` instead.',
             'x-route-path': '/access_codes',
           },
           {
+            deprecated: true,
             description:
               'An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) failed to be removed from a device.',
             properties: {
@@ -28243,6 +28256,8 @@ const openapi: OpenAPISpec = {
               'access_code_warnings',
             ],
             type: 'object',
+            'x-deprecated':
+              'Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.failed_to_delete` instead.',
             'x-route-path': '/access_codes',
           },
           {
@@ -41768,6 +41783,7 @@ const openapi: OpenAPISpec = {
                   'x-resource-type': 'access_code',
                 },
                 {
+                  deprecated: true,
                   description: 'Failed to set code on device.',
                   properties: {
                     created_at: {
@@ -41796,9 +41812,12 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the `failed_to_issue` error instead, or the `failed_to_update` error for an update.',
                   'x-resource-type': 'access_code',
                 },
                 {
+                  deprecated: true,
                   description: 'Failed to remove code from device.',
                   properties: {
                     created_at: {
@@ -41827,6 +41846,8 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the `failed_to_delete` error instead.',
                   'x-resource-type': 'access_code',
                 },
                 {
@@ -42065,7 +42086,6 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
                   'x-resource-type': 'access_code',
-                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description:
@@ -42098,7 +42118,6 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
                   'x-resource-type': 'access_code',
-                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description:
@@ -42163,7 +42182,6 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'is_access_code_error', 'error_code'],
                   type: 'object',
                   'x-resource-type': 'access_code',
-                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description: 'Indicates that the account is disconnected.',
@@ -42913,6 +42931,7 @@ const openapi: OpenAPISpec = {
                     'Seam updates the access code to match the device instead. Use `display_status` to show that a code was deactivated.',
                 },
                 {
+                  deprecated: true,
                   description: 'Delay in setting code on device.',
                   properties: {
                     created_at: {
@@ -42935,6 +42954,8 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'warning_code'],
                   type: 'object',
+                  'x-deprecated':
+                    'Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the `delay_in_issuing` warning instead, or the `failed_to_update` error for an update.',
                 },
                 {
                   deprecated: true,
@@ -42961,7 +42982,7 @@ const openapi: OpenAPISpec = {
                   required: ['message', 'warning_code'],
                   type: 'object',
                   'x-deprecated':
-                    'Seam no longer sets this warning. Use the `failed_to_remove_from_device` error instead.',
+                    'Seam no longer sets this warning. Use the `failed_to_delete` error instead.',
                 },
                 {
                   description:
@@ -42987,7 +43008,6 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'warning_code'],
                   type: 'object',
-                  'x-undocumented': 'Unreleased.',
                 },
                 {
                   description:

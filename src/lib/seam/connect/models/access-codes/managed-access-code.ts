@@ -73,6 +73,7 @@ const failed_to_set_on_device = common_access_code_error.extend({
 }).describe(`
     ---
     resource_type: access_code
+    deprecated: Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the \`failed_to_issue\` error instead, or the \`failed_to_update\` error for an update.
     ---
     Failed to set code on device.
     `)
@@ -84,6 +85,7 @@ const failed_to_remove_from_device = common_access_code_error.extend({
 }).describe(`
     ---
     resource_type: access_code
+    deprecated: Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the \`failed_to_delete\` error instead.
     ---
     Failed to remove code from device.
     `)
@@ -129,7 +131,6 @@ const failed_to_issue = common_access_code_error.extend({
 }).describe(`
     ---
     resource_type: access_code
-    undocumented: Unreleased.
     ---
     Seam was unable to issue this access code before its start time, so the recipient may be unable to unlock the device. This usually points to a problem that needs attention, such as an offline or disconnected device. This error clears automatically if the access code is eventually issued.
     `)
@@ -139,7 +140,6 @@ const failed_to_update = common_access_code_error.extend({
 }).describe(`
     ---
     resource_type: access_code
-    undocumented: Unreleased.
     ---
     Seam was unable to apply this access code's requested update to the device, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the update is applied.
     `)
@@ -162,7 +162,6 @@ const failed_to_revert_external_modifications = common_access_code_error.extend(
 ).describe(`
     ---
     resource_type: access_code
-    undocumented: Unreleased.
     ---
     Seam was unable to revert changes made outside Seam to this access code, which does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the device matches.
     `)
@@ -288,13 +287,16 @@ const time_frame_adjusted_for_unknown_time_zone = common_access_code_warning
     "The device's time zone is unknown and this code's time frame crosses a daylight-saving transition in at least one plausible time zone. A 1-hour safety buffer has been applied to the side of the time frame affected by the transition (`ends_at` for spring-forward, `starts_at` for fall-back) so the code stays active through the shift — the code may be usable up to 1 hour beyond your requested window. Set the device's time zone via `/devices/report_provider_metadata` to clear the buffer and guarantee exact handling.",
   )
 
-const delay_in_setting_on_device = common_access_code_warning
-  .extend({
-    warning_code: z
-      .literal('delay_in_setting_on_device')
-      .describe(warning_code_description),
-  })
-  .describe('Delay in setting code on device.')
+const delay_in_setting_on_device = common_access_code_warning.extend({
+  warning_code: z
+    .literal('delay_in_setting_on_device')
+    .describe(warning_code_description),
+}).describe(`
+    ---
+    deprecated: Stops being returned when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use the \`delay_in_issuing\` warning instead, or the \`failed_to_update\` error for an update.
+    ---
+    Delay in setting code on device.
+    `)
 
 /** @deprecated Seam no longer sets this warning. */
 const delay_in_removing_from_device = common_access_code_warning.extend({
@@ -303,21 +305,20 @@ const delay_in_removing_from_device = common_access_code_warning.extend({
     .describe(warning_code_description),
 }).describe(`
     ---
-    deprecated: Seam no longer sets this warning. Use the \`failed_to_remove_from_device\` error instead.
+    deprecated: Seam no longer sets this warning. Use the \`failed_to_delete\` error instead.
     ---
     Delay in removing code from device.
     `)
 
-const delay_in_issuing = common_access_code_warning.extend({
-  warning_code: z
-    .literal('delay_in_issuing')
-    .describe(warning_code_description),
-}).describe(`
-    ---
-    undocumented: Unreleased.
-    ---
-    Seam has not yet issued this access code, even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and this warning clears automatically once issuance succeeds.
-    `)
+const delay_in_issuing = common_access_code_warning
+  .extend({
+    warning_code: z
+      .literal('delay_in_issuing')
+      .describe(warning_code_description),
+  })
+  .describe(
+    'Seam has not yet issued this access code, even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and this warning clears automatically once issuance succeeds.',
+  )
 
 const third_party_integration_detected = common_access_code_warning
   .extend({
@@ -505,7 +506,7 @@ export const access_code = z.object({
     ),
   is_waiting_for_code_assignment: z.boolean().optional().describe(`
       ---
-      deprecated: Use \`pending_mutations\` to track outstanding changes.
+      deprecated: Check whether \`code\` is \`null\`. Use \`pending_mutations\` to track outstanding changes.
       ---
       Indicates whether the access code is waiting for a code assignment.
     `),
