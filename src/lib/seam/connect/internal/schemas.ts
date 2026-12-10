@@ -38,6 +38,7 @@ export {
   common_device_properties,
   common_event,
   connect_webview_device_selection_mode,
+  connect_webview_locale,
   connect_webview_theme,
   connected_account,
   connected_account_error_map,
