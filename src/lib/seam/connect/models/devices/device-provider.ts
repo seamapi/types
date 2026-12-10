@@ -159,6 +159,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'hayward_omnilogic',
     'jandy_iaqualink',
     'pentair_intellicenter',
+    'hikvision',
   ],
 
   consumer_smartlocks: [
@@ -224,6 +225,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'dormakaba_community',
     'legic_connect',
     'hotek',
+    'hikvision',
   ],
 
   cameras: ['ring', 'tapo', 'arlo', 'reolink', 'unifi_protect'],
