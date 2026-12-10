@@ -142,6 +142,7 @@ export const CAMERA_DEVICE_TYPE = {
   TAPO_CAMERA: 'tapo_camera',
   ARLO_CAMERA: 'arlo_camera',
   REOLINK_CAMERA: 'reolink_camera',
+  HIKVISION_CAMERA: 'hikvision_camera',
   UNIFI_PROTECT_CAMERA: 'unifi_protect_camera',
 } as const
 
