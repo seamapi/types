@@ -16101,7 +16101,7 @@ const openapi: OpenAPISpec = {
       },
       connect_webview: {
         description:
-          'Represents a [Connect Webview](https://www.seam.co/docs/core-concepts/connect-webviews).\n\nConnect Webviews are fully-embedded client-side components that you add to your app. Your users interact with your embedded Connect Webviews to link their IoT device or system accounts to Seam. That is, Connect Webviews walk your users through the process of logging in to their device or system accounts. Seam handles all the authentication steps, and—once your user has completed the authorization through your app—you can access and control their devices or systems using the Seam API.\n\nConnect Webviews perform credential validation, multifactor authentication (when applicable), and error handling for each brand that Seam supports. Further, Connect Webviews work across all modern browsers and platforms, including Chrome, Safari, and Firefox.\n\nTo enable a user to connect their device or system account to Seam through your app, first create a `connect_webview`. Once created, this `connect_webview` includes a URL that you can use to open an [iframe](https://www.w3schools.com/html/html_iframe.asp) or new window containing the Connect Webview for your user.\n\nWhen you create a Connect Webview, specify the desired provider category key in the `provider_category` parameter. Alternately, to specify a list of providers explicitly, use the `accepted_providers` parameter with a list of device provider keys.\n\nTo list all providers within a category, use `/devices/list_device_providers` with the desired `provider_category` filter. To list all provider keys, use `/devices/list_device_providers` with no filters.',
+          'Represents a [Connect Webview](https://www.seam.co/docs/core-concepts/connect-webviews).\n\nConnect Webviews are fully-embedded client-side components that you add to your app. Your users interact with your embedded Connect Webviews to link their IoT device or system accounts to Seam. That is, Connect Webviews walk your users through the process of logging in to their device or system accounts. Seam handles all the authentication steps, and—once your user has completed the authorization through your app—you can access and control their devices or systems using the Seam API.\n\nConnect Webviews perform credential validation, multifactor authentication (when applicable), and error handling for each brand that Seam supports. Further, Connect Webviews work across all modern browsers and platforms, including Chrome, Safari, and Firefox.\n\nTo enable a user to connect their device or system account to Seam through your app, first create a `connect_webview`. Once created, this `connect_webview` includes a URL that you can use to open an [iframe](https://www.w3schools.com/html/html_iframe.asp) or new window containing the Connect Webview for your user.\n\nWhen you create a Connect Webview, specify the desired provider category key in the `provider_category` parameter.\n\nTo list all providers within a category, use `/devices/list_device_providers` with the desired `provider_category` filter. To list all provider keys, use `/devices/list_device_providers` with no filters.',
         properties: {
           accepted_capabilities: {
             description:
@@ -16131,10 +16131,12 @@ const openapi: OpenAPISpec = {
             'x-undocumented': 'Unused. Will be removed.',
           },
           accepted_providers: {
-            description:
-              'List of accepted [provider keys](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews).',
+            deprecated: true,
+            description: 'List of accepted provider keys.',
             items: { type: 'string' },
             type: 'array',
+            'x-deprecated':
+              'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
           },
           any_device_allowed: {
             deprecated: true,
@@ -17253,10 +17255,13 @@ const openapi: OpenAPISpec = {
                 description: 'Configuration for the connect accounts feature.',
                 properties: {
                   accepted_providers: {
+                    deprecated: true,
                     description:
                       'List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.',
                     items: { type: 'string' },
                     type: 'array',
+                    'x-deprecated':
+                      'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                   },
                   exclude: {
                     default: false,
@@ -17265,10 +17270,13 @@ const openapi: OpenAPISpec = {
                     type: 'boolean',
                   },
                   excluded_providers: {
+                    deprecated: true,
                     description:
                       'List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.',
                     items: { type: 'string' },
                     type: 'array',
+                    'x-deprecated':
+                      'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                   },
                 },
                 type: 'object',
@@ -57979,8 +57987,9 @@ const openapi: OpenAPISpec = {
                     type: 'array',
                   },
                   accepted_providers: {
+                    deprecated: true,
                     description:
-                      'Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. See [Customize the Brands to Display in Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.',
+                      'Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.',
                     items: {
                       enum: [
                         'hotek',
@@ -58077,6 +58086,8 @@ const openapi: OpenAPISpec = {
                       type: 'string',
                     },
                     type: 'array',
+                    'x-deprecated':
+                      'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                   },
                   automatically_manage_new_devices: {
                     description:
@@ -58127,10 +58138,13 @@ const openapi: OpenAPISpec = {
                     'x-undocumented': 'Not supported.',
                   },
                   excluded_providers: {
+                    deprecated: true,
                     description:
                       'List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.',
                     items: { type: 'string' },
                     type: 'array',
+                    'x-deprecated':
+                      'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                   },
                   locale: {
                     description:
@@ -59144,10 +59158,13 @@ const openapi: OpenAPISpec = {
                               'Configuration for the connect accounts feature.',
                             properties: {
                               accepted_providers: {
+                                deprecated: true,
                                 description:
                                   'List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.',
                                 items: { type: 'string' },
                                 type: 'array',
+                                'x-deprecated':
+                                  'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                               },
                               exclude: {
                                 default: false,
@@ -59156,10 +59173,13 @@ const openapi: OpenAPISpec = {
                                 type: 'boolean',
                               },
                               excluded_providers: {
+                                deprecated: true,
                                 description:
                                   'List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.',
                                 items: { type: 'string' },
                                 type: 'array',
+                                'x-deprecated':
+                                  'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                               },
                             },
                             type: 'object',
@@ -80620,10 +80640,13 @@ const openapi: OpenAPISpec = {
                                 'Configuration for the connect accounts feature.',
                               properties: {
                                 accepted_providers: {
+                                  deprecated: true,
                                   description:
                                     'List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.',
                                   items: { type: 'string' },
                                   type: 'array',
+                                  'x-deprecated':
+                                    'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                                 },
                                 exclude: {
                                   default: false,
@@ -80632,10 +80655,13 @@ const openapi: OpenAPISpec = {
                                   type: 'boolean',
                                 },
                                 excluded_providers: {
+                                  deprecated: true,
                                   description:
                                     'List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.',
                                   items: { type: 'string' },
                                   type: 'array',
+                                  'x-deprecated':
+                                    'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                                 },
                               },
                               type: 'object',
@@ -81136,10 +81162,13 @@ const openapi: OpenAPISpec = {
                               'Configuration for the connect accounts feature.',
                             properties: {
                               accepted_providers: {
+                                deprecated: true,
                                 description:
                                   'List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.',
                                 items: { type: 'string' },
                                 type: 'array',
+                                'x-deprecated':
+                                  'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                               },
                               exclude: {
                                 default: false,
@@ -81148,10 +81177,13 @@ const openapi: OpenAPISpec = {
                                 type: 'boolean',
                               },
                               excluded_providers: {
+                                deprecated: true,
                                 description:
                                   'List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.',
                                 items: { type: 'string' },
                                 type: 'array',
+                                'x-deprecated':
+                                  'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                               },
                             },
                             type: 'object',
@@ -91630,10 +91662,13 @@ const openapi: OpenAPISpec = {
                           'Configuration for the connect accounts feature.',
                         properties: {
                           accepted_providers: {
+                            deprecated: true,
                             description:
                               'List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.',
                             items: { type: 'string' },
                             type: 'array',
+                            'x-deprecated':
+                              'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                           },
                           exclude: {
                             default: false,
@@ -91642,10 +91677,13 @@ const openapi: OpenAPISpec = {
                             type: 'boolean',
                           },
                           excluded_providers: {
+                            deprecated: true,
                             description:
                               'List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.',
                             items: { type: 'string' },
                             type: 'array',
+                            'x-deprecated':
+                              'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                           },
                         },
                         type: 'object',
@@ -92539,10 +92577,13 @@ const openapi: OpenAPISpec = {
                           'Configuration for the connect accounts feature.',
                         properties: {
                           accepted_providers: {
+                            deprecated: true,
                             description:
                               'List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.',
                             items: { type: 'string' },
                             type: 'array',
+                            'x-deprecated':
+                              'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                           },
                           exclude: {
                             default: false,
@@ -92551,10 +92592,13 @@ const openapi: OpenAPISpec = {
                             type: 'boolean',
                           },
                           excluded_providers: {
+                            deprecated: true,
                             description:
                               'List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.',
                             items: { type: 'string' },
                             type: 'array',
+                            'x-deprecated':
+                              'Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.',
                           },
                         },
                         type: 'object',
