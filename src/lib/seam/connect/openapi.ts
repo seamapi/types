@@ -1151,6 +1151,10 @@ const openapi: OpenAPISpec = {
             type: 'boolean',
             'x-deprecated': 'Use `allow_external_modifications` instead.',
           },
+          is_issued: {
+            description: 'Indicates whether the access code has been issued.',
+            type: 'boolean',
+          },
           is_managed: {
             description: 'Indicates whether Seam manages the access code.',
             enum: [true],
@@ -1167,9 +1171,11 @@ const openapi: OpenAPISpec = {
             type: 'boolean',
           },
           is_scheduled_on_device: {
+            deprecated: true,
             description:
               'Indicates whether the code is set on the device according to a preconfigured schedule.',
             type: 'boolean',
+            'x-deprecated': 'Use `is_issued` instead.',
           },
           is_waiting_for_code_assignment: {
             deprecated: true,
@@ -1898,6 +1904,7 @@ const openapi: OpenAPISpec = {
         required: [
           'workspace_id',
           'common_code_key',
+          'is_issued',
           'type',
           'access_code_id',
           'device_id',
