@@ -1449,6 +1449,25 @@ export const device_metadata = z
       .optional()
       .describe('Metadata for a Reolink camera.'),
 
+    hikvision_camera_metadata: z
+      .object({
+        model: z
+          .string()
+          .optional()
+          .describe('Model reported by the Hikvision camera.'),
+        firmware_version: z
+          .string()
+          .optional()
+          .describe('Firmware version reported by the camera.'),
+        device_name: z
+          .string()
+          .optional()
+          .describe('Device name configured on the camera.'),
+      })
+      .partial()
+      .optional()
+      .describe('Metadata for a Hikvision camera.'),
+
     alertify_metadata: z
       .object({
         device_id: z

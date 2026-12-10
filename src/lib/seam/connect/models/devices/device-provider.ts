@@ -90,6 +90,7 @@ export const DEVICE_PROVIDERS = {
   JANDY_IAQUALINK: 'jandy_iaqualink',
   PENTAIR_INTELLICENTER: 'pentair_intellicenter',
   HIKVISION: 'hikvision',
+  HIKVISION_CAMERA: 'hikvision_camera',
   TUYA: 'tuya',
 } as const
 
@@ -160,6 +161,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'jandy_iaqualink',
     'pentair_intellicenter',
     'hikvision',
+    'hikvision_camera',
   ],
 
   consumer_smartlocks: [
@@ -196,6 +198,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'alertify',
     'tuya',
     'dormakaba_lyazon',
+    'hikvision_camera',
   ],
 
   thermostats: [
@@ -228,7 +231,14 @@ export const PROVIDER_CATEGORY_MAP = {
     'hikvision',
   ],
 
-  cameras: ['ring', 'tapo', 'arlo', 'reolink', 'unifi_protect'],
+  cameras: [
+    'ring',
+    'tapo',
+    'arlo',
+    'reolink',
+    'unifi_protect',
+    'hikvision_camera',
+  ],
 
   connectors: ['ical', 'lodgify', 'hostaway', 'guesty', 'acuity_scheduling'],
 

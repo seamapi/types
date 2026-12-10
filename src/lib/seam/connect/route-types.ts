@@ -18356,6 +18356,7 @@ export type Routes = {
                     | 'tapo_camera'
                     | 'arlo_camera'
                     | 'reolink_camera'
+                    | 'hikvision_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
@@ -19367,6 +19368,21 @@ export type Routes = {
                               /** Hardware version reported by the camera. */
                               hardware_version?:
                                 (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Hikvision camera. */
+                    hikvision_camera_metadata?:
+                      | (
+                          | {
+                              /** Model reported by the Hikvision camera. */
+                              model?: (string | undefined) | undefined
+                              /** Firmware version reported by the camera. */
+                              firmware_version?:
+                                (string | undefined) | undefined
+                              /** Device name configured on the camera. */
+                              device_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -29909,6 +29925,7 @@ export type Routes = {
                     | 'tapo_camera'
                     | 'arlo_camera'
                     | 'reolink_camera'
+                    | 'hikvision_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
@@ -30920,6 +30937,21 @@ export type Routes = {
                               /** Hardware version reported by the camera. */
                               hardware_version?:
                                 (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Hikvision camera. */
+                    hikvision_camera_metadata?:
+                      | (
+                          | {
+                              /** Model reported by the Hikvision camera. */
+                              model?: (string | undefined) | undefined
+                              /** Firmware version reported by the camera. */
+                              firmware_version?:
+                                (string | undefined) | undefined
+                              /** Device name configured on the camera. */
+                              device_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -64107,6 +64139,7 @@ export type Routes = {
             | 'jandy_iaqualink'
             | 'pentair_intellicenter'
             | 'hikvision'
+            | 'hikvision_camera'
             | 'tuya'
             | 'hid_cm'
             | 'google_nest'
@@ -66686,6 +66719,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -67664,6 +67698,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -69500,6 +69548,7 @@ export type Routes = {
                 | 'tapo_camera'
                 | 'arlo_camera'
                 | 'reolink_camera'
+                | 'hikvision_camera'
                 | 'unifi_protect_camera'
               )
             | 'sonos_speaker'
@@ -69576,6 +69625,7 @@ export type Routes = {
                 | 'tapo_camera'
                 | 'arlo_camera'
                 | 'reolink_camera'
+                | 'hikvision_camera'
                 | 'unifi_protect_camera'
               )
             | 'sonos_speaker'
@@ -69666,6 +69716,7 @@ export type Routes = {
             | 'jandy_iaqualink'
             | 'pentair_intellicenter'
             | 'hikvision'
+            | 'hikvision_camera'
             | 'tuya'
           )
         | undefined
@@ -69887,6 +69938,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -70865,6 +70917,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -72745,6 +72811,7 @@ export type Routes = {
           | 'jandy_iaqualink'
           | 'pentair_intellicenter'
           | 'hikvision'
+          | 'hikvision_camera'
           | 'tuya'
         /** Display name for the device provider. */
         display_name: string
@@ -74308,6 +74375,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -75020,6 +75088,7 @@ export type Routes = {
                 | 'tapo_camera'
                 | 'arlo_camera'
                 | 'reolink_camera'
+                | 'hikvision_camera'
                 | 'unifi_protect_camera'
               )
             | 'sonos_speaker'
@@ -75096,6 +75165,7 @@ export type Routes = {
                 | 'tapo_camera'
                 | 'arlo_camera'
                 | 'reolink_camera'
+                | 'hikvision_camera'
                 | 'unifi_protect_camera'
               )
             | 'sonos_speaker'
@@ -75186,6 +75256,7 @@ export type Routes = {
             | 'jandy_iaqualink'
             | 'pentair_intellicenter'
             | 'hikvision'
+            | 'hikvision_camera'
             | 'tuya'
           )
         | undefined
@@ -75340,6 +75411,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -88785,6 +88857,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -89763,6 +89836,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -91585,6 +91672,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -92563,6 +92651,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -94529,6 +94631,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -95507,6 +95610,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -97328,6 +97445,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -98306,6 +98424,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -112334,6 +112466,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -113312,6 +113445,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -115133,6 +115280,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -116111,6 +116259,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -131781,6 +131943,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -132759,6 +132922,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -158331,6 +158508,7 @@ export type Routes = {
                     | 'tapo_camera'
                     | 'arlo_camera'
                     | 'reolink_camera'
+                    | 'hikvision_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
@@ -159342,6 +159520,21 @@ export type Routes = {
                               /** Hardware version reported by the camera. */
                               hardware_version?:
                                 (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Hikvision camera. */
+                    hikvision_camera_metadata?:
+                      | (
+                          | {
+                              /** Model reported by the Hikvision camera. */
+                              model?: (string | undefined) | undefined
+                              /** Firmware version reported by the camera. */
+                              firmware_version?:
+                                (string | undefined) | undefined
+                              /** Device name configured on the camera. */
+                              device_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -199028,6 +199221,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -200006,6 +200200,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -207974,6 +208182,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -208952,6 +209161,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -210773,6 +210996,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -211751,6 +211975,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -230178,6 +230416,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -231156,6 +231395,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -232979,6 +233232,7 @@ export type Routes = {
               | 'tapo_camera'
               | 'arlo_camera'
               | 'reolink_camera'
+              | 'hikvision_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -233957,6 +234211,20 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Hardware version reported by the camera. */
                         hardware_version?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Hikvision camera. */
+              hikvision_camera_metadata?:
+                | (
+                    | {
+                        /** Model reported by the Hikvision camera. */
+                        model?: (string | undefined) | undefined
+                        /** Firmware version reported by the camera. */
+                        firmware_version?: (string | undefined) | undefined
+                        /** Device name configured on the camera. */
+                        device_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -238992,6 +239260,7 @@ export type Routes = {
                     | 'tapo_camera'
                     | 'arlo_camera'
                     | 'reolink_camera'
+                    | 'hikvision_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
@@ -240003,6 +240272,21 @@ export type Routes = {
                               /** Hardware version reported by the camera. */
                               hardware_version?:
                                 (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Hikvision camera. */
+                    hikvision_camera_metadata?:
+                      | (
+                          | {
+                              /** Model reported by the Hikvision camera. */
+                              model?: (string | undefined) | undefined
+                              /** Firmware version reported by the camera. */
+                              firmware_version?:
+                                (string | undefined) | undefined
+                              /** Device name configured on the camera. */
+                              device_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -246588,6 +246872,7 @@ export type Routes = {
                     | 'tapo_camera'
                     | 'arlo_camera'
                     | 'reolink_camera'
+                    | 'hikvision_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
