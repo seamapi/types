@@ -16237,6 +16237,7 @@ const openapi: OpenAPISpec = {
               'el-GR',
               'pl-PL',
               'ru-RU',
+              'he-IL',
             ],
             nullable: true,
             type: 'string',
@@ -58185,6 +58186,7 @@ const openapi: OpenAPISpec = {
                       'el-GR',
                       'pl-PL',
                       'ru-RU',
+                      'he-IL',
                     ],
                     type: 'string',
                     'x-undocumented':

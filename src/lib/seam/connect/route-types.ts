@@ -64181,6 +64181,7 @@ export type Routes = {
             | 'el-GR'
             | 'pl-PL'
             | 'ru-RU'
+            | 'he-IL'
           )
         | undefined
       /** Indicates whether newly-added devices should appear as [managed devices](https://www.seam.co/docs/core-concepts/devices/managed-and-unmanaged-devices). See also: [Customize the Behavior Settings of Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews). */
@@ -64289,6 +64290,7 @@ export type Routes = {
               | 'el-GR'
               | 'pl-PL'
               | 'ru-RU'
+              | 'he-IL'
             )
           | null
       }
@@ -64402,6 +64404,7 @@ export type Routes = {
               | 'el-GR'
               | 'pl-PL'
               | 'ru-RU'
+              | 'he-IL'
             )
           | null
       }
@@ -64505,6 +64508,7 @@ export type Routes = {
               | 'el-GR'
               | 'pl-PL'
               | 'ru-RU'
+              | 'he-IL'
             )
           | null
       }[]
@@ -247582,6 +247586,7 @@ export type Routes = {
                     | 'el-GR'
                     | 'pl-PL'
                     | 'ru-RU'
+                    | 'he-IL'
                   )
                 | null
             }[]

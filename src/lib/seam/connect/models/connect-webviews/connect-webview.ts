@@ -3,7 +3,7 @@ import * as z from 'zod/v3'
 import { custom_metadata } from '../custom-metadata.js'
 import { datetime } from '../datetime.js'
 import { provider_capability } from '../provider-capability.js'
-import { ui_locale } from '../ui-locale.js'
+import { connect_webview_locale } from './connect-webview-locale.js'
 
 export const connect_webview_device_selection_mode = z.enum([
   'none',
@@ -132,7 +132,7 @@ export const connect_webview = z.object({
     ---
     ID of the customization profile the Connect Webview was created with, if any. Only Connect Webview v2 uses it.
   `),
-  locale: ui_locale.nullable().describe(`
+  locale: connect_webview_locale.nullable().describe(`
     ---
     undocumented: Applies to Connect Webview v2, which is unreleased.
     ---
