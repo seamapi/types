@@ -64017,7 +64017,8 @@ export type Routes = {
       custom_redirect_failure_url?: string | undefined
       /** Associate the Connect Webview, the connected account, and all resources under the connected account with a customer. If the connected account already exists, it will be associated with the customer. If the connected account already exists, but is already associated with a customer, the Connect Webview will show an error. */
       customer_key?: string | undefined
-      /** Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. See [Customize the Brands to Display in Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters. */
+      /** Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
+       * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
       accepted_providers?:
         | (
             | 'hotek'
@@ -64165,7 +64166,8 @@ export type Routes = {
             | 'pool'
           )[]
         | undefined
-      /** List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account. */
+      /** List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
+       * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
       excluded_providers?: string[] | undefined
     }
     commonParams: {}
@@ -64179,7 +64181,7 @@ export type Routes = {
     
     To enable a user to connect their device or system account to Seam through your app, first create a `connect_webview`. Once created, this `connect_webview` includes a URL that you can use to open an [iframe](https://www.w3schools.com/html/html_iframe.asp) or new window containing the Connect Webview for your user.
     
-    When you create a Connect Webview, specify the desired provider category key in the `provider_category` parameter. Alternately, to specify a list of providers explicitly, use the `accepted_providers` parameter with a list of device provider keys.
+    When you create a Connect Webview, specify the desired provider category key in the `provider_category` parameter.
     
     To list all providers within a category, use `/devices/list_device_providers` with the desired `provider_category` filter. To list all provider keys, use `/devices/list_device_providers` with no filters. */
       connect_webview: {
@@ -64196,7 +64198,8 @@ export type Routes = {
         /** Device selection mode of the Connect Webview. Supported values: `none`, `single`, `multiple`.
          * @deprecated Has no effect. Will be removed.*/
         device_selection_mode: 'none' | 'single' | 'multiple'
-        /** List of accepted [provider keys](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). */
+        /** List of accepted provider keys.
+         * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
         accepted_providers: string[]
         /** High-level device capabilities that the Connect Webview can accept. When creating a Connect Webview, you can specify the types of devices that it can connect to Seam. If you do not set custom `accepted_capabilities`, Seam uses a default set of `accepted_capabilities` for each provider. For example, if you create a Connect Webview that accepts SmartThing devices, without specifying `accepted_capabilities`, Seam accepts only SmartThings locks. To connect SmartThings thermostats and locks to Seam, create a Connect Webview and include both `thermostat` and `lock` in the `accepted_capabilities`. */
         accepted_capabilities: (
@@ -64291,7 +64294,7 @@ export type Routes = {
     
     To enable a user to connect their device or system account to Seam through your app, first create a `connect_webview`. Once created, this `connect_webview` includes a URL that you can use to open an [iframe](https://www.w3schools.com/html/html_iframe.asp) or new window containing the Connect Webview for your user.
     
-    When you create a Connect Webview, specify the desired provider category key in the `provider_category` parameter. Alternately, to specify a list of providers explicitly, use the `accepted_providers` parameter with a list of device provider keys.
+    When you create a Connect Webview, specify the desired provider category key in the `provider_category` parameter.
     
     To list all providers within a category, use `/devices/list_device_providers` with the desired `provider_category` filter. To list all provider keys, use `/devices/list_device_providers` with no filters. */
       connect_webview: {
@@ -64308,7 +64311,8 @@ export type Routes = {
         /** Device selection mode of the Connect Webview. Supported values: `none`, `single`, `multiple`.
          * @deprecated Has no effect. Will be removed.*/
         device_selection_mode: 'none' | 'single' | 'multiple'
-        /** List of accepted [provider keys](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). */
+        /** List of accepted provider keys.
+         * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
         accepted_providers: string[]
         /** High-level device capabilities that the Connect Webview can accept. When creating a Connect Webview, you can specify the types of devices that it can connect to Seam. If you do not set custom `accepted_capabilities`, Seam uses a default set of `accepted_capabilities` for each provider. For example, if you create a Connect Webview that accepts SmartThing devices, without specifying `accepted_capabilities`, Seam accepts only SmartThings locks. To connect SmartThings thermostats and locks to Seam, create a Connect Webview and include both `thermostat` and `lock` in the `accepted_capabilities`. */
         accepted_capabilities: (
@@ -64410,7 +64414,8 @@ export type Routes = {
         /** Device selection mode of the Connect Webview. Supported values: `none`, `single`, `multiple`.
          * @deprecated Has no effect. Will be removed.*/
         device_selection_mode: 'none' | 'single' | 'multiple'
-        /** List of accepted [provider keys](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). */
+        /** List of accepted provider keys.
+         * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
         accepted_providers: string[]
         /** High-level device capabilities that the Connect Webview can accept. When creating a Connect Webview, you can specify the types of devices that it can connect to Seam. If you do not set custom `accepted_capabilities`, Seam uses a default set of `accepted_capabilities` for each provider. For example, if you create a Connect Webview that accepts SmartThing devices, without specifying `accepted_capabilities`, Seam accepts only SmartThings locks. To connect SmartThings thermostats and locks to Seam, create a Connect Webview and include both `thermostat` and `lock` in the `accepted_capabilities`. */
         accepted_capabilities: (
@@ -65422,9 +65427,11 @@ export type Routes = {
               | {
                   /** Whether to exclude this feature from the portal. */
                   exclude?: boolean | undefined
-                  /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                  /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                   * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                   accepted_providers?: (string[] | undefined) | undefined
-                  /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                  /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                   * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                   excluded_providers?: (string[] | undefined) | undefined
                 }
               | undefined
@@ -139191,9 +139198,11 @@ export type Routes = {
                 | {
                     /** Whether to exclude this feature from the portal. */
                     exclude?: boolean | undefined
-                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     accepted_providers?: (string[] | undefined) | undefined
-                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     excluded_providers?: (string[] | undefined) | undefined
                   }
                 | undefined
@@ -150412,9 +150421,11 @@ export type Routes = {
           connect?: {
             /** Whether to exclude this feature from the portal. */
             exclude?: boolean
-            /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+            /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+             * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
             accepted_providers?: string[] | undefined
-            /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+            /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+             * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
             excluded_providers?: string[] | undefined
           }
           /** Configuration for the manage feature. */
@@ -150762,9 +150773,11 @@ export type Routes = {
                 | {
                     /** Whether to exclude this feature from the portal. */
                     exclude?: boolean | undefined
-                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     accepted_providers?: (string[] | undefined) | undefined
-                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     excluded_providers?: (string[] | undefined) | undefined
                   }
                 | undefined
@@ -237085,9 +237098,11 @@ export type Routes = {
               | {
                   /** Whether to exclude this feature from the portal. */
                   exclude?: boolean | undefined
-                  /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                  /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                   * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                   accepted_providers?: (string[] | undefined) | undefined
-                  /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                  /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                   * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                   excluded_providers?: (string[] | undefined) | undefined
                 }
               | undefined
@@ -237443,9 +237458,11 @@ export type Routes = {
                 | {
                     /** Whether to exclude this feature from the portal. */
                     exclude?: boolean | undefined
-                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     accepted_providers?: (string[] | undefined) | undefined
-                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     excluded_providers?: (string[] | undefined) | undefined
                   }
                 | undefined
@@ -237812,9 +237829,11 @@ export type Routes = {
                 | {
                     /** Whether to exclude this feature from the portal. */
                     exclude?: boolean | undefined
-                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     accepted_providers?: (string[] | undefined) | undefined
-                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     excluded_providers?: (string[] | undefined) | undefined
                   }
                 | undefined
@@ -238181,9 +238200,11 @@ export type Routes = {
                 | {
                     /** Whether to exclude this feature from the portal. */
                     exclude?: boolean | undefined
-                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                    /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     accepted_providers?: (string[] | undefined) | undefined
-                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                    /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                     * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                     excluded_providers?: (string[] | undefined) | undefined
                   }
                 | undefined
@@ -238547,9 +238568,11 @@ export type Routes = {
                   | {
                       /** Whether to exclude this feature from the portal. */
                       exclude?: boolean | undefined
-                      /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                      /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                       * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                       accepted_providers?: (string[] | undefined) | undefined
-                      /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                      /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                       * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                       excluded_providers?: (string[] | undefined) | undefined
                     }
                   | undefined
@@ -247097,7 +247120,8 @@ export type Routes = {
               /** Device selection mode of the Connect Webview. Supported values: `none`, `single`, `multiple`.
                * @deprecated Has no effect. Will be removed.*/
               device_selection_mode: 'none' | 'single' | 'multiple'
-              /** List of accepted [provider keys](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). */
+              /** List of accepted provider keys.
+               * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
               accepted_providers: string[]
               /** High-level device capabilities that the Connect Webview can accept. When creating a Connect Webview, you can specify the types of devices that it can connect to Seam. If you do not set custom `accepted_capabilities`, Seam uses a default set of `accepted_capabilities` for each provider. For example, if you create a Connect Webview that accepts SmartThing devices, without specifying `accepted_capabilities`, Seam accepts only SmartThings locks. To connect SmartThings thermostats and locks to Seam, create a Connect Webview and include both `thermostat` and `lock` in the `accepted_capabilities`. */
               accepted_capabilities: (
@@ -254300,10 +254324,12 @@ export type Routes = {
                       | {
                           /** Whether to exclude this feature from the portal. */
                           exclude?: boolean | undefined
-                          /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account. */
+                          /** List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+                           * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                           accepted_providers?:
                             (string[] | undefined) | undefined
-                          /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account. */
+                          /** List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+                           * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.*/
                           excluded_providers?:
                             (string[] | undefined) | undefined
                         }

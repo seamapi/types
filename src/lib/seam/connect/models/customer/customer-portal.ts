@@ -12,18 +12,18 @@ const base_feature = z.object({
 })
 
 const base_connect_feature = base_feature.extend({
-  accepted_providers: z
-    .array(z.string())
-    .optional()
-    .describe(
-      'List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.',
-    ),
-  excluded_providers: z
-    .array(z.string())
-    .optional()
-    .describe(
-      'List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.',
-    ),
+  accepted_providers: z.array(z.string()).optional().describe(`
+      ---
+      deprecated: Will be removed. Use \`provider_category\` to choose which providers the Connect Webview shows.
+      ---
+      List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+    `),
+  excluded_providers: z.array(z.string()).optional().describe(`
+      ---
+      deprecated: Will be removed. Use \`provider_category\` to choose which providers the Connect Webview shows.
+      ---
+      List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+    `),
 })
 const base_manage_devices_feature = base_feature
 
