@@ -58443,6 +58443,95 @@ const openapi: OpenAPISpec = {
         'x-title': 'List Connect Webviews',
       },
     },
+    '/connect_webviews/reconnect': {
+      post: {
+        description:
+          "Creates a new [Connect Webview](https://www.seam.co/docs/core-concepts/connect-webviews) that lets a user sign in again to the provider of an existing [connected account](https://www.seam.co/docs/core-concepts/connected-accounts), for example after the account was disconnected.\n\nThe Connect Webview opens directly on the connected account's provider and is associated with the connected account's customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.",
+        operationId: 'connectWebviewsReconnectPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  connected_account_id: {
+                    description:
+                      'ID of the connected account that you want to reconnect.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                  custom_redirect_failure_url: {
+                    description:
+                      'Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the `custom_redirect_url`.',
+                    type: 'string',
+                  },
+                  custom_redirect_url: {
+                    description:
+                      'URL that you want to redirect the user to after the provider login is complete.',
+                    type: 'string',
+                  },
+                  locale: {
+                    description:
+                      "Language for the Connect Webview. Defaults to the user's browser language, or English when the browser's language isn't supported.",
+                    enum: [
+                      'en-US',
+                      'pt-PT',
+                      'fr-FR',
+                      'it-IT',
+                      'es-ES',
+                      'de-DE',
+                      'nl-NL',
+                      'el-GR',
+                      'pl-PL',
+                      'ru-RU',
+                    ],
+                    type: 'string',
+                    'x-undocumented':
+                      'Applies to Connect Webview v2, which is unreleased.',
+                  },
+                },
+                required: ['connected_account_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    connect_webview: {
+                      $ref: '#/components/schemas/connect_webview',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['connect_webview', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session: [] },
+          { client_session_with_customer: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/connect_webviews/reconnect',
+        tags: ['/connect_webviews'],
+        'x-fern-sdk-group-name': ['connect_webviews'],
+        'x-fern-sdk-method-name': 'reconnect',
+        'x-fern-sdk-return-value': 'connect_webview',
+        'x-response-key': 'connect_webview',
+        'x-title': 'Reconnect a Connected Account',
+      },
+    },
     '/connected_accounts/delete': {
       delete: {
         description:
