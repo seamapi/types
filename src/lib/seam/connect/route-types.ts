@@ -3085,8 +3085,11 @@ export type Routes = {
         workspace_id: string
         /** Unique identifier for a group of access codes that share the same code. */
         common_code_key: string | null
-        /** Indicates whether the code is set on the device according to a preconfigured schedule. */
+        /** Indicates whether the code is set on the device according to a preconfigured schedule.
+         * @deprecated Use `is_issued` instead.*/
         is_scheduled_on_device?: boolean | undefined
+        /** Indicates whether the access code has been issued. */
+        is_issued: boolean
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
@@ -3712,8 +3715,11 @@ export type Routes = {
         workspace_id: string
         /** Unique identifier for a group of access codes that share the same code. */
         common_code_key: string | null
-        /** Indicates whether the code is set on the device according to a preconfigured schedule. */
+        /** Indicates whether the code is set on the device according to a preconfigured schedule.
+         * @deprecated Use `is_issued` instead.*/
         is_scheduled_on_device?: boolean | undefined
+        /** Indicates whether the access code has been issued. */
+        is_issued: boolean
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
@@ -7376,8 +7382,11 @@ export type Routes = {
         workspace_id: string
         /** Unique identifier for a group of access codes that share the same code. */
         common_code_key: string | null
-        /** Indicates whether the code is set on the device according to a preconfigured schedule. */
+        /** Indicates whether the code is set on the device according to a preconfigured schedule.
+         * @deprecated Use `is_issued` instead.*/
         is_scheduled_on_device?: boolean | undefined
+        /** Indicates whether the access code has been issued. */
+        is_issued: boolean
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
@@ -8112,8 +8121,11 @@ export type Routes = {
         workspace_id: string
         /** Unique identifier for a group of access codes that share the same code. */
         common_code_key: string | null
-        /** Indicates whether the code is set on the device according to a preconfigured schedule. */
+        /** Indicates whether the code is set on the device according to a preconfigured schedule.
+         * @deprecated Use `is_issued` instead.*/
         is_scheduled_on_device?: boolean | undefined
+        /** Indicates whether the access code has been issued. */
+        is_issued: boolean
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
@@ -8726,8 +8738,11 @@ export type Routes = {
         workspace_id: string
         /** Unique identifier for a group of access codes that share the same code. */
         common_code_key: string | null
-        /** Indicates whether the code is set on the device according to a preconfigured schedule. */
+        /** Indicates whether the code is set on the device according to a preconfigured schedule.
+         * @deprecated Use `is_issued` instead.*/
         is_scheduled_on_device?: boolean | undefined
+        /** Indicates whether the access code has been issued. */
+        is_issued: boolean
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
@@ -9317,8 +9332,11 @@ export type Routes = {
         workspace_id: string
         /** Unique identifier for a group of access codes that share the same code. */
         common_code_key: string | null
-        /** Indicates whether the code is set on the device according to a preconfigured schedule. */
+        /** Indicates whether the code is set on the device according to a preconfigured schedule.
+         * @deprecated Use `is_issued` instead.*/
         is_scheduled_on_device?: boolean | undefined
+        /** Indicates whether the access code has been issued. */
+        is_issued: boolean
         /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
         type: 'time_bound' | 'ongoing'
         /** Indicates whether the access code is waiting for a code assignment.
@@ -253373,8 +253391,11 @@ export type Routes = {
               workspace_id: string
               /** Unique identifier for a group of access codes that share the same code. */
               common_code_key: string | null
-              /** Indicates whether the code is set on the device according to a preconfigured schedule. */
+              /** Indicates whether the code is set on the device according to a preconfigured schedule.
+               * @deprecated Use `is_issued` instead.*/
               is_scheduled_on_device?: boolean | undefined
+              /** Indicates whether the access code has been issued. */
+              is_issued: boolean
               /** Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration. */
               type: 'time_bound' | 'ongoing'
               /** Indicates whether the access code is waiting for a code assignment.

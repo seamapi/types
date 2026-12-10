@@ -493,12 +493,15 @@ export const access_code = z.object({
     .describe(
       'Unique identifier for a group of access codes that share the same code.',
     ),
-  is_scheduled_on_device: z
+  is_scheduled_on_device: z.boolean().optional().describe(`
+      ---
+      deprecated: Use \`is_issued\` instead.
+      ---
+      Indicates whether the code is set on the device according to a preconfigured schedule.
+    `),
+  is_issued: z
     .boolean()
-    .optional()
-    .describe(
-      'Indicates whether the code is set on the device according to a preconfigured schedule.',
-    ),
+    .describe('Indicates whether the access code has been issued.'),
   type: z
     .enum(['time_bound', 'ongoing'])
     .describe(
