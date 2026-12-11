@@ -20007,7 +20007,6 @@ const openapi: OpenAPISpec = {
                           },
                         },
                         type: 'object',
-                        'x-undocumented': 'Unreleased.',
                       },
                       keynest_metadata: {
                         description: 'Metadata for a KeyNest device.',
@@ -20585,7 +20584,6 @@ const openapi: OpenAPISpec = {
                           },
                         },
                         type: 'object',
-                        'x-undocumented': 'Unreleased.',
                       },
                       reolink_metadata: {
                         description: 'Metadata for a Reolink camera.',
