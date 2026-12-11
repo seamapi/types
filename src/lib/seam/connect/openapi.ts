@@ -14525,7 +14525,6 @@ const openapi: OpenAPISpec = {
                   'Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.',
                 enum: ['SET_TEMPERATURE_CONTROLLER_MODE'],
                 type: 'string',
-                'x-undocumented': 'Unreleased.',
               },
               created_at: {
                 description:
@@ -14554,7 +14553,6 @@ const openapi: OpenAPISpec = {
               'action_type',
             ],
             type: 'object',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description:
@@ -14570,7 +14568,6 @@ const openapi: OpenAPISpec = {
                   'Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.',
                 enum: ['SET_TEMPERATURE_CONTROLLER_MODE'],
                 type: 'string',
-                'x-undocumented': 'Unreleased.',
               },
               created_at: {
                 description:
@@ -14599,7 +14596,6 @@ const openapi: OpenAPISpec = {
               'result',
             ],
             type: 'object',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description: 'Setting the temperature controller mode failed.',
@@ -14614,7 +14610,6 @@ const openapi: OpenAPISpec = {
                   'Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.',
                 enum: ['SET_TEMPERATURE_CONTROLLER_MODE'],
                 type: 'string',
-                'x-undocumented': 'Unreleased.',
               },
               created_at: {
                 description:
@@ -14651,7 +14646,6 @@ const openapi: OpenAPISpec = {
               'error',
             ],
             type: 'object',
-            'x-undocumented': 'Unreleased.',
           },
           {
             properties: {
@@ -17797,7 +17791,6 @@ const openapi: OpenAPISpec = {
             description:
               'Indicates whether the device supports controlling its primary target temperature.',
             type: 'boolean',
-            'x-undocumented': 'Unreleased.',
           },
           can_hvac_cool: {
             description: 'Indicates whether the thermostat supports cooling.',
@@ -17966,7 +17959,6 @@ const openapi: OpenAPISpec = {
               'IDs of the child devices that belong to this device. Only present when the device has at least one child.',
             items: { format: 'uuid', type: 'string' },
             type: 'array',
-            'x-undocumented': 'Unreleased.',
           },
           co2_ppm: {
             description:
@@ -18176,7 +18168,6 @@ const openapi: OpenAPISpec = {
                   'pentair_pool',
                 ],
                 type: 'string',
-                'x-undocumented': 'Unreleased.',
               },
             ],
           },
@@ -18840,14 +18831,12 @@ const openapi: OpenAPISpec = {
               'Indicates whether the device represents spa water rather than pool water. Present only on pool and spa devices.',
             type: 'boolean',
             'x-property-group-key': 'pools',
-            'x-undocumented': 'Unreleased.',
           },
           is_water_circulating: {
             description:
               'Indicates whether the water is circulating. Temperature readings are only live while it is circulating. Omitted if the controller does not report it.',
             type: 'boolean',
             'x-property-group-key': 'pools',
-            'x-undocumented': 'Unreleased.',
           },
           location: {
             description: 'Location information for the device.',
@@ -19033,7 +19022,6 @@ const openapi: OpenAPISpec = {
               'ID of the parent device that this device belongs to, such as the pool controller of a pool or spa body of water. Omitted if the device does not have a parent.',
             format: 'uuid',
             type: 'string',
-            'x-undocumented': 'Unreleased.',
           },
           properties: {
             allOf: [
@@ -19889,7 +19877,6 @@ const openapi: OpenAPISpec = {
                           },
                         },
                         type: 'object',
-                        'x-undocumented': 'Unreleased.',
                       },
                       hikvision_camera_metadata: {
                         description: 'Metadata for a Hikvision camera.',
@@ -23558,7 +23545,6 @@ const openapi: OpenAPISpec = {
             format: 'float',
             type: 'number',
             'x-property-group-key': 'pools',
-            'x-undocumented': 'Unreleased.',
           },
           space_ids: {
             description: 'IDs of the spaces the device is in.',
@@ -23605,7 +23591,6 @@ const openapi: OpenAPISpec = {
             required: ['controller_mode'],
             type: 'object',
             'x-property-group-key': 'temperature_controllers',
-            'x-undocumented': 'Unreleased.',
           },
           warnings: {
             description:
@@ -24233,7 +24218,6 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'created_at', 'warning_code'],
                   type: 'object',
-                  'x-undocumented': 'Unreleased.',
                   'x-variant-group-key': 'pools',
                 },
                 {
@@ -24557,7 +24541,6 @@ const openapi: OpenAPISpec = {
             description:
               'Indicates whether the device supports controlling its primary target temperature.',
             type: 'boolean',
-            'x-undocumented': 'Unreleased.',
           },
           can_hvac_cool: {
             description: 'Indicates whether the thermostat supports cooling.',
@@ -36664,11 +36647,10 @@ const openapi: OpenAPISpec = {
             ],
             type: 'object',
             'x-route-path': '/pools',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description:
-              'The heating mode or heating set point of a pool or spa changed.',
+              "The heating mode or heating set point of a pool or spa was changed outside Seam, such as in the manufacturer's app or at the controller. Changes made through `/pools/heat`, `/pools/turn_off`, or a reservation automation do not emit this event.",
             properties: {
               connected_account_custom_metadata: {
                 additionalProperties: {
@@ -36736,12 +36718,6 @@ const openapi: OpenAPISpec = {
                 format: 'float',
                 type: 'number',
               },
-              method: {
-                description:
-                  "Method used to adjust the affected pool or spa. `seam` indicates that the Seam API, Seam CLI, or Seam Console was used. `external` indicates a change made outside Seam, such as in the manufacturer's app or on the controller panel.",
-                enum: ['seam', 'external'],
-                type: 'string',
-              },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
                 format: 'date-time',
@@ -36762,11 +36738,9 @@ const openapi: OpenAPISpec = {
               'device_id',
               'connected_account_id',
               'event_type',
-              'method',
             ],
             type: 'object',
             'x-route-path': '/pools',
-            'x-undocumented': 'Unreleased.',
           },
           {
             description: 'The name of a device was changed.',
@@ -39274,7 +39248,6 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'created_at', 'warning_code'],
                   type: 'object',
-                  'x-undocumented': 'Unreleased.',
                   'x-variant-group-key': 'pools',
                 },
                 {
@@ -46647,7 +46620,6 @@ const openapi: OpenAPISpec = {
             description:
               'Indicates whether the device supports controlling its primary target temperature.',
             type: 'boolean',
-            'x-undocumented': 'Unreleased.',
           },
           can_hvac_cool: {
             description: 'Indicates whether the thermostat supports cooling.',
@@ -46949,7 +46921,6 @@ const openapi: OpenAPISpec = {
                   'pentair_pool',
                 ],
                 type: 'string',
-                'x-undocumented': 'Unreleased.',
               },
             ],
           },
@@ -48391,7 +48362,6 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'created_at', 'warning_code'],
                   type: 'object',
-                  'x-undocumented': 'Unreleased.',
                   'x-variant-group-key': 'pools',
                 },
                 {
@@ -62379,7 +62349,6 @@ const openapi: OpenAPISpec = {
                     'pentair_pool',
                   ],
                   type: 'string',
-                  'x-undocumented': 'Unreleased.',
                 },
               ],
             },
@@ -62501,7 +62470,6 @@ const openapi: OpenAPISpec = {
                       'pentair_pool',
                     ],
                     type: 'string',
-                    'x-undocumented': 'Unreleased.',
                   },
                 ],
               },
@@ -64891,7 +64859,6 @@ const openapi: OpenAPISpec = {
                     'pentair_pool',
                   ],
                   type: 'string',
-                  'x-undocumented': 'Unreleased.',
                 },
               ],
             },
@@ -65013,7 +64980,6 @@ const openapi: OpenAPISpec = {
                       'pentair_pool',
                     ],
                     type: 'string',
-                    'x-undocumented': 'Unreleased.',
                   },
                 ],
               },
@@ -67772,7 +67738,7 @@ const openapi: OpenAPISpec = {
     '/pools/heat': {
       post: {
         description:
-          "Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, which can take up to 90 seconds, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.",
+          "Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.",
         operationId: 'poolsHeatPost',
         requestBody: {
           content: {
@@ -67840,7 +67806,6 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-return-value': 'action_attempt',
         'x-response-key': 'action_attempt',
         'x-title': 'Heat a Pool or Spa',
-        'x-undocumented': 'Unreleased.',
       },
     },
     '/pools/list': {
@@ -67893,7 +67858,6 @@ const openapi: OpenAPISpec = {
                 'pentair_pool',
               ],
               type: 'string',
-              'x-undocumented': 'Unreleased.',
             },
           },
           {
@@ -67914,7 +67878,6 @@ const openapi: OpenAPISpec = {
                   'pentair_pool',
                 ],
                 type: 'string',
-                'x-undocumented': 'Unreleased.',
               },
               type: 'array',
             },
@@ -67958,7 +67921,6 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-return-value': 'devices',
         'x-response-key': 'devices',
         'x-title': 'List Pool Devices',
-        'x-undocumented': 'Unreleased.',
       },
     },
     '/pools/schedules/create': {
@@ -68351,7 +68313,7 @@ const openapi: OpenAPISpec = {
     '/pools/turn_off': {
       post: {
         description:
-          'Turns off equipment that Seam controls for specified pool or spa water. To turn off only the temperature controller, pass `temperature_controller_mode: "off"`. If you omit every equipment option, Seam turns off all equipment that it controls for the water. Seam controls only the temperature controller today, so both requests do the same thing, but a request without options will also turn off any equipment that Seam adds control of later, such as lights. The set point is left unchanged. The returned action attempt stays `pending` until the pool controller reports temperature control as off, which can take up to 90 seconds, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.',
+          'Turns off equipment that Seam controls for specified pool or spa water. To turn off only the temperature controller, pass `temperature_controller_mode: "off"`. If you omit every equipment option, Seam turns off all equipment that it controls for the water. Seam controls only the temperature controller today, so both requests do the same thing, but a request without options will also turn off any equipment that Seam adds control of later, such as lights. The set point is left unchanged. The returned action attempt stays `pending` until the pool controller reports temperature control as off, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.',
         operationId: 'poolsTurnOffPost',
         requestBody: {
           content: {
@@ -68413,7 +68375,6 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-return-value': 'action_attempt',
         'x-response-key': 'action_attempt',
         'x-title': 'Turn Off a Pool or Spa',
-        'x-undocumented': 'Unreleased.',
       },
     },
     '/seam/bridge/v1/bridge_client_sessions/create': {

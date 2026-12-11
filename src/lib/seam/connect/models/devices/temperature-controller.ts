@@ -31,7 +31,6 @@ export type TemperatureSetting = z.infer<typeof temperature_setting>
 const temperature_controller_field_header = `
       ---
       property_group_key: temperature_controllers
-      undocumented: Unreleased.
       ---
 `
 

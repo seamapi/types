@@ -3,7 +3,6 @@ import * as z from 'zod/v3'
 const pool_field_header = `
       ---
       property_group_key: pools
-      undocumented: Unreleased.
       ---
 `
 

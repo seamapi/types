@@ -161,12 +161,11 @@ export const device_capability_flags = z
       ---
       Indicates whether the speaker supports playing an audio clip from a URL.
       `),
-    can_control_temperature: z.boolean().describe(`
-      ---
-      undocumented: Unreleased.
-      ---
-      Indicates whether the device supports controlling its primary target temperature.
-      `),
+    can_control_temperature: z
+      .boolean()
+      .describe(
+        `Indicates whether the device supports controlling its primary target temperature.`,
+      ),
   })
   .partial()
 
@@ -683,7 +682,6 @@ const service_mode = common_device_warning.extend({
 }).describe(`
     ---
     variant_group_key: pools
-    undocumented: Unreleased.
     ---
     Indicates that a technician has put the pool controller in service mode. Schedules and remote changes will not run until it is switched back.
     `)
@@ -1485,18 +1483,19 @@ export const device = z
         'Indicates whether Seam manages the device. See also [Managed and Unmanaged Devices](https://www.seam.co/docs/core-concepts/devices/managed-and-unmanaged-devices).',
       ),
     custom_metadata,
-    parent_device_id: z.string().uuid().optional().describe(`
-      ---
-      undocumented: Unreleased.
-      ---
-      ID of the parent device that this device belongs to, such as the pool controller of a pool or spa body of water. Omitted if the device does not have a parent.
-      `),
-    child_device_ids: z.array(z.string().uuid()).optional().describe(`
-      ---
-      undocumented: Unreleased.
-      ---
-      IDs of the child devices that belong to this device. Only present when the device has at least one child.
-      `),
+    parent_device_id: z
+      .string()
+      .uuid()
+      .optional()
+      .describe(
+        `ID of the parent device that this device belongs to, such as the pool controller of a pool or spa body of water. Omitted if the device does not have a parent.`,
+      ),
+    child_device_ids: z
+      .array(z.string().uuid())
+      .optional()
+      .describe(
+        `IDs of the child devices that belong to this device. Only present when the device has at least one child.`,
+      ),
     device_provider: device_provider_info.optional().describe(`
       ---
       property_group_key: hardware
