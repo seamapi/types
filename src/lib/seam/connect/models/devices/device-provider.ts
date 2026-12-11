@@ -50,6 +50,7 @@ export const DEVICE_PROVIDERS = {
   NEXIA: 'nexia',
   TRANE_HOME: 'trane_home',
   AMERICAN_STANDARD_HOME: 'american_standard_home',
+  MYSA: 'mysa',
   FIRST_ALERT: 'first_alert',
   LATCH: 'latch',
   AKILES: 'akiles',
@@ -214,6 +215,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'nexia',
     'trane_home',
     'american_standard_home',
+    'mysa',
   ],
   noise_sensors: ['minut', 'noiseaware'],
   access_control_systems: [

@@ -18348,6 +18348,7 @@ export type Routes = {
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
                     | 'nexia_thermostat'
+                    | 'mysa_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
@@ -18964,6 +18965,26 @@ export type Routes = {
                           model?: (string | undefined) | undefined
                           /** Firmware version of the thermostat. */
                           firmware_version?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a Mysa thermostat. */
+                    mysa_metadata?:
+                      | {
+                          /** ID of the thermostat. */
+                          device_id?: (string | undefined) | undefined
+                          /** Name of the thermostat. */
+                          device_name?: (string | undefined) | undefined
+                          /** ID of the home that the thermostat belongs to. */
+                          home_id?: (string | undefined) | undefined
+                          /** Name of the home that the thermostat belongs to. */
+                          home_name?: (string | undefined) | undefined
+                          /** Model of the thermostat. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the thermostat. */
+                          firmware_version?: (string | undefined) | undefined
+                          /** Temperature unit that the thermostat's display uses. */
+                          display_temperature_unit?:
+                            (('celsius' | 'fahrenheit') | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a dormakaba Oracode device. */
@@ -29917,6 +29938,7 @@ export type Routes = {
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
                     | 'nexia_thermostat'
+                    | 'mysa_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
@@ -30533,6 +30555,26 @@ export type Routes = {
                           model?: (string | undefined) | undefined
                           /** Firmware version of the thermostat. */
                           firmware_version?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a Mysa thermostat. */
+                    mysa_metadata?:
+                      | {
+                          /** ID of the thermostat. */
+                          device_id?: (string | undefined) | undefined
+                          /** Name of the thermostat. */
+                          device_name?: (string | undefined) | undefined
+                          /** ID of the home that the thermostat belongs to. */
+                          home_id?: (string | undefined) | undefined
+                          /** Name of the home that the thermostat belongs to. */
+                          home_name?: (string | undefined) | undefined
+                          /** Model of the thermostat. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the thermostat. */
+                          firmware_version?: (string | undefined) | undefined
+                          /** Temperature unit that the thermostat's display uses. */
+                          display_temperature_unit?:
+                            (('celsius' | 'fahrenheit') | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a dormakaba Oracode device. */
@@ -64099,6 +64141,7 @@ export type Routes = {
             | 'nexia'
             | 'trane_home'
             | 'american_standard_home'
+            | 'mysa'
             | 'first_alert'
             | 'latch'
             | 'akiles'
@@ -66716,6 +66759,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -67322,6 +67366,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -69545,6 +69609,7 @@ export type Routes = {
                 | 'cielo_thermostat'
                 | 'honeywell_tcc_thermostat'
                 | 'nexia_thermostat'
+                | 'mysa_thermostat'
                 | 'smartthings_thermostat'
               )
             | ('ios_phone' | 'android_phone')
@@ -69622,6 +69687,7 @@ export type Routes = {
                 | 'cielo_thermostat'
                 | 'honeywell_tcc_thermostat'
                 | 'nexia_thermostat'
+                | 'mysa_thermostat'
                 | 'smartthings_thermostat'
               )
             | ('ios_phone' | 'android_phone')
@@ -69687,6 +69753,7 @@ export type Routes = {
             | 'honeywell_resideo'
             | 'honeywell_tcc'
             | 'nexia'
+            | 'mysa'
             | 'keynest'
             | 'korelock'
             | 'lockly'
@@ -69935,6 +70002,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -70541,6 +70609,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -72776,6 +72864,7 @@ export type Routes = {
           | 'nexia'
           | 'trane_home'
           | 'american_standard_home'
+          | 'mysa'
           | 'first_alert'
           | 'latch'
           | 'akiles'
@@ -74372,6 +74461,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -75085,6 +75175,7 @@ export type Routes = {
                 | 'cielo_thermostat'
                 | 'honeywell_tcc_thermostat'
                 | 'nexia_thermostat'
+                | 'mysa_thermostat'
                 | 'smartthings_thermostat'
               )
             | ('ios_phone' | 'android_phone')
@@ -75162,6 +75253,7 @@ export type Routes = {
                 | 'cielo_thermostat'
                 | 'honeywell_tcc_thermostat'
                 | 'nexia_thermostat'
+                | 'mysa_thermostat'
                 | 'smartthings_thermostat'
               )
             | ('ios_phone' | 'android_phone')
@@ -75227,6 +75319,7 @@ export type Routes = {
             | 'honeywell_resideo'
             | 'honeywell_tcc'
             | 'nexia'
+            | 'mysa'
             | 'keynest'
             | 'korelock'
             | 'lockly'
@@ -75408,6 +75501,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -88854,6 +88948,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -89460,6 +89555,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -91669,6 +91784,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -92275,6 +92391,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -94628,6 +94764,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -95234,6 +95371,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -97442,6 +97599,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -98048,6 +98206,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -112463,6 +112641,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -113069,6 +113248,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -115277,6 +115476,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -115883,6 +116083,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -131940,6 +132160,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -132546,6 +132767,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -158507,6 +158748,7 @@ export type Routes = {
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
                     | 'nexia_thermostat'
+                    | 'mysa_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
@@ -159123,6 +159365,26 @@ export type Routes = {
                           model?: (string | undefined) | undefined
                           /** Firmware version of the thermostat. */
                           firmware_version?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a Mysa thermostat. */
+                    mysa_metadata?:
+                      | {
+                          /** ID of the thermostat. */
+                          device_id?: (string | undefined) | undefined
+                          /** Name of the thermostat. */
+                          device_name?: (string | undefined) | undefined
+                          /** ID of the home that the thermostat belongs to. */
+                          home_id?: (string | undefined) | undefined
+                          /** Name of the home that the thermostat belongs to. */
+                          home_name?: (string | undefined) | undefined
+                          /** Model of the thermostat. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the thermostat. */
+                          firmware_version?: (string | undefined) | undefined
+                          /** Temperature unit that the thermostat's display uses. */
+                          display_temperature_unit?:
+                            (('celsius' | 'fahrenheit') | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a dormakaba Oracode device. */
@@ -199220,6 +199482,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -199826,6 +200089,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -208087,6 +208370,7 @@ export type Routes = {
             | 'cielo_thermostat'
             | 'honeywell_tcc_thermostat'
             | 'nexia_thermostat'
+            | 'mysa_thermostat'
             | 'smartthings_thermostat'
           )
         | undefined
@@ -208102,6 +208386,7 @@ export type Routes = {
             | 'cielo_thermostat'
             | 'honeywell_tcc_thermostat'
             | 'nexia_thermostat'
+            | 'mysa_thermostat'
             | 'smartthings_thermostat'
           )[]
         | undefined
@@ -208114,6 +208399,7 @@ export type Routes = {
             | 'honeywell_resideo'
             | 'honeywell_tcc'
             | 'nexia'
+            | 'mysa'
             | 'cielo'
             | 'nest'
             | 'sensi'
@@ -208181,6 +208467,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -208787,6 +209074,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -210995,6 +211302,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -211601,6 +211909,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -230415,6 +230743,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -231021,6 +231350,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -233231,6 +233580,7 @@ export type Routes = {
               | 'cielo_thermostat'
               | 'honeywell_tcc_thermostat'
               | 'nexia_thermostat'
+              | 'mysa_thermostat'
               | 'smartthings_thermostat'
             )
           | ('ios_phone' | 'android_phone')
@@ -233837,6 +234187,26 @@ export type Routes = {
                     model?: (string | undefined) | undefined
                     /** Firmware version of the thermostat. */
                     firmware_version?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Metadata for a Mysa thermostat. */
+              mysa_metadata?:
+                | {
+                    /** ID of the thermostat. */
+                    device_id?: (string | undefined) | undefined
+                    /** Name of the thermostat. */
+                    device_name?: (string | undefined) | undefined
+                    /** ID of the home that the thermostat belongs to. */
+                    home_id?: (string | undefined) | undefined
+                    /** Name of the home that the thermostat belongs to. */
+                    home_name?: (string | undefined) | undefined
+                    /** Model of the thermostat. */
+                    model?: (string | undefined) | undefined
+                    /** Firmware version of the thermostat. */
+                    firmware_version?: (string | undefined) | undefined
+                    /** Temperature unit that the thermostat's display uses. */
+                    display_temperature_unit?:
+                      (('celsius' | 'fahrenheit') | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a dormakaba Oracode device. */
@@ -239259,6 +239629,7 @@ export type Routes = {
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
                     | 'nexia_thermostat'
+                    | 'mysa_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
@@ -239875,6 +240246,26 @@ export type Routes = {
                           model?: (string | undefined) | undefined
                           /** Firmware version of the thermostat. */
                           firmware_version?: (string | undefined) | undefined
+                        }
+                      | undefined
+                    /** Metadata for a Mysa thermostat. */
+                    mysa_metadata?:
+                      | {
+                          /** ID of the thermostat. */
+                          device_id?: (string | undefined) | undefined
+                          /** Name of the thermostat. */
+                          device_name?: (string | undefined) | undefined
+                          /** ID of the home that the thermostat belongs to. */
+                          home_id?: (string | undefined) | undefined
+                          /** Name of the home that the thermostat belongs to. */
+                          home_name?: (string | undefined) | undefined
+                          /** Model of the thermostat. */
+                          model?: (string | undefined) | undefined
+                          /** Firmware version of the thermostat. */
+                          firmware_version?: (string | undefined) | undefined
+                          /** Temperature unit that the thermostat's display uses. */
+                          display_temperature_unit?:
+                            (('celsius' | 'fahrenheit') | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a dormakaba Oracode device. */
@@ -246871,6 +247262,7 @@ export type Routes = {
                     | 'cielo_thermostat'
                     | 'honeywell_tcc_thermostat'
                     | 'nexia_thermostat'
+                    | 'mysa_thermostat'
                     | 'smartthings_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
