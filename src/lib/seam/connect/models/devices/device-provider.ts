@@ -242,6 +242,8 @@ export const PROVIDER_CATEGORY_MAP = {
     'hikvision_camera',
   ],
 
+  pools: ['hayward_omnilogic', 'jandy_iaqualink', 'pentair_intellicenter'],
+
   connectors: ['ical', 'lodgify', 'hostaway', 'guesty', 'acuity_scheduling'],
 
   internal_beta: ALL_DEVICE_PROVIDERS,
@@ -285,6 +287,7 @@ export const PROVIDER_CATEGORY_CAPABILITY_MAP: Record<
   noise_sensors: ['noise_sensor'],
   access_control_systems: ['access_control'],
   cameras: ['camera'],
+  pools: ['pool'],
   connectors: [],
   internal_beta: [
     'lock',

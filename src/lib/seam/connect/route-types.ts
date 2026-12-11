@@ -64199,6 +64199,7 @@ export type Routes = {
             | 'noise_sensors'
             | 'access_control_systems'
             | 'cameras'
+            | 'pools'
             | 'connectors'
             | 'internal_beta'
           )
@@ -72809,6 +72810,7 @@ export type Routes = {
             | 'noise_sensors'
             | 'access_control_systems'
             | 'cameras'
+            | 'pools'
             | 'connectors'
           )
         | undefined
@@ -72920,6 +72922,7 @@ export type Routes = {
           | 'noise_sensors'
           | 'access_control_systems'
           | 'cameras'
+          | 'pools'
           | 'connectors'
         )[]
         /** Indicates whether the device supports remote unlocking. */
