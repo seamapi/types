@@ -68302,7 +68302,7 @@ const openapi: OpenAPISpec = {
     '/pools/turn_off': {
       post: {
         description:
-          'Turns off the temperature controller of specified pool or spa water. The set point is left unchanged, and other equipment such as pumps, lights, and chlorinators is not affected. The returned action attempt stays `pending` until the pool controller reports temperature control as off, which can take up to 90 seconds, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.',
+          'Turns off equipment that Seam controls for specified pool or spa water. To turn off only the temperature controller, pass `temperature_controller_mode: "off"`. If you omit every equipment option, Seam turns off all equipment that it controls for the water. Seam controls only the temperature controller today, so both requests do the same thing, but a request without options will also turn off any equipment that Seam adds control of later, such as lights. The set point is left unchanged. The returned action attempt stays `pending` until the pool controller reports temperature control as off, which can take up to 90 seconds, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.',
         operationId: 'poolsTurnOffPost',
         requestBody: {
           content: {
@@ -68311,8 +68311,14 @@ const openapi: OpenAPISpec = {
                 properties: {
                   device_id: {
                     description:
-                      'ID of the device for the pool or spa water whose temperature control you want to turn off.',
+                      'ID of the device for the pool or spa water that you want to turn off.',
                     format: 'uuid',
+                    type: 'string',
+                  },
+                  temperature_controller_mode: {
+                    description:
+                      'Pass `off` to turn off the temperature controller of the water. If you omit every equipment option, Seam turns off all equipment that it controls for the water.',
+                    enum: ['off'],
                     type: 'string',
                   },
                 },
@@ -68357,7 +68363,7 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-method-name': 'turn_off',
         'x-fern-sdk-return-value': 'action_attempt',
         'x-response-key': 'action_attempt',
-        'x-title': 'Turn Off Temperature Control of a Pool or Spa',
+        'x-title': 'Turn Off a Pool or Spa',
         'x-undocumented': 'Unreleased.',
       },
     },
