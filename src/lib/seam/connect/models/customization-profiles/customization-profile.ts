@@ -213,6 +213,13 @@ export const customization_profile = z.object({
       "Whether this is the workspace's default profile, used for access grants and Instant Keys created without a customization profile.",
     ),
   logo_url: z.string().url().optional(),
+  qr_code_logo_url: z
+    .string()
+    .url()
+    .optional()
+    .describe(
+      'Image shown in the middle of QR codes for access methods that use this profile. Set by uploading an image. When absent, QR codes show the Seam logo.',
+    ),
   primary_color: z.string().optional(),
   secondary_color: z.string().optional(),
   customer_portal_theme: customer_portal_theme.optional(),

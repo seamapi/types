@@ -139505,6 +139505,8 @@ export type Routes = {
         /** Whether this is the workspace's default profile, used for access grants and Instant Keys created without a customization profile. */
         is_workspace_default: boolean
         logo_url?: string | undefined
+        /** Image shown in the middle of QR codes for access methods that use this profile. Set by uploading an image. When absent, QR codes show the Seam logo. */
+        qr_code_logo_url?: string | undefined
         primary_color?: string | undefined
         secondary_color?: string | undefined
         customer_portal_theme?:
@@ -237981,6 +237983,8 @@ export type Routes = {
         /** Whether this is the workspace's default profile, used for access grants and Instant Keys created without a customization profile. */
         is_workspace_default: boolean
         logo_url?: string | undefined
+        /** Image shown in the middle of QR codes for access methods that use this profile. Set by uploading an image. When absent, QR codes show the Seam logo. */
+        qr_code_logo_url?: string | undefined
         primary_color?: string | undefined
         secondary_color?: string | undefined
         customer_portal_theme?:
@@ -238352,6 +238356,8 @@ export type Routes = {
         /** Whether this is the workspace's default profile, used for access grants and Instant Keys created without a customization profile. */
         is_workspace_default: boolean
         logo_url?: string | undefined
+        /** Image shown in the middle of QR codes for access methods that use this profile. Set by uploading an image. When absent, QR codes show the Seam logo. */
+        qr_code_logo_url?: string | undefined
         primary_color?: string | undefined
         secondary_color?: string | undefined
         customer_portal_theme?:
@@ -238723,6 +238729,8 @@ export type Routes = {
         /** Whether this is the workspace's default profile, used for access grants and Instant Keys created without a customization profile. */
         is_workspace_default: boolean
         logo_url?: string | undefined
+        /** Image shown in the middle of QR codes for access methods that use this profile. Set by uploading an image. When absent, QR codes show the Seam logo. */
+        qr_code_logo_url?: string | undefined
         primary_color?: string | undefined
         secondary_color?: string | undefined
         customer_portal_theme?:
@@ -254885,6 +254893,8 @@ export type Routes = {
               /** Whether this is the workspace's default profile, used for access grants and Instant Keys created without a customization profile. */
               is_workspace_default: boolean
               logo_url?: string | undefined
+              /** Image shown in the middle of QR codes for access methods that use this profile. Set by uploading an image. When absent, QR codes show the Seam logo. */
+              qr_code_logo_url?: string | undefined
               primary_color?: string | undefined
               secondary_color?: string | undefined
               customer_portal_theme?:

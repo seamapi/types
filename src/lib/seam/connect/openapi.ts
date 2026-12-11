@@ -17751,6 +17751,12 @@ const openapi: OpenAPISpec = {
             type: 'object',
           },
           primary_color: { type: 'string' },
+          qr_code_logo_url: {
+            description:
+              'Image shown in the middle of QR codes for access methods that use this profile. Set by uploading an image. When absent, QR codes show the Seam logo.',
+            format: 'uri',
+            type: 'string',
+          },
           secondary_color: { type: 'string' },
           workspace_id: { format: 'uuid', type: 'string' },
         },
@@ -93260,7 +93266,8 @@ const openapi: OpenAPISpec = {
     },
     '/workspaces/customization_profiles/upload_images': {
       post: {
-        description: 'Uploads a logo for the customization profile.',
+        description:
+          'Uploads an image for the customization profile. The `image_type` form field selects which image: `logo` (the default) sets `logo_url`, and `qr_code_logo` sets `qr_code_logo_url`, the image shown in the middle of QR codes.',
         operationId: 'workspacesCustomizationProfilesUploadImagesPost',
         responses: {
           '200': {
@@ -93289,7 +93296,7 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-group-name': ['workspaces', 'customization_profiles'],
         'x-fern-sdk-method-name': 'upload_images',
         'x-response-key': null,
-        'x-title': 'Upload Customization Profile Logo',
+        'x-title': 'Upload a Customization Profile Image',
         'x-undocumented':
           'Internal form-data endpoint for Console and Customer Portal.',
       },
