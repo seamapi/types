@@ -101,6 +101,7 @@ export const THERMOSTAT_DEVICE_TYPE = {
   CIELO_THERMOSTAT: 'cielo_thermostat',
   HONEYWELL_TCC_THERMOSTAT: 'honeywell_tcc_thermostat',
   NEXIA_THERMOSTAT: 'nexia_thermostat',
+  MYSA_THERMOSTAT: 'mysa_thermostat',
   SMARTTHINGS_THERMOSTAT: 'smartthings_thermostat',
 } as const
 

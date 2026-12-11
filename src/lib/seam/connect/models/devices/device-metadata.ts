@@ -805,6 +805,35 @@ export const device_metadata = z
       Metadata for a zone of a Nexia, Trane Home, or American Standard Home thermostat.
     `),
 
+    mysa_metadata: z
+      .object({
+        device_id: z.string().optional().describe(`ID of the thermostat.`),
+        device_name: z.string().optional().describe(`Name of the thermostat.`),
+        home_id: z
+          .string()
+          .optional()
+          .describe(`ID of the home that the thermostat belongs to.`),
+        home_name: z
+          .string()
+          .optional()
+          .describe(`Name of the home that the thermostat belongs to.`),
+        model: z.string().optional().describe(`Model of the thermostat.`),
+        firmware_version: z
+          .string()
+          .optional()
+          .describe(`Firmware version of the thermostat.`),
+        display_temperature_unit: z
+          .enum(['celsius', 'fahrenheit'])
+          .optional()
+          .describe(`Temperature unit that the thermostat's display uses.`),
+      })
+      .partial().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      Metadata for a Mysa thermostat.
+    `),
+
     dormakaba_oracode_metadata: z
       .object({
         door_id: z
