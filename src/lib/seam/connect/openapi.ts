@@ -57308,7 +57308,7 @@ const openapi: OpenAPISpec = {
     '/cameras/live_views/offer': {
       post: {
         description:
-          'Exchanges a WebRTC SDP offer for an SDP answer that starts streaming video from the camera, for a live view session that you created using `/cameras/live_views/create`.\n\nCamera live view is in public beta and enabled by default in production and sandbox workspaces. Authenticate with the client session token used to create the live view session.',
+          "Exchanges a WebRTC SDP offer for an SDP answer that starts streaming video from the camera, for a live view session that you created using `/cameras/live_views/create`.\n\nCamera live view is in public beta and enabled by default in production and sandbox workspaces. Authenticate with the client session token used to create the live view session.\n\nReturns a 422 error when the camera's media settings prevent browser playback. Retrying does not help until the camera's settings change. The error type is `camera_has_no_supported_video_codec` when the camera has no H.264 video stream, or `camera_audio_codec_unsupported` when you requested audio and the camera's audio codec cannot be played in a browser. In the second case, you can create a new live view session without audio.",
         operationId: 'camerasLiveViewsOfferPost',
         requestBody: {
           content: {
