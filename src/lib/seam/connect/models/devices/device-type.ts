@@ -209,14 +209,9 @@ type PoolDeviceTypeFromMapping =
 
 export const POOL_DEVICE_TYPE_LIST = Object.values(POOL_DEVICE_TYPE)
 
-export const pool_device_type = z.enum(
-  Object.values(POOL_DEVICE_TYPE) as [PoolDeviceTypeFromMapping],
-).describe(`
-    ---
-    undocumented: Unreleased.
-    ---
-    Device type for pool controllers, pools, and spas.
-    `)
+export const pool_device_type = z
+  .enum(Object.values(POOL_DEVICE_TYPE) as [PoolDeviceTypeFromMapping])
+  .describe(`Device type for pool controllers, pools, and spas.`)
 
 export type PoolDeviceType = z.infer<typeof pool_device_type>
 

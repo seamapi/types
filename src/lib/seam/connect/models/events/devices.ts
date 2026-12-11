@@ -962,7 +962,6 @@ export const pool_temperature_reached_set_point_event = device_event.extend({
 }).describe(`
   ---
   route_path: /pools
-  undocumented: Unreleased.
   ---
   A heated pool or spa reached its heating set point: heating is on and the water temperature is within 1 °C of the set point or above it. Fires once per heating set point. It fires again only after heating is turned off and on again, or the heating set point changes.
 `)
@@ -971,15 +970,8 @@ export type PoolTemperatureReachedSetPointEvent = z.infer<
   typeof pool_temperature_reached_set_point_event
 >
 
-export const pool_manually_adjusted_method = z
-  .enum(['seam', 'external'])
-  .describe(
-    "Method used to adjust the affected pool or spa. `seam` indicates that the Seam API, Seam CLI, or Seam Console was used. `external` indicates a change made outside Seam, such as in the manufacturer's app or on the controller panel.",
-  )
-
 export const pool_manually_adjusted_event = device_event.extend({
   event_type: z.literal('pool.manually_adjusted'),
-  method: pool_manually_adjusted_method,
   controller_mode: temperature_controller_mode
     .optional()
     .describe(
@@ -1000,9 +992,8 @@ export const pool_manually_adjusted_event = device_event.extend({
 }).describe(`
   ---
   route_path: /pools
-  undocumented: Unreleased.
   ---
-  The heating mode or heating set point of a pool or spa changed.
+  The heating mode or heating set point of a pool or spa was changed outside Seam, such as in the manufacturer's app or at the controller. Changes made through \`/pools/heat\`, \`/pools/turn_off\`, or a reservation automation do not emit this event.
 `)
 
 export type PoolManuallyAdjustedEvent = z.infer<

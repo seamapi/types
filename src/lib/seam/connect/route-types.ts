@@ -80472,8 +80472,6 @@ export type Routes = {
                     }
                   | undefined
                 event_type: 'pool.manually_adjusted'
-                /** Method used to adjust the affected pool or spa. `seam` indicates that the Seam API, Seam CLI, or Seam Console was used. `external` indicates a change made outside Seam, such as in the manufacturer's app or on the controller panel. */
-                method: 'seam' | 'external'
                 /** New heating mode of the affected pool or spa. Present only if the mode changed. */
                 controller_mode?: ('heat' | 'off') | undefined
                 /** New heating set point, in °C, of the affected pool or spa. Present only if the set point changed. */
@@ -85251,8 +85249,6 @@ export type Routes = {
                 }
               | undefined
             event_type: 'pool.manually_adjusted'
-            /** Method used to adjust the affected pool or spa. `seam` indicates that the Seam API, Seam CLI, or Seam Console was used. `external` indicates a change made outside Seam, such as in the manufacturer's app or on the controller panel. */
-            method: 'seam' | 'external'
             /** New heating mode of the affected pool or spa. Present only if the mode changed. */
             controller_mode?: ('heat' | 'off') | undefined
             /** New heating set point, in °C, of the affected pool or spa. Present only if the set point changed. */
@@ -150722,8 +150718,6 @@ export type Routes = {
                 }
               | undefined
             event_type: 'pool.manually_adjusted'
-            /** Method used to adjust the affected pool or spa. `seam` indicates that the Seam API, Seam CLI, or Seam Console was used. `external` indicates a change made outside Seam, such as in the manufacturer's app or on the controller panel. */
-            method: 'seam' | 'external'
             /** New heating mode of the affected pool or spa. Present only if the mode changed. */
             controller_mode?: ('heat' | 'off') | undefined
             /** New heating set point, in °C, of the affected pool or spa. Present only if the set point changed. */
@@ -158081,8 +158075,6 @@ export type Routes = {
                 }
               | undefined
             event_type: 'pool.manually_adjusted'
-            /** Method used to adjust the affected pool or spa. `seam` indicates that the Seam API, Seam CLI, or Seam Console was used. `external` indicates a change made outside Seam, such as in the manufacturer's app or on the controller panel. */
-            method: 'seam' | 'external'
             /** New heating mode of the affected pool or spa. Present only if the mode changed. */
             controller_mode?: ('heat' | 'off') | undefined
             /** New heating set point, in °C, of the affected pool or spa. Present only if the set point changed. */
@@ -252957,8 +252949,6 @@ export type Routes = {
                       }
                     | undefined
                   event_type: 'pool.manually_adjusted'
-                  /** Method used to adjust the affected pool or spa. `seam` indicates that the Seam API, Seam CLI, or Seam Console was used. `external` indicates a change made outside Seam, such as in the manufacturer's app or on the controller panel. */
-                  method: 'seam' | 'external'
                   /** New heating mode of the affected pool or spa. Present only if the mode changed. */
                   controller_mode?: ('heat' | 'off') | undefined
                   /** New heating set point, in °C, of the affected pool or spa. Present only if the set point changed. */

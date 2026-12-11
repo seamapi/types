@@ -1812,12 +1812,10 @@ export const device_metadata = z
           ),
       })
       .partial()
-      .optional().describe(`
-      ---
-      undocumented: Unreleased.
-      ---
-      Metadata for a Hayward OmniLogic pool controller, pool, or spa.
-      `),
+      .optional()
+      .describe(
+        `Metadata for a Hayward OmniLogic pool controller, pool, or spa.`,
+      ),
     jandy_iaqualink_metadata: z
       .object({
         serial_number: z
