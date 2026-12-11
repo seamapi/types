@@ -68878,6 +68878,200 @@ const openapi: OpenAPISpec = {
           'Internal endpoint for driving Connect Webview flows programmatically.',
       },
     },
+    '/seam/console/v1/billing_contacts/get': {
+      post: {
+        description:
+          "Returns the email address Stripe sends the organization's invoices and receipts to.",
+        operationId: 'seamConsoleV1BillingContactsGetPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  organization_id: { format: 'uuid', type: 'string' },
+                },
+                required: ['organization_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    billing_contacts: {
+                      properties: {
+                        invoice_recipient: {
+                          nullable: true,
+                          properties: {
+                            email: { type: 'string' },
+                            organization_role: {
+                              enum: ['admin', 'member'],
+                              nullable: true,
+                              type: 'string',
+                            },
+                          },
+                          required: ['email', 'organization_role'],
+                          type: 'object',
+                        },
+                        unavailable_reason: {
+                          enum: [
+                            'no_billing_customer',
+                            'ambiguous_billing_customer',
+                            'stripe_unavailable',
+                          ],
+                          nullable: true,
+                          type: 'string',
+                        },
+                      },
+                      required: ['unavailable_reason', 'invoice_recipient'],
+                      type: 'object',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['billing_contacts', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [{ console_session_without_workspace: [] }],
+        summary: '/seam/console/v1/billing_contacts/get',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'console', 'v1', 'billing_contacts'],
+        'x-fern-sdk-method-name': 'get',
+        'x-fern-sdk-return-value': 'billing_contacts',
+        'x-response-key': 'billing_contacts',
+        'x-title': 'Get Billing Contacts',
+        'x-undocumented': 'Internal endpoint for Console',
+      },
+    },
+    '/seam/console/v1/billing_invoices/list': {
+      post: {
+        description:
+          'Lists the invoices Stripe has sent the organization, newest first.',
+        operationId: 'seamConsoleV1BillingInvoicesListPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  limit: {
+                    default: 10,
+                    maximum: 50,
+                    minimum: 1,
+                    type: 'integer',
+                  },
+                  organization_id: { format: 'uuid', type: 'string' },
+                  page_cursor: { nullable: true, type: 'string' },
+                },
+                required: ['organization_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    invoices: {
+                      items: {
+                        properties: {
+                          amount_remaining_cents: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          currency: { type: 'string' },
+                          due_at: {
+                            format: 'date-time',
+                            nullable: true,
+                            type: 'string',
+                          },
+                          hosted_invoice_url: {
+                            nullable: true,
+                            type: 'string',
+                          },
+                          invoice_id: { type: 'string' },
+                          invoice_number: { nullable: true, type: 'string' },
+                          invoice_pdf_url: { nullable: true, type: 'string' },
+                          is_past_due: { type: 'boolean' },
+                          issued_at: { format: 'date-time', type: 'string' },
+                          paid_at: {
+                            format: 'date-time',
+                            nullable: true,
+                            type: 'string',
+                          },
+                          status: {
+                            enum: ['open', 'paid', 'uncollectible', 'void'],
+                            type: 'string',
+                          },
+                          total_cents: { format: 'float', type: 'number' },
+                        },
+                        required: [
+                          'invoice_id',
+                          'invoice_number',
+                          'status',
+                          'is_past_due',
+                          'currency',
+                          'total_cents',
+                          'amount_remaining_cents',
+                          'issued_at',
+                          'due_at',
+                          'paid_at',
+                          'hosted_invoice_url',
+                          'invoice_pdf_url',
+                        ],
+                        type: 'object',
+                      },
+                      type: 'array',
+                    },
+                    ok: { type: 'boolean' },
+                    pagination: { $ref: '#/components/schemas/pagination' },
+                    unavailable_reason: {
+                      enum: [
+                        'no_billing_customer',
+                        'ambiguous_billing_customer',
+                      ],
+                      nullable: true,
+                      type: 'string',
+                    },
+                  },
+                  required: [
+                    'invoices',
+                    'unavailable_reason',
+                    'pagination',
+                    'ok',
+                  ],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [{ console_session_without_workspace: [] }],
+        summary: '/seam/console/v1/billing_invoices/list',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'console', 'v1', 'billing_invoices'],
+        'x-fern-sdk-method-name': 'list',
+        'x-fern-sdk-return-value': 'invoices',
+        'x-response-key': 'invoices',
+        'x-title': 'List Billing Invoices',
+        'x-undocumented': 'Internal endpoint for Console',
+      },
+    },
     '/seam/console/v1/billing_portal_sessions/create': {
       post: {
         description:

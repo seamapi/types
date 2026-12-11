@@ -138697,6 +138697,72 @@ export type Routes = {
     }
     maxDuration: undefined
   }
+  '/seam/console/v1/billing_contacts/get': {
+    route: '/seam/console/v1/billing_contacts/get'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      organization_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      billing_contacts: {
+        unavailable_reason:
+          | (
+              | 'no_billing_customer'
+              | 'ambiguous_billing_customer'
+              | 'stripe_unavailable'
+            )
+          | null
+        invoice_recipient: {
+          email: string
+          organization_role: ('admin' | 'member') | null
+        } | null
+      }
+    }
+    maxDuration: undefined
+  }
+  '/seam/console/v1/billing_invoices/list': {
+    route: '/seam/console/v1/billing_invoices/list'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      organization_id: string
+      limit?: number
+      page_cursor?: (string | null) | undefined
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      invoices: {
+        invoice_id: string
+        invoice_number: string | null
+        status: 'open' | 'paid' | 'uncollectible' | 'void'
+        is_past_due: boolean
+        currency: string
+        total_cents: number
+        amount_remaining_cents: number
+        issued_at: string
+        due_at: string | null
+        paid_at: string | null
+        hosted_invoice_url: string | null
+        invoice_pdf_url: string | null
+      }[]
+      unavailable_reason:
+        ('no_billing_customer' | 'ambiguous_billing_customer') | null
+      /** Information about the current page of results. */
+      pagination: {
+        /** Opaque value that can be used to select the next page of results via the `page_cursor` parameter. */
+        next_page_cursor: string | null
+        /** Indicates whether there is another page of results after this one. */
+        has_next_page: boolean
+        /** URL to get the next page of results. */
+        next_page_url: string | null
+      }
+    }
+    maxDuration: undefined
+  }
   '/seam/console/v1/billing_portal_sessions/create': {
     route: '/seam/console/v1/billing_portal_sessions/create'
     method: 'POST'
