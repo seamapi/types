@@ -64637,6 +64637,7 @@ export type Routes = {
               | 'el-GR'
               | 'pl-PL'
               | 'ru-RU'
+              | 'he-IL'
             )
           | null
       }
