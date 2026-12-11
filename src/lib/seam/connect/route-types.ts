@@ -134981,8 +134981,10 @@ export type Routes = {
     method: 'POST'
     queryParams: {}
     jsonBody: {
-      /** ID of the device for the pool or spa water whose temperature control you want to turn off. */
+      /** ID of the device for the pool or spa water that you want to turn off. */
       device_id: string
+      /** Pass `off` to turn off the temperature controller of the water. If you omit every equipment option, Seam turns off all equipment that it controls for the water. */
+      temperature_controller_mode?: 'off' | undefined
     }
     commonParams: {}
     formData: {}
