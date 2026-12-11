@@ -1832,12 +1832,10 @@ export const device_metadata = z
           ),
       })
       .partial()
-      .optional().describe(`
-      ---
-      undocumented: Unreleased.
-      ---
-      Metadata for a Jandy iAquaLink pool controller, pool, or spa.
-      `),
+      .optional()
+      .describe(
+        `Metadata for a Jandy iAquaLink pool controller, pool, or spa.`,
+      ),
     pentair_intellicenter_metadata: z
       .object({
         installation_id: z
@@ -1864,12 +1862,10 @@ export const device_metadata = z
           ),
       })
       .partial()
-      .optional().describe(`
-      ---
-      undocumented: Unreleased.
-      ---
-      Metadata for a Pentair IntelliCenter pool controller, pool, or spa.
-      `),
+      .optional()
+      .describe(
+        `Metadata for a Pentair IntelliCenter pool controller, pool, or spa.`,
+      ),
   })
   .partial().describe(`
           ---
