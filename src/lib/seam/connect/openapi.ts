@@ -69011,6 +69011,16 @@ const openapi: OpenAPISpec = {
                             nullable: true,
                             type: 'string',
                           },
+                          service_period_ends_at: {
+                            format: 'date-time',
+                            nullable: true,
+                            type: 'string',
+                          },
+                          service_period_starts_at: {
+                            format: 'date-time',
+                            nullable: true,
+                            type: 'string',
+                          },
                           status: {
                             enum: ['open', 'paid', 'uncollectible', 'void'],
                             type: 'string',
@@ -69027,6 +69037,8 @@ const openapi: OpenAPISpec = {
                           'amount_remaining_cents',
                           'issued_at',
                           'due_at',
+                          'service_period_starts_at',
+                          'service_period_ends_at',
                           'paid_at',
                           'hosted_invoice_url',
                           'invoice_pdf_url',
@@ -69402,6 +69414,125 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-return-value': 'billing_recovery',
         'x-response-key': 'billing_recovery',
         'x-title': 'Get Billing Recovery',
+        'x-undocumented': 'Internal endpoint for Console',
+      },
+    },
+    '/seam/console/v1/billing_recovery/payments/confirm': {
+      post: {
+        description:
+          "Finishes paying overdue invoices after the Stripe Checkout returns: pays each overdue invoice in its collections case with the saved card, as long as Checkout quoted it for at least the amount now owed. Leaves the organization's default payment method unchanged. Safe to call more than once.",
+        operationId: 'seamConsoleV1BillingRecoveryPaymentsConfirmPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  checkout_session_id: { minLength: 1, type: 'string' },
+                  organization_id: { format: 'uuid', type: 'string' },
+                },
+                required: ['organization_id', 'checkout_session_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    failed_invoice_count: { format: 'float', type: 'number' },
+                    ok: { type: 'boolean' },
+                    paid_invoice_count: { format: 'float', type: 'number' },
+                    processing_invoice_count: {
+                      format: 'float',
+                      type: 'number',
+                    },
+                  },
+                  required: [
+                    'paid_invoice_count',
+                    'processing_invoice_count',
+                    'failed_invoice_count',
+                    'ok',
+                  ],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [{ console_session_without_workspace: [] }],
+        summary: '/seam/console/v1/billing_recovery/payments/confirm',
+        tags: [],
+        'x-fern-sdk-group-name': [
+          'seam',
+          'console',
+          'v1',
+          'billing_recovery',
+          'payments',
+        ],
+        'x-fern-sdk-method-name': 'confirm',
+        'x-response-key': null,
+        'x-title': 'Confirm Paying Overdue Invoices',
+        'x-undocumented': 'Internal endpoint for Console',
+      },
+    },
+    '/seam/console/v1/billing_recovery/payments/start': {
+      post: {
+        description:
+          "Starts a Stripe Checkout that saves a card for the organization. Once it is confirmed, every overdue invoice in the organization's collections case is paid with that card.",
+        operationId: 'seamConsoleV1BillingRecoveryPaymentsStartPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  cancel_url: { format: 'uri', type: 'string' },
+                  organization_id: { format: 'uuid', type: 'string' },
+                  success_url: { format: 'uri', type: 'string' },
+                },
+                required: ['organization_id', 'success_url', 'cancel_url'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    checkout_url: { format: 'uri', type: 'string' },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['checkout_url', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [{ console_session_without_workspace: [] }],
+        summary: '/seam/console/v1/billing_recovery/payments/start',
+        tags: [],
+        'x-fern-sdk-group-name': [
+          'seam',
+          'console',
+          'v1',
+          'billing_recovery',
+          'payments',
+        ],
+        'x-fern-sdk-method-name': 'start',
+        'x-response-key': null,
+        'x-title': 'Start Paying Overdue Invoices',
         'x-undocumented': 'Internal endpoint for Console',
       },
     },

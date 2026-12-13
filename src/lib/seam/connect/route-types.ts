@@ -138745,6 +138745,8 @@ export type Routes = {
         amount_remaining_cents: number
         issued_at: string
         due_at: string | null
+        service_period_starts_at: string | null
+        service_period_ends_at: string | null
         paid_at: string | null
         hosted_invoice_url: string | null
         invoice_pdf_url: string | null
@@ -138848,6 +138850,39 @@ export type Routes = {
           subscription_status: string | null
         }
       }
+    }
+    maxDuration: undefined
+  }
+  '/seam/console/v1/billing_recovery/payments/confirm': {
+    route: '/seam/console/v1/billing_recovery/payments/confirm'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      organization_id: string
+      checkout_session_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      paid_invoice_count: number
+      processing_invoice_count: number
+      failed_invoice_count: number
+    }
+    maxDuration: undefined
+  }
+  '/seam/console/v1/billing_recovery/payments/start': {
+    route: '/seam/console/v1/billing_recovery/payments/start'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      organization_id: string
+      success_url: string
+      cancel_url: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      checkout_url: string
     }
     maxDuration: undefined
   }
