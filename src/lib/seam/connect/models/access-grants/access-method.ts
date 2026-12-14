@@ -399,7 +399,9 @@ export const access_method = z.object({
     .string()
     .nullable()
     .optional()
-    .describe('The actual PIN code for code access methods.'),
+    .describe(
+      'The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN.',
+    ),
   warnings: z
     .array(access_method_warning)
     .describe(
@@ -432,11 +434,19 @@ export const access_method = z.object({
 
 export type AccessMethod = z.infer<typeof access_method>
 
-export const unmanaged_access_method = access_method.omit({
-  instant_key_url: true,
-  client_session_token: true,
-  customization_profile_id: true,
-}).describe(`
+export const unmanaged_access_method = access_method
+  .omit({
+    instant_key_url: true,
+    client_session_token: true,
+    customization_profile_id: true,
+  })
+  .extend({
+    code: z
+      .string()
+      .nullable()
+      .optional()
+      .describe('The actual PIN code for code access methods.'),
+  }).describe(`
   ---
   draft: Early access.
   route_path: /access_methods/unmanaged
