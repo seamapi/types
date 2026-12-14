@@ -32,6 +32,7 @@ export type {
   Media,
   NoiseThreshold,
   Pagination,
+  PoolSchedule,
   SeamEvent,
   SeamEventType,
   Space,

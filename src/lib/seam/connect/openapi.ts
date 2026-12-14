@@ -41660,7 +41660,6 @@ const openapi: OpenAPISpec = {
         ],
         type: 'object',
         'x-route-path': '/pools/schedules',
-        'x-undocumented': 'Unreleased.',
       },
       space: {
         description:
@@ -68614,7 +68613,6 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-return-value': 'pool_schedule',
         'x-response-key': 'pool_schedule',
         'x-title': 'Create a Pool Schedule',
-        'x-undocumented': 'Unreleased.',
       },
     },
     '/pools/schedules/delete': {
@@ -68662,7 +68660,6 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-method-name': 'delete',
         'x-response-key': null,
         'x-title': 'Delete a Pool Schedule',
-        'x-undocumented': 'Unreleased.',
       },
     },
     '/pools/schedules/get': {
@@ -68709,6 +68706,7 @@ const openapi: OpenAPISpec = {
           { pat_with_workspace: [] },
           { console_session_with_workspace: [] },
           { api_key: [] },
+          { support_read_only_token: [] },
         ],
         summary: '/pools/schedules/get',
         tags: [],
@@ -68717,7 +68715,6 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-return-value': 'pool_schedule',
         'x-response-key': 'pool_schedule',
         'x-title': 'Get a Pool Schedule',
-        'x-undocumented': 'Unreleased.',
       },
     },
     '/pools/schedules/list': {
@@ -68797,6 +68794,7 @@ const openapi: OpenAPISpec = {
           { pat_with_workspace: [] },
           { console_session_with_workspace: [] },
           { api_key: [] },
+          { support_read_only_token: [] },
         ],
         summary: '/pools/schedules/list',
         tags: [],
@@ -68805,7 +68803,6 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-return-value': 'pool_schedules',
         'x-response-key': 'pool_schedules',
         'x-title': 'List Pool Schedules',
-        'x-undocumented': 'Unreleased.',
       },
     },
     '/pools/schedules/update': {
@@ -68897,7 +68894,6 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-method-name': 'update',
         'x-response-key': null,
         'x-title': 'Update a Pool Schedule',
-        'x-undocumented': 'Unreleased.',
       },
     },
     '/pools/turn_off': {
