@@ -150626,6 +150626,16 @@ export type Routes = {
     }
     maxDuration: undefined
   }
+  '/seam/console/v1/workspace/feature_flags/enable_access_code_deadline_lifecycle': {
+    route: '/seam/console/v1/workspace/feature_flags/enable_access_code_deadline_lifecycle'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {}
+    commonParams: {}
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
   '/seam/console/v1/workspace/feature_flags/list': {
     route: '/seam/console/v1/workspace/feature_flags/list'
     method: 'GET' | 'POST'
