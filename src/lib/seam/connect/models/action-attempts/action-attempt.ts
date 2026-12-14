@@ -7,6 +7,10 @@ import { configure_auto_lock_action_attempt } from './configure-auto-lock.js'
 import { convert_access_code_to_managed_action_attempt } from './convert-access-code-to-managed.js'
 import { deprecated_action_attempts } from './deprecated.js'
 import { encode_credential_action_attempt } from './encode-credential.js'
+import {
+  get_camera_clip_action_attempt,
+  get_camera_image_action_attempt,
+} from './get-camera-media.js'
 import { lock_door_action_attempt } from './lock-door.js'
 import { pause_speaker_playback_action_attempt } from './pause-speaker-playback.js'
 import { play_speaker_audio_clip_action_attempt } from './play-speaker-audio-clip.js'
@@ -28,6 +32,8 @@ import { simulate_manual_lock_via_keypad_action_attempt } from './simulate-manua
 import { unlock_door_action_attempt } from './unlock-door.js'
 
 export const action_attempt = z.union([
+  ...get_camera_clip_action_attempt.options,
+  ...get_camera_image_action_attempt.options,
   ...lock_door_action_attempt.options,
   ...unlock_door_action_attempt.options,
   ...scan_credential_action_attempt.options,

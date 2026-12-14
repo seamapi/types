@@ -66,6 +66,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -4328,6 +4450,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -10509,6 +10753,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -14606,6 +14972,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -23536,6 +24024,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -26596,6 +27206,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -34249,6 +34981,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -41603,6 +42457,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -44761,6 +45737,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -47808,6 +48906,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -51762,6 +52982,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -57684,6 +59026,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -60716,6 +62180,8 @@ export type Routes = {
       /** Types of the action attempts that you want to list, such as `LOCK_DOOR` and `UNLOCK_DOOR`. */
       action_types?:
         | (
+            | 'GET_CAMERA_CLIP'
+            | 'GET_CAMERA_IMAGE'
             | 'LOCK_DOOR'
             | 'UNLOCK_DOOR'
             | 'SCAN_CREDENTIAL'
@@ -60758,6 +62224,128 @@ export type Routes = {
     formData: {}
     jsonResponse: {
       action_attempts: (
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -63836,6 +65424,6320 @@ export type Routes = {
         /** Date and time at which Seam Bridge was created. */
         created_at: string
       }[]
+    }
+    maxDuration: undefined
+  }
+  '/cameras/get_clip': {
+    route: '/cameras/get_clip'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      /** ID of the camera event whose clip you want to retrieve. */
+      event_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      /** Represents an action attempt that enables you to keep track of the progress of your action that affects a physical device or system.actions against a device. Action attempts are useful because the physical world is intrinsically asynchronous.
+    
+    When you request for a device to perform an action, the Seam API immediately returns an action attempt object. In the background, the Seam API performs the action.
+    
+    See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
+      action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of locking a door. */
+            action_type: 'LOCK_DOOR'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of locking a door. */
+            action_type: 'LOCK_DOOR'
+            /** Result of the action. */
+            result: {
+              /** Indicates whether the device confirmed that the lock action occurred. */
+              was_confirmed_by_device?: boolean | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of locking a door. */
+            action_type: 'LOCK_DOOR'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of unlocking a door. */
+            action_type: 'UNLOCK_DOOR'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of unlocking a door. */
+            action_type: 'UNLOCK_DOOR'
+            /** Result of the action. */
+            result: {
+              /** Indicates whether the device confirmed that the unlock action occurred. */
+              was_confirmed_by_device?: boolean | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of unlocking a door. */
+            action_type: 'UNLOCK_DOOR'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of scanning a credential. */
+            action_type: 'SCAN_CREDENTIAL'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of scanning a credential. */
+            action_type: 'SCAN_CREDENTIAL'
+            /** Result of scanning a card. If the attempt was successful, includes a snapshot of credential data read from the physical encoder, the corresponding data stored on Seam and the access system, and any associated warnings. */
+            result: {
+              /** Snapshot of credential data read from the physical encoder. */
+              acs_credential_on_encoder: {
+                /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                created_at: string | null
+                /** Indicates whether the credential has been issued (encoded onto a card). */
+                is_issued: boolean | null
+                /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) becomes usable. */
+                starts_at: string | null
+                /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) will stop being usable. */
+                ends_at: string | null
+                /** A number or string that physically identifies the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                card_number: string | null
+                /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                visionline_metadata?:
+                  | {
+                      /** Card ID for the Visionline card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      card_id?: (string | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is cancelled. */
+                      cancelled?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is discarded. */
+                      discarded?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is expired. */
+                      expired?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is overwritten. */
+                      overwritten?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is overridden. */
+                      overridden?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is pending auto-update. */
+                      pending_auto_update?: (boolean | undefined) | undefined
+                      /** Format of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      card_format?:
+                        (('TLCode' | 'rfid48') | undefined) | undefined
+                      /** Holder of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      card_holder?: (string | undefined) | undefined
+                      /** Number of issued cards associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      number_of_issued_cards?: (number | undefined) | undefined
+                      /** IDs of the guest [entrances](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details) for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      guest_acs_entrance_ids?:
+                        (string[] | undefined) | undefined
+                      /** IDs of the common [entrances](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details) for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      common_acs_entrance_ids?:
+                        (string[] | undefined) | undefined
+                    }
+                  | undefined
+              } | null
+              /** Corresponding credential data as stored on Seam and the access system. */
+              acs_credential_on_seam:
+                | (
+                    | {
+                        /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        acs_credential_id: string
+                        /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        acs_user_id?: string | undefined
+                        /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        user_identity_id?: string | undefined
+                        /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        connected_account_id: string
+                        /** ID of the credential pool to which the credential belongs. */
+                        acs_credential_pool_id?: string | undefined
+                        /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        acs_system_id: string
+                        /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        parent_acs_credential_id?: string | undefined
+                        /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                        display_name: string
+                        /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        code?: (string | undefined) | null
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+                        is_one_time_use?: boolean | undefined
+                        /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        card_number?: (string | undefined) | null
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+                        is_issued?: boolean | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+                        issued_at?: (string | undefined) | null
+                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                        access_method:
+                          'code' | 'card' | 'mobile_key' | 'cloud_key'
+                        /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+                        external_type?:
+                          | (
+                              | 'pti_card'
+                              | 'brivo_credential'
+                              | 'hid_credential'
+                              | 'visionline_card'
+                              | 'salto_ks_credential'
+                              | 'assa_abloy_vostio_key'
+                              | 'salto_space_key'
+                              | 'latch_access'
+                              | 'dormakaba_ambiance_credential'
+                              | 'hotek_card'
+                              | 'salto_ks_tag'
+                              | 'avigilon_alta_credential'
+                              | 'kisi_credential'
+                              | 'akiles_credential'
+                            )
+                          | undefined
+                        /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                        external_type_display_name?: string | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                        created_at: string
+                        /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        workspace_id: string
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+                        starts_at?: string | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+                        ends_at?: string | undefined
+                        /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        errors: {
+                          error_code: string
+                          message: string
+                          /** Date and time at which Seam created the error. */
+                          created_at: string
+                        }[]
+                        /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        warnings: (
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'waiting_to_be_issued'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_externally_modified'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_modified'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'being_deleted'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'unknown_issue_with_acs_credential'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'needs_to_be_reissued'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'requested_code_unavailable'
+                              /** The originally requested PIN code that could not be used. */
+                              original_code: string
+                              /** The PIN code that was assigned instead. */
+                              new_code: string
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_rounded_up'
+                            }
+                        )[]
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+                        is_multi_phone_sync_credential?: boolean | undefined
+                        /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+                        is_latest_desired_state_synced_with_provider?:
+                          (boolean | null) | undefined
+                        /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+                        latest_desired_state_synced_with_provider_at?:
+                          (string | null) | undefined
+                        /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        visionline_metadata?:
+                          | {
+                              /** Card function type in the Visionline access system. */
+                              card_function_type?:
+                                (('guest' | 'staff') | undefined) | undefined
+                              /** IDs of the credentials to which you want to join. */
+                              joiner_acs_credential_ids?:
+                                (string[] | undefined) | undefined
+                              /** Guest entrance IDs in the Visionline access system. */
+                              guest_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Common entrance IDs in the Visionline access system. */
+                              common_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Indicates whether the credential is valid. */
+                              is_valid?: (boolean | undefined) | undefined
+                              /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                              auto_join?: (boolean | undefined) | undefined
+                              /** ID of the card in the Visionline access system. */
+                              card_id?: (string | undefined) | undefined
+                              /** ID of the credential in the Visionline access system. */
+                              credential_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        assa_abloy_vostio_metadata?:
+                          | {
+                              /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                              auto_join?: (boolean | undefined) | undefined
+                              /** IDs of the guest entrances to override in the Vostio access system. */
+                              override_guest_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Key ID in the Vostio access system. */
+                              key_id?: (string | undefined) | undefined
+                              /** Key issuing request ID in the Vostio access system. */
+                              key_issuing_request_id?:
+                                (string | undefined) | undefined
+                              /** Names of the doors to which to grant access in the Vostio access system. */
+                              door_names?: (string[] | undefined) | undefined
+                              /** Endpoint ID in the Vostio access system. */
+                              endpoint_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        akiles_metadata?:
+                          | {
+                              /** ID of the Akiles member PIN. */
+                              member_pin_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Indicates whether Seam manages the credential. */
+                        is_managed: true
+                      }
+                    | {
+                        /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        acs_credential_id: string
+                        /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        acs_user_id?: string | undefined
+                        /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        user_identity_id?: string | undefined
+                        /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        connected_account_id: string
+                        /** ID of the credential pool to which the credential belongs. */
+                        acs_credential_pool_id?: string | undefined
+                        /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        acs_system_id: string
+                        /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        parent_acs_credential_id?: string | undefined
+                        /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                        display_name: string
+                        /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        code?: (string | undefined) | null
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+                        is_one_time_use?: boolean | undefined
+                        /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        card_number?: (string | undefined) | null
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+                        is_issued?: boolean | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+                        issued_at?: (string | undefined) | null
+                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                        access_method:
+                          'code' | 'card' | 'mobile_key' | 'cloud_key'
+                        /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+                        external_type?:
+                          | (
+                              | 'pti_card'
+                              | 'brivo_credential'
+                              | 'hid_credential'
+                              | 'visionline_card'
+                              | 'salto_ks_credential'
+                              | 'assa_abloy_vostio_key'
+                              | 'salto_space_key'
+                              | 'latch_access'
+                              | 'dormakaba_ambiance_credential'
+                              | 'hotek_card'
+                              | 'salto_ks_tag'
+                              | 'avigilon_alta_credential'
+                              | 'kisi_credential'
+                              | 'akiles_credential'
+                            )
+                          | undefined
+                        /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                        external_type_display_name?: string | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                        created_at: string
+                        /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        workspace_id: string
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+                        starts_at?: string | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+                        ends_at?: string | undefined
+                        /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        errors: {
+                          error_code: string
+                          message: string
+                          /** Date and time at which Seam created the error. */
+                          created_at: string
+                        }[]
+                        /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        warnings: (
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'waiting_to_be_issued'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_externally_modified'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_modified'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'being_deleted'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'unknown_issue_with_acs_credential'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'needs_to_be_reissued'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'requested_code_unavailable'
+                              /** The originally requested PIN code that could not be used. */
+                              original_code: string
+                              /** The PIN code that was assigned instead. */
+                              new_code: string
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_rounded_up'
+                            }
+                        )[]
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+                        is_multi_phone_sync_credential?: boolean | undefined
+                        /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+                        is_latest_desired_state_synced_with_provider?:
+                          (boolean | null) | undefined
+                        /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+                        latest_desired_state_synced_with_provider_at?:
+                          (string | null) | undefined
+                        /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        visionline_metadata?:
+                          | {
+                              /** Card function type in the Visionline access system. */
+                              card_function_type?:
+                                (('guest' | 'staff') | undefined) | undefined
+                              /** IDs of the credentials to which you want to join. */
+                              joiner_acs_credential_ids?:
+                                (string[] | undefined) | undefined
+                              /** Guest entrance IDs in the Visionline access system. */
+                              guest_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Common entrance IDs in the Visionline access system. */
+                              common_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Indicates whether the credential is valid. */
+                              is_valid?: (boolean | undefined) | undefined
+                              /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                              auto_join?: (boolean | undefined) | undefined
+                              /** ID of the card in the Visionline access system. */
+                              card_id?: (string | undefined) | undefined
+                              /** ID of the credential in the Visionline access system. */
+                              credential_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        assa_abloy_vostio_metadata?:
+                          | {
+                              /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                              auto_join?: (boolean | undefined) | undefined
+                              /** IDs of the guest entrances to override in the Vostio access system. */
+                              override_guest_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Key ID in the Vostio access system. */
+                              key_id?: (string | undefined) | undefined
+                              /** Key issuing request ID in the Vostio access system. */
+                              key_issuing_request_id?:
+                                (string | undefined) | undefined
+                              /** Names of the doors to which to grant access in the Vostio access system. */
+                              door_names?: (string[] | undefined) | undefined
+                              /** Endpoint ID in the Vostio access system. */
+                              endpoint_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        akiles_metadata?:
+                          | {
+                              /** ID of the Akiles member PIN. */
+                              member_pin_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        is_managed: false
+                      }
+                  )
+                | null
+              /** IDs of the [Access Grants](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) whose access methods use the credential on the scanned card. Use these to find the reservation or person the card belongs to. Empty when the card does not match a credential on Seam or the credential is not part of an Access Grant. A single card can belong to more than one Access Grant. */
+              access_grant_ids?: string[] | undefined
+              /** IDs of the access methods that use the credential on the scanned card. Empty when the card does not match a credential on Seam or the credential is not used by an access method. */
+              access_method_ids?: string[] | undefined
+              /** Warnings related to scanning the credential, such as mismatches between the credential data currently encoded on the card and the corresponding data stored on Seam and the access system. */
+              warnings: {
+                /** Indicates a warning related to scanning a credential. */
+                warning_code:
+                  | 'acs_credential_on_encoder_out_of_sync'
+                  | 'acs_credential_on_seam_not_found'
+                /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                warning_message: string
+              }[]
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of scanning a credential. */
+            action_type: 'SCAN_CREDENTIAL'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that there is no credential on the encoder. */
+                  type: 'no_credential_on_encoder'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the encoder is not online. */
+                  type: 'encoder_not_online'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that communication with the encoder timed out. */
+                  type: 'encoder_communication_timeout'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the Seam Bridge is disconnected or cannot reach the access control system. */
+                  type: 'bridge_disconnected'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of encoding credential data from the physical encoder onto a card. */
+            action_type: 'ENCODE_CREDENTIAL'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of encoding credential data from the physical encoder onto a card. */
+            action_type: 'ENCODE_CREDENTIAL'
+            /** Result of an encoding attempt. If the attempt was successful, includes the credential data that was encoded onto the card. */
+            result:
+              | {
+                  /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  acs_credential_id: string
+                  /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  acs_user_id?: string | undefined
+                  /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  user_identity_id?: string | undefined
+                  /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  connected_account_id: string
+                  /** ID of the credential pool to which the credential belongs. */
+                  acs_credential_pool_id?: string | undefined
+                  /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  acs_system_id: string
+                  /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  parent_acs_credential_id?: string | undefined
+                  /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                  display_name: string
+                  /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  code?: (string | undefined) | null
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+                  is_one_time_use?: boolean | undefined
+                  /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  card_number?: (string | undefined) | null
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+                  is_issued?: boolean | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+                  issued_at?: (string | undefined) | null
+                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+                  /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+                  external_type?:
+                    | (
+                        | 'pti_card'
+                        | 'brivo_credential'
+                        | 'hid_credential'
+                        | 'visionline_card'
+                        | 'salto_ks_credential'
+                        | 'assa_abloy_vostio_key'
+                        | 'salto_space_key'
+                        | 'latch_access'
+                        | 'dormakaba_ambiance_credential'
+                        | 'hotek_card'
+                        | 'salto_ks_tag'
+                        | 'avigilon_alta_credential'
+                        | 'kisi_credential'
+                        | 'akiles_credential'
+                      )
+                    | undefined
+                  /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                  external_type_display_name?: string | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                  created_at: string
+                  /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  workspace_id: string
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+                  starts_at?: string | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+                  ends_at?: string | undefined
+                  /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  errors: {
+                    error_code: string
+                    message: string
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                  }[]
+                  /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  warnings: (
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'waiting_to_be_issued'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_externally_modified'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_modified'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'being_deleted'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'unknown_issue_with_acs_credential'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'needs_to_be_reissued'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'requested_code_unavailable'
+                        /** The originally requested PIN code that could not be used. */
+                        original_code: string
+                        /** The PIN code that was assigned instead. */
+                        new_code: string
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_rounded_up'
+                      }
+                  )[]
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+                  is_multi_phone_sync_credential?: boolean | undefined
+                  /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+                  is_latest_desired_state_synced_with_provider?:
+                    (boolean | null) | undefined
+                  /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+                  latest_desired_state_synced_with_provider_at?:
+                    (string | null) | undefined
+                  /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  visionline_metadata?:
+                    | {
+                        /** Card function type in the Visionline access system. */
+                        card_function_type?:
+                          (('guest' | 'staff') | undefined) | undefined
+                        /** IDs of the credentials to which you want to join. */
+                        joiner_acs_credential_ids?:
+                          (string[] | undefined) | undefined
+                        /** Guest entrance IDs in the Visionline access system. */
+                        guest_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Common entrance IDs in the Visionline access system. */
+                        common_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Indicates whether the credential is valid. */
+                        is_valid?: (boolean | undefined) | undefined
+                        /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                        auto_join?: (boolean | undefined) | undefined
+                        /** ID of the card in the Visionline access system. */
+                        card_id?: (string | undefined) | undefined
+                        /** ID of the credential in the Visionline access system. */
+                        credential_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  assa_abloy_vostio_metadata?:
+                    | {
+                        /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                        auto_join?: (boolean | undefined) | undefined
+                        /** IDs of the guest entrances to override in the Vostio access system. */
+                        override_guest_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Key ID in the Vostio access system. */
+                        key_id?: (string | undefined) | undefined
+                        /** Key issuing request ID in the Vostio access system. */
+                        key_issuing_request_id?:
+                          (string | undefined) | undefined
+                        /** Names of the doors to which to grant access in the Vostio access system. */
+                        door_names?: (string[] | undefined) | undefined
+                        /** Endpoint ID in the Vostio access system. */
+                        endpoint_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  akiles_metadata?:
+                    | {
+                        /** ID of the Akiles member PIN. */
+                        member_pin_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Indicates whether Seam manages the credential. */
+                  is_managed: true
+                }
+              | {
+                  /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  acs_credential_id: string
+                  /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  acs_user_id?: string | undefined
+                  /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  user_identity_id?: string | undefined
+                  /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  connected_account_id: string
+                  /** ID of the credential pool to which the credential belongs. */
+                  acs_credential_pool_id?: string | undefined
+                  /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  acs_system_id: string
+                  /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  parent_acs_credential_id?: string | undefined
+                  /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                  display_name: string
+                  /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  code?: (string | undefined) | null
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+                  is_one_time_use?: boolean | undefined
+                  /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  card_number?: (string | undefined) | null
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+                  is_issued?: boolean | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+                  issued_at?: (string | undefined) | null
+                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+                  /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+                  external_type?:
+                    | (
+                        | 'pti_card'
+                        | 'brivo_credential'
+                        | 'hid_credential'
+                        | 'visionline_card'
+                        | 'salto_ks_credential'
+                        | 'assa_abloy_vostio_key'
+                        | 'salto_space_key'
+                        | 'latch_access'
+                        | 'dormakaba_ambiance_credential'
+                        | 'hotek_card'
+                        | 'salto_ks_tag'
+                        | 'avigilon_alta_credential'
+                        | 'kisi_credential'
+                        | 'akiles_credential'
+                      )
+                    | undefined
+                  /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                  external_type_display_name?: string | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                  created_at: string
+                  /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  workspace_id: string
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+                  starts_at?: string | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+                  ends_at?: string | undefined
+                  /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  errors: {
+                    error_code: string
+                    message: string
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                  }[]
+                  /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  warnings: (
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'waiting_to_be_issued'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_externally_modified'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_modified'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'being_deleted'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'unknown_issue_with_acs_credential'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'needs_to_be_reissued'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'requested_code_unavailable'
+                        /** The originally requested PIN code that could not be used. */
+                        original_code: string
+                        /** The PIN code that was assigned instead. */
+                        new_code: string
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_rounded_up'
+                      }
+                  )[]
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+                  is_multi_phone_sync_credential?: boolean | undefined
+                  /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+                  is_latest_desired_state_synced_with_provider?:
+                    (boolean | null) | undefined
+                  /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+                  latest_desired_state_synced_with_provider_at?:
+                    (string | null) | undefined
+                  /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  visionline_metadata?:
+                    | {
+                        /** Card function type in the Visionline access system. */
+                        card_function_type?:
+                          (('guest' | 'staff') | undefined) | undefined
+                        /** IDs of the credentials to which you want to join. */
+                        joiner_acs_credential_ids?:
+                          (string[] | undefined) | undefined
+                        /** Guest entrance IDs in the Visionline access system. */
+                        guest_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Common entrance IDs in the Visionline access system. */
+                        common_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Indicates whether the credential is valid. */
+                        is_valid?: (boolean | undefined) | undefined
+                        /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                        auto_join?: (boolean | undefined) | undefined
+                        /** ID of the card in the Visionline access system. */
+                        card_id?: (string | undefined) | undefined
+                        /** ID of the credential in the Visionline access system. */
+                        credential_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  assa_abloy_vostio_metadata?:
+                    | {
+                        /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                        auto_join?: (boolean | undefined) | undefined
+                        /** IDs of the guest entrances to override in the Vostio access system. */
+                        override_guest_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Key ID in the Vostio access system. */
+                        key_id?: (string | undefined) | undefined
+                        /** Key issuing request ID in the Vostio access system. */
+                        key_issuing_request_id?:
+                          (string | undefined) | undefined
+                        /** Names of the doors to which to grant access in the Vostio access system. */
+                        door_names?: (string[] | undefined) | undefined
+                        /** Endpoint ID in the Vostio access system. */
+                        endpoint_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  akiles_metadata?:
+                    | {
+                        /** ID of the Akiles member PIN. */
+                        member_pin_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  is_managed: false
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of encoding credential data from the physical encoder onto a card. */
+            action_type: 'ENCODE_CREDENTIAL'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that there is no credential on the encoder. */
+                  type: 'no_credential_on_encoder'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate an incompatible card format. */
+                  type: 'incompatible_card_format'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the affected credential cannot be reissued. */
+                  type: 'credential_cannot_be_reissued'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the encoder is not online. */
+                  type: 'encoder_not_online'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that communication with the encoder timed out. */
+                  type: 'encoder_communication_timeout'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the Seam Bridge is disconnected or cannot reach the access control system. */
+                  type: 'bridge_disconnected'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that encoding was interrupted, for example, if the card was removed from the encoder before writing was complete. */
+                  type: 'encoding_interrupted'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the credential was deleted and can no longer be encoded. */
+                  type: 'credential_deleted'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of scanning a physical card and assigning the credential to an ACS user. */
+            action_type: 'SCAN_TO_ASSIGN_CREDENTIAL'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of scanning a physical card and assigning the credential to an ACS user. */
+            action_type: 'SCAN_TO_ASSIGN_CREDENTIAL'
+            /** Result of a scan to assign attempt. If the attempt was successful, includes the credential data that was scanned and assigned. */
+            result: {
+              /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              acs_credential_id: string
+              /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+              acs_user_id?: string | undefined
+              /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+              user_identity_id?: string | undefined
+              /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+              connected_account_id: string
+              /** ID of the credential pool to which the credential belongs. */
+              acs_credential_pool_id?: string | undefined
+              /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              acs_system_id: string
+              /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              parent_acs_credential_id?: string | undefined
+              /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+              display_name: string
+              /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              code?: (string | undefined) | null
+              /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+              is_one_time_use?: boolean | undefined
+              /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              card_number?: (string | undefined) | null
+              /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+              is_issued?: boolean | undefined
+              /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+              issued_at?: (string | undefined) | null
+              /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+              access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+              /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+              external_type?:
+                | (
+                    | 'pti_card'
+                    | 'brivo_credential'
+                    | 'hid_credential'
+                    | 'visionline_card'
+                    | 'salto_ks_credential'
+                    | 'assa_abloy_vostio_key'
+                    | 'salto_space_key'
+                    | 'latch_access'
+                    | 'dormakaba_ambiance_credential'
+                    | 'hotek_card'
+                    | 'salto_ks_tag'
+                    | 'avigilon_alta_credential'
+                    | 'kisi_credential'
+                    | 'akiles_credential'
+                  )
+                | undefined
+              /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+              external_type_display_name?: string | undefined
+              /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+              created_at: string
+              /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              workspace_id: string
+              /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+              starts_at?: string | undefined
+              /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+              ends_at?: string | undefined
+              /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              errors: {
+                error_code: string
+                message: string
+                /** Date and time at which Seam created the error. */
+                created_at: string
+              }[]
+              /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              warnings: (
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'waiting_to_be_issued'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'schedule_externally_modified'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'schedule_modified'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'being_deleted'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'unknown_issue_with_acs_credential'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'needs_to_be_reissued'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'requested_code_unavailable'
+                    /** The originally requested PIN code that could not be used. */
+                    original_code: string
+                    /** The PIN code that was assigned instead. */
+                    new_code: string
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'schedule_rounded_up'
+                  }
+              )[]
+              /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+              is_multi_phone_sync_credential?: boolean | undefined
+              /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+              is_latest_desired_state_synced_with_provider?:
+                (boolean | null) | undefined
+              /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+              latest_desired_state_synced_with_provider_at?:
+                (string | null) | undefined
+              /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              visionline_metadata?:
+                | {
+                    /** Card function type in the Visionline access system. */
+                    card_function_type?:
+                      (('guest' | 'staff') | undefined) | undefined
+                    /** IDs of the credentials to which you want to join. */
+                    joiner_acs_credential_ids?:
+                      (string[] | undefined) | undefined
+                    /** Guest entrance IDs in the Visionline access system. */
+                    guest_acs_entrance_ids?: (string[] | undefined) | undefined
+                    /** Common entrance IDs in the Visionline access system. */
+                    common_acs_entrance_ids?: (string[] | undefined) | undefined
+                    /** Indicates whether the credential is valid. */
+                    is_valid?: (boolean | undefined) | undefined
+                    /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                    auto_join?: (boolean | undefined) | undefined
+                    /** ID of the card in the Visionline access system. */
+                    card_id?: (string | undefined) | undefined
+                    /** ID of the credential in the Visionline access system. */
+                    credential_id?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              assa_abloy_vostio_metadata?:
+                | {
+                    /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                    auto_join?: (boolean | undefined) | undefined
+                    /** IDs of the guest entrances to override in the Vostio access system. */
+                    override_guest_acs_entrance_ids?:
+                      (string[] | undefined) | undefined
+                    /** Key ID in the Vostio access system. */
+                    key_id?: (string | undefined) | undefined
+                    /** Key issuing request ID in the Vostio access system. */
+                    key_issuing_request_id?: (string | undefined) | undefined
+                    /** Names of the doors to which to grant access in the Vostio access system. */
+                    door_names?: (string[] | undefined) | undefined
+                    /** Endpoint ID in the Vostio access system. */
+                    endpoint_id?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              akiles_metadata?:
+                | {
+                    /** ID of the Akiles member PIN. */
+                    member_pin_id?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Indicates whether Seam manages the credential. */
+              is_managed: true
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of scanning a physical card and assigning the credential to an ACS user. */
+            action_type: 'SCAN_TO_ASSIGN_CREDENTIAL'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that there is no credential on the encoder. */
+                  type: 'no_credential_on_encoder'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of assigning a pre-registered card credential to an access method. */
+            action_type: 'ASSIGN_CREDENTIAL'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of assigning a pre-registered card credential to an access method. */
+            action_type: 'ASSIGN_CREDENTIAL'
+            /** Result of assigning a credential. If successful, includes the updated access method with the assigned credential. */
+            result: {
+              /** ID of the Seam workspace associated with the access method. */
+              workspace_id: string
+              /** ID of the access method. */
+              access_method_id: string
+              /** Display name of the access method. */
+              display_name: string
+              /** Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+              mode: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+              /** Date and time at which the access method was created. */
+              created_at: string
+              /** Date and time at which the access method was issued. */
+              issued_at: string | null
+              /** Indicates whether the access method has been issued. */
+              is_issued: boolean
+              /** Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example `Ready for encoding`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `is_issued`, `errors`, and `pending_mutations`. */
+              display_status: string
+              /** URL of the Instant Key for mobile key access methods. */
+              instant_key_url?: string | undefined
+              /** Token of the client session associated with the access method. */
+              client_session_token?: string | undefined
+              /** Indicates whether encoding with an card encoder is required to issue or reissue the plastic card associated with the access method. */
+              is_encoding_required?: boolean | undefined
+              /** Indicates whether the access method is ready to be encoded. This is true when the card has not yet been issued and the access system has received all the access the card needs. While it is false, `pending_mutations` contains `waiting_for_access_on_acs_system`. */
+              is_ready_for_encoding?: boolean | undefined
+              /** Indicates whether an existing card credential must be assigned to this access method before it can be issued. Only applies to card-mode access methods on systems that support credential assignment. */
+              is_assignment_required?: boolean | undefined
+              /** Indicates whether the access method is ready for card assignment. This is true when the access method is in card mode, has not yet been issued, and the system supports credential assignment. */
+              is_ready_for_assignment?: boolean | undefined
+              /** The actual PIN code for code access methods. */
+              code?: (string | null) | undefined
+              /** Warnings associated with the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). */
+              warnings: (
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'being_deleted'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'updating_access_times'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'pulled_backup_access_code'
+                    /** ID of the original access method from which this backup access method was split, if applicable. */
+                    original_access_method_id?: string | undefined
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'delay_in_issuing'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'user_identity_missing_email_address'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'user_identity_missing_phone_number'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'requested_code_unavailable'
+                    /** The originally requested PIN code that could not be used. */
+                    original_code: string
+                    /** The PIN code that was assigned instead. */
+                    new_code: string
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'schedule_rounded_up'
+                  }
+              )[]
+              /** Errors associated with the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). */
+              errors: (
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_issue'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
+              )[]
+              /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
+              pending_mutations: (
+                | {
+                    /** Date and time at which the mutation was created. */
+                    created_at: string
+                    /** Detailed description of the mutation. */
+                    message: string
+                    /** Mutation code to indicate that Seam is in the process of provisioning access for this access method on new devices. */
+                    mutation_code: 'provisioning_access'
+                    /** Previous device configuration. */
+                    from: {
+                      /** Previous device IDs where access was provisioned. */
+                      device_ids: string[]
+                    }
+                    /** New device configuration. */
+                    to: {
+                      /** New device IDs where access is being provisioned. */
+                      device_ids: string[]
+                    }
+                  }
+                | {
+                    /** Date and time at which the mutation was created. */
+                    created_at: string
+                    /** Detailed description of the mutation. */
+                    message: string
+                    /** Mutation code to indicate that Seam is in the process of revoking access for this access method from devices. */
+                    mutation_code: 'revoking_access'
+                    /** Previous device configuration. */
+                    from: {
+                      /** Previous device IDs where access existed. */
+                      device_ids: string[]
+                    }
+                    /** New device configuration. */
+                    to: {
+                      /** New device IDs where access should remain. */
+                      device_ids: string[]
+                    }
+                  }
+                | {
+                    /** Date and time at which the mutation was created. */
+                    created_at: string
+                    /** Detailed description of the mutation. */
+                    message: string
+                    /** Mutation code to indicate that Seam is in the process of updating the access times for this access method. */
+                    mutation_code: 'updating_access_times'
+                    /** Previous access time configuration. */
+                    from: {
+                      /** Previous start time for access. */
+                      starts_at: string | null
+                      /** Previous end time for access. */
+                      ends_at: string | null
+                    }
+                    /** New access time configuration. */
+                    to: {
+                      /** New start time for access. */
+                      starts_at: string | null
+                      /** New end time for access. */
+                      ends_at: string | null
+                    }
+                  }
+                | {
+                    /** Date and time at which the mutation was created. */
+                    created_at: string
+                    /** Detailed description of the mutation. */
+                    message: string
+                    /** Mutation code to indicate that the access system has not yet received all the access this card needs, so the card is not ready to be encoded. */
+                    mutation_code: 'waiting_for_access_on_acs_system'
+                  }
+              )[]
+              /** ID of the customization profile associated with the access method. */
+              customization_profile_id?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of assigning a pre-registered card credential to an access method. */
+            action_type: 'ASSIGN_CREDENTIAL'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that no matching credential was found. */
+                  type: 'credential_not_found'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of resetting a sandbox workspace. */
+            action_type: 'RESET_SANDBOX_WORKSPACE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of resetting a sandbox workspace. */
+            action_type: 'RESET_SANDBOX_WORKSPACE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of resetting a sandbox workspace. */
+            action_type: 'RESET_SANDBOX_WORKSPACE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the fan mode on a thermostat. */
+            action_type: 'SET_FAN_MODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the fan mode on a thermostat. */
+            action_type: 'SET_FAN_MODE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of setting the fan mode on a thermostat. */
+            action_type: 'SET_FAN_MODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the HVAC mode on a thermostat. */
+            action_type: 'SET_HVAC_MODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the HVAC mode on a thermostat. */
+            action_type: 'SET_HVAC_MODE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of setting the HVAC mode on a thermostat. */
+            action_type: 'SET_HVAC_MODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of a climate preset activation. */
+            action_type: 'ACTIVATE_CLIMATE_PRESET'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of a climate preset activation. */
+            action_type: 'ACTIVATE_CLIMATE_PRESET'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of a climate preset activation. */
+            action_type: 'ACTIVATE_CLIMATE_PRESET'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of returning a thermostat to its weekly program. */
+            action_type: 'ACTIVATE_WEEKLY_PROGRAM'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of returning a thermostat to its weekly program. */
+            action_type: 'ACTIVATE_WEEKLY_PROGRAM'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of returning a thermostat to its weekly program. */
+            action_type: 'ACTIVATE_WEEKLY_PROGRAM'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of simulating a keypad code entry. */
+            action_type: 'SIMULATE_KEYPAD_CODE_ENTRY'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of simulating a keypad code entry. */
+            action_type: 'SIMULATE_KEYPAD_CODE_ENTRY'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of simulating a keypad code entry. */
+            action_type: 'SIMULATE_KEYPAD_CODE_ENTRY'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of simulating a manual lock action using a keypad. */
+            action_type: 'SIMULATE_MANUAL_LOCK_VIA_KEYPAD'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of simulating a manual lock action using a keypad. */
+            action_type: 'SIMULATE_MANUAL_LOCK_VIA_KEYPAD'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of simulating a manual lock action using a keypad. */
+            action_type: 'SIMULATE_MANUAL_LOCK_VIA_KEYPAD'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of pushing thermostat programs. */
+            action_type: 'PUSH_THERMOSTAT_PROGRAMS'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of pushing thermostat programs. */
+            action_type: 'PUSH_THERMOSTAT_PROGRAMS'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of pushing thermostat programs. */
+            action_type: 'PUSH_THERMOSTAT_PROGRAMS'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of replacing a thermostat's weekly program. */
+            action_type: 'REPLACE_THERMOSTAT_WEEKLY_PROGRAM'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of replacing a thermostat's weekly program. */
+            action_type: 'REPLACE_THERMOSTAT_WEEKLY_PROGRAM'
+            /** Result of the action. */
+            result: {
+              /**
+                  The weekly program the thermostat reported after replacing it, the same as `device.properties.weekly_program`. `null` when the thermostat runs no program. If the thermostat didn't show the new week in time, this is the week it last reported, and the device has a `weekly_program_not_confirmed` warning until it does. Left out when Seam has never read the thermostat's week.
+                 */
+              weekly_program?:
+                | (
+                    | (
+                        | {
+                            weekly_program_mode: 'same_every_day'
+                            /** Periods for every day of the week. */
+                            daily_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                          }
+                        | {
+                            weekly_program_mode: 'weekday_weekend'
+                            /** Periods for Monday through Friday. */
+                            weekday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Saturday and Sunday. */
+                            weekend_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                          }
+                        | {
+                            weekly_program_mode: 'per_day'
+                            /** Periods for Monday. */
+                            monday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Tuesday. */
+                            tuesday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Wednesday. */
+                            wednesday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Thursday. */
+                            thursday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Friday. */
+                            friday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Saturday. */
+                            saturday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Sunday. */
+                            sunday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                          }
+                      )
+                    | null
+                  )
+                | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of replacing a thermostat's weekly program. */
+            action_type: 'REPLACE_THERMOSTAT_WEEKLY_PROGRAM'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of configuring the auto-lock on a lock. */
+            action_type: 'CONFIGURE_AUTO_LOCK'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of configuring the auto-lock on a lock. */
+            action_type: 'CONFIGURE_AUTO_LOCK'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of configuring the auto-lock on a lock. */
+            action_type: 'CONFIGURE_AUTO_LOCK'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of converting an unmanaged access code to a managed access code. */
+            action_type: 'CONVERT_ACCESS_CODE_TO_MANAGED'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of converting an unmanaged access code to a managed access code. */
+            action_type: 'CONVERT_ACCESS_CODE_TO_MANAGED'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of converting an unmanaged access code to a managed access code. */
+            action_type: 'CONVERT_ACCESS_CODE_TO_MANAGED'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the volume on a speaker. */
+            action_type: 'SET_SPEAKER_VOLUME'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the volume on a speaker. */
+            action_type: 'SET_SPEAKER_VOLUME'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of setting the volume on a speaker. */
+            action_type: 'SET_SPEAKER_VOLUME'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of muting or unmuting a speaker. */
+            action_type: 'SET_SPEAKER_MUTE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of muting or unmuting a speaker. */
+            action_type: 'SET_SPEAKER_MUTE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of muting or unmuting a speaker. */
+            action_type: 'SET_SPEAKER_MUTE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of pausing playback on a speaker. */
+            action_type: 'PAUSE_SPEAKER_PLAYBACK'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of pausing playback on a speaker. */
+            action_type: 'PAUSE_SPEAKER_PLAYBACK'
+            /** Result of the action. */
+            result: {
+              /** IDs of the speakers whose playback was paused, including speakers grouped with the requested speaker. */
+              affected_device_ids: string[]
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of pausing playback on a speaker. */
+            action_type: 'PAUSE_SPEAKER_PLAYBACK'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of resuming playback on a speaker. */
+            action_type: 'RESUME_SPEAKER_PLAYBACK'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of resuming playback on a speaker. */
+            action_type: 'RESUME_SPEAKER_PLAYBACK'
+            /** Result of the action. */
+            result: {
+              /** IDs of the speakers whose playback was resumed, including speakers grouped with the requested speaker. */
+              affected_device_ids: string[]
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of resuming playback on a speaker. */
+            action_type: 'RESUME_SPEAKER_PLAYBACK'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of playing a chime on a speaker. */
+            action_type: 'PLAY_SPEAKER_CHIME'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of playing a chime on a speaker. */
+            action_type: 'PLAY_SPEAKER_CHIME'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of playing a chime on a speaker. */
+            action_type: 'PLAY_SPEAKER_CHIME'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of playing a favorite on a speaker. */
+            action_type: 'PLAY_SPEAKER_FAVORITE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of playing a favorite on a speaker. */
+            action_type: 'PLAY_SPEAKER_FAVORITE'
+            /** Result of the action. */
+            result: {
+              /** IDs of the speakers now playing the favorite, including speakers grouped with the requested speaker. */
+              affected_device_ids: string[]
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of playing a favorite on a speaker. */
+            action_type: 'PLAY_SPEAKER_FAVORITE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of playing an audio clip on a speaker. */
+            action_type: 'PLAY_SPEAKER_AUDIO_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of playing an audio clip on a speaker. */
+            action_type: 'PLAY_SPEAKER_AUDIO_CLIP'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of playing an audio clip on a speaker. */
+            action_type: 'PLAY_SPEAKER_AUDIO_CLIP'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back. */
+            action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back. */
+            action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back. */
+            action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Syncing access codes is pending. */
+            action_type: 'SYNC_ACCESS_CODES'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Syncing access codes succeeded. */
+            action_type: 'SYNC_ACCESS_CODES'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Syncing access codes failed. */
+            action_type: 'SYNC_ACCESS_CODES'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Creating an access code is pending. */
+            action_type: 'CREATE_ACCESS_CODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Creating an access code succeeded. */
+            action_type: 'CREATE_ACCESS_CODE'
+            /** Result of the action. */
+            result: {
+              /** Created access code. */
+              access_code: {
+                [x: string]: any
+              }
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Creating an access code failed. */
+            action_type: 'CREATE_ACCESS_CODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Deleting an access code is pending. */
+            action_type: 'DELETE_ACCESS_CODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Deleting an access code succeeded. */
+            action_type: 'DELETE_ACCESS_CODE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Deleting an access code failed. */
+            action_type: 'DELETE_ACCESS_CODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Updating an access code is pending. */
+            action_type: 'UPDATE_ACCESS_CODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Updating an access code succeeded. */
+            action_type: 'UPDATE_ACCESS_CODE'
+            /** Result of the action. */
+            result: {
+              /** Updated access code. */
+              access_code?:
+                | {
+                    [x: string]: any
+                  }
+                | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Updating an access code failed. */
+            action_type: 'UPDATE_ACCESS_CODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Creating a noise threshold is pending. */
+            action_type: 'CREATE_NOISE_THRESHOLD'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Creating a noise threshold succeeded. */
+            action_type: 'CREATE_NOISE_THRESHOLD'
+            /** Result of the action. */
+            result: {
+              /** Created noise threshold. */
+              noise_threshold: {
+                [x: string]: any
+              }
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Creating a noise threshold failed. */
+            action_type: 'CREATE_NOISE_THRESHOLD'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Deleting a noise threshold is pending. */
+            action_type: 'DELETE_NOISE_THRESHOLD'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Deleting a noise threshold succeeded. */
+            action_type: 'DELETE_NOISE_THRESHOLD'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Deleting a noise threshold failed. */
+            action_type: 'DELETE_NOISE_THRESHOLD'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Updating a noise threshold is pending. */
+            action_type: 'UPDATE_NOISE_THRESHOLD'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Updating a noise threshold succeeded. */
+            action_type: 'UPDATE_NOISE_THRESHOLD'
+            /** Result of the action. */
+            result: {
+              /** Updated noise threshold. */
+              noise_threshold: {
+                [x: string]: any
+              }
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Updating a noise threshold failed. */
+            action_type: 'UPDATE_NOISE_THRESHOLD'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+    }
+    maxDuration: undefined
+  }
+  '/cameras/get_image': {
+    route: '/cameras/get_image'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      /** ID of the camera event whose image you want to retrieve. */
+      event_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      /** Represents an action attempt that enables you to keep track of the progress of your action that affects a physical device or system.actions against a device. Action attempts are useful because the physical world is intrinsically asynchronous.
+    
+    When you request for a device to perform an action, the Seam API immediately returns an action attempt object. In the background, the Seam API performs the action.
+    
+    See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
+      action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of locking a door. */
+            action_type: 'LOCK_DOOR'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of locking a door. */
+            action_type: 'LOCK_DOOR'
+            /** Result of the action. */
+            result: {
+              /** Indicates whether the device confirmed that the lock action occurred. */
+              was_confirmed_by_device?: boolean | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of locking a door. */
+            action_type: 'LOCK_DOOR'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of unlocking a door. */
+            action_type: 'UNLOCK_DOOR'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of unlocking a door. */
+            action_type: 'UNLOCK_DOOR'
+            /** Result of the action. */
+            result: {
+              /** Indicates whether the device confirmed that the unlock action occurred. */
+              was_confirmed_by_device?: boolean | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of unlocking a door. */
+            action_type: 'UNLOCK_DOOR'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of scanning a credential. */
+            action_type: 'SCAN_CREDENTIAL'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of scanning a credential. */
+            action_type: 'SCAN_CREDENTIAL'
+            /** Result of scanning a card. If the attempt was successful, includes a snapshot of credential data read from the physical encoder, the corresponding data stored on Seam and the access system, and any associated warnings. */
+            result: {
+              /** Snapshot of credential data read from the physical encoder. */
+              acs_credential_on_encoder: {
+                /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                created_at: string | null
+                /** Indicates whether the credential has been issued (encoded onto a card). */
+                is_issued: boolean | null
+                /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) becomes usable. */
+                starts_at: string | null
+                /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) will stop being usable. */
+                ends_at: string | null
+                /** A number or string that physically identifies the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                card_number: string | null
+                /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                visionline_metadata?:
+                  | {
+                      /** Card ID for the Visionline card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      card_id?: (string | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is cancelled. */
+                      cancelled?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is discarded. */
+                      discarded?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is expired. */
+                      expired?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is overwritten. */
+                      overwritten?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is overridden. */
+                      overridden?: (boolean | undefined) | undefined
+                      /** Indicates whether the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is pending auto-update. */
+                      pending_auto_update?: (boolean | undefined) | undefined
+                      /** Format of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      card_format?:
+                        (('TLCode' | 'rfid48') | undefined) | undefined
+                      /** Holder of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      card_holder?: (string | undefined) | undefined
+                      /** Number of issued cards associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      number_of_issued_cards?: (number | undefined) | undefined
+                      /** IDs of the guest [entrances](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details) for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      guest_acs_entrance_ids?:
+                        (string[] | undefined) | undefined
+                      /** IDs of the common [entrances](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details) for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                      common_acs_entrance_ids?:
+                        (string[] | undefined) | undefined
+                    }
+                  | undefined
+              } | null
+              /** Corresponding credential data as stored on Seam and the access system. */
+              acs_credential_on_seam:
+                | (
+                    | {
+                        /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        acs_credential_id: string
+                        /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        acs_user_id?: string | undefined
+                        /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        user_identity_id?: string | undefined
+                        /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        connected_account_id: string
+                        /** ID of the credential pool to which the credential belongs. */
+                        acs_credential_pool_id?: string | undefined
+                        /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        acs_system_id: string
+                        /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        parent_acs_credential_id?: string | undefined
+                        /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                        display_name: string
+                        /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        code?: (string | undefined) | null
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+                        is_one_time_use?: boolean | undefined
+                        /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        card_number?: (string | undefined) | null
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+                        is_issued?: boolean | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+                        issued_at?: (string | undefined) | null
+                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                        access_method:
+                          'code' | 'card' | 'mobile_key' | 'cloud_key'
+                        /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+                        external_type?:
+                          | (
+                              | 'pti_card'
+                              | 'brivo_credential'
+                              | 'hid_credential'
+                              | 'visionline_card'
+                              | 'salto_ks_credential'
+                              | 'assa_abloy_vostio_key'
+                              | 'salto_space_key'
+                              | 'latch_access'
+                              | 'dormakaba_ambiance_credential'
+                              | 'hotek_card'
+                              | 'salto_ks_tag'
+                              | 'avigilon_alta_credential'
+                              | 'kisi_credential'
+                              | 'akiles_credential'
+                            )
+                          | undefined
+                        /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                        external_type_display_name?: string | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                        created_at: string
+                        /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        workspace_id: string
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+                        starts_at?: string | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+                        ends_at?: string | undefined
+                        /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        errors: {
+                          error_code: string
+                          message: string
+                          /** Date and time at which Seam created the error. */
+                          created_at: string
+                        }[]
+                        /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        warnings: (
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'waiting_to_be_issued'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_externally_modified'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_modified'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'being_deleted'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'unknown_issue_with_acs_credential'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'needs_to_be_reissued'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'requested_code_unavailable'
+                              /** The originally requested PIN code that could not be used. */
+                              original_code: string
+                              /** The PIN code that was assigned instead. */
+                              new_code: string
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_rounded_up'
+                            }
+                        )[]
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+                        is_multi_phone_sync_credential?: boolean | undefined
+                        /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+                        is_latest_desired_state_synced_with_provider?:
+                          (boolean | null) | undefined
+                        /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+                        latest_desired_state_synced_with_provider_at?:
+                          (string | null) | undefined
+                        /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        visionline_metadata?:
+                          | {
+                              /** Card function type in the Visionline access system. */
+                              card_function_type?:
+                                (('guest' | 'staff') | undefined) | undefined
+                              /** IDs of the credentials to which you want to join. */
+                              joiner_acs_credential_ids?:
+                                (string[] | undefined) | undefined
+                              /** Guest entrance IDs in the Visionline access system. */
+                              guest_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Common entrance IDs in the Visionline access system. */
+                              common_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Indicates whether the credential is valid. */
+                              is_valid?: (boolean | undefined) | undefined
+                              /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                              auto_join?: (boolean | undefined) | undefined
+                              /** ID of the card in the Visionline access system. */
+                              card_id?: (string | undefined) | undefined
+                              /** ID of the credential in the Visionline access system. */
+                              credential_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        assa_abloy_vostio_metadata?:
+                          | {
+                              /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                              auto_join?: (boolean | undefined) | undefined
+                              /** IDs of the guest entrances to override in the Vostio access system. */
+                              override_guest_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Key ID in the Vostio access system. */
+                              key_id?: (string | undefined) | undefined
+                              /** Key issuing request ID in the Vostio access system. */
+                              key_issuing_request_id?:
+                                (string | undefined) | undefined
+                              /** Names of the doors to which to grant access in the Vostio access system. */
+                              door_names?: (string[] | undefined) | undefined
+                              /** Endpoint ID in the Vostio access system. */
+                              endpoint_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        akiles_metadata?:
+                          | {
+                              /** ID of the Akiles member PIN. */
+                              member_pin_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Indicates whether Seam manages the credential. */
+                        is_managed: true
+                      }
+                    | {
+                        /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        acs_credential_id: string
+                        /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        acs_user_id?: string | undefined
+                        /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        user_identity_id?: string | undefined
+                        /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                        connected_account_id: string
+                        /** ID of the credential pool to which the credential belongs. */
+                        acs_credential_pool_id?: string | undefined
+                        /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        acs_system_id: string
+                        /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        parent_acs_credential_id?: string | undefined
+                        /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                        display_name: string
+                        /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        code?: (string | undefined) | null
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+                        is_one_time_use?: boolean | undefined
+                        /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        card_number?: (string | undefined) | null
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+                        is_issued?: boolean | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+                        issued_at?: (string | undefined) | null
+                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                        access_method:
+                          'code' | 'card' | 'mobile_key' | 'cloud_key'
+                        /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+                        external_type?:
+                          | (
+                              | 'pti_card'
+                              | 'brivo_credential'
+                              | 'hid_credential'
+                              | 'visionline_card'
+                              | 'salto_ks_credential'
+                              | 'assa_abloy_vostio_key'
+                              | 'salto_space_key'
+                              | 'latch_access'
+                              | 'dormakaba_ambiance_credential'
+                              | 'hotek_card'
+                              | 'salto_ks_tag'
+                              | 'avigilon_alta_credential'
+                              | 'kisi_credential'
+                              | 'akiles_credential'
+                            )
+                          | undefined
+                        /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                        external_type_display_name?: string | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                        created_at: string
+                        /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        workspace_id: string
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+                        starts_at?: string | undefined
+                        /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+                        ends_at?: string | undefined
+                        /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        errors: {
+                          error_code: string
+                          message: string
+                          /** Date and time at which Seam created the error. */
+                          created_at: string
+                        }[]
+                        /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        warnings: (
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'waiting_to_be_issued'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_externally_modified'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_modified'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'being_deleted'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'unknown_issue_with_acs_credential'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'needs_to_be_reissued'
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'requested_code_unavailable'
+                              /** The originally requested PIN code that could not be used. */
+                              original_code: string
+                              /** The PIN code that was assigned instead. */
+                              new_code: string
+                            }
+                          | {
+                              /** Date and time at which Seam created the warning. */
+                              created_at: string
+                              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                              message: string
+                              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                              warning_code: 'schedule_rounded_up'
+                            }
+                        )[]
+                        /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+                        is_multi_phone_sync_credential?: boolean | undefined
+                        /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+                        is_latest_desired_state_synced_with_provider?:
+                          (boolean | null) | undefined
+                        /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+                        latest_desired_state_synced_with_provider_at?:
+                          (string | null) | undefined
+                        /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        visionline_metadata?:
+                          | {
+                              /** Card function type in the Visionline access system. */
+                              card_function_type?:
+                                (('guest' | 'staff') | undefined) | undefined
+                              /** IDs of the credentials to which you want to join. */
+                              joiner_acs_credential_ids?:
+                                (string[] | undefined) | undefined
+                              /** Guest entrance IDs in the Visionline access system. */
+                              guest_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Common entrance IDs in the Visionline access system. */
+                              common_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Indicates whether the credential is valid. */
+                              is_valid?: (boolean | undefined) | undefined
+                              /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                              auto_join?: (boolean | undefined) | undefined
+                              /** ID of the card in the Visionline access system. */
+                              card_id?: (string | undefined) | undefined
+                              /** ID of the credential in the Visionline access system. */
+                              credential_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        assa_abloy_vostio_metadata?:
+                          | {
+                              /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                              auto_join?: (boolean | undefined) | undefined
+                              /** IDs of the guest entrances to override in the Vostio access system. */
+                              override_guest_acs_entrance_ids?:
+                                (string[] | undefined) | undefined
+                              /** Key ID in the Vostio access system. */
+                              key_id?: (string | undefined) | undefined
+                              /** Key issuing request ID in the Vostio access system. */
+                              key_issuing_request_id?:
+                                (string | undefined) | undefined
+                              /** Names of the doors to which to grant access in the Vostio access system. */
+                              door_names?: (string[] | undefined) | undefined
+                              /** Endpoint ID in the Vostio access system. */
+                              endpoint_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                        akiles_metadata?:
+                          | {
+                              /** ID of the Akiles member PIN. */
+                              member_pin_id?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        is_managed: false
+                      }
+                  )
+                | null
+              /** IDs of the [Access Grants](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) whose access methods use the credential on the scanned card. Use these to find the reservation or person the card belongs to. Empty when the card does not match a credential on Seam or the credential is not part of an Access Grant. A single card can belong to more than one Access Grant. */
+              access_grant_ids?: string[] | undefined
+              /** IDs of the access methods that use the credential on the scanned card. Empty when the card does not match a credential on Seam or the credential is not used by an access method. */
+              access_method_ids?: string[] | undefined
+              /** Warnings related to scanning the credential, such as mismatches between the credential data currently encoded on the card and the corresponding data stored on Seam and the access system. */
+              warnings: {
+                /** Indicates a warning related to scanning a credential. */
+                warning_code:
+                  | 'acs_credential_on_encoder_out_of_sync'
+                  | 'acs_credential_on_seam_not_found'
+                /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                warning_message: string
+              }[]
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of scanning a credential. */
+            action_type: 'SCAN_CREDENTIAL'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that there is no credential on the encoder. */
+                  type: 'no_credential_on_encoder'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the encoder is not online. */
+                  type: 'encoder_not_online'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that communication with the encoder timed out. */
+                  type: 'encoder_communication_timeout'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the Seam Bridge is disconnected or cannot reach the access control system. */
+                  type: 'bridge_disconnected'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of encoding credential data from the physical encoder onto a card. */
+            action_type: 'ENCODE_CREDENTIAL'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of encoding credential data from the physical encoder onto a card. */
+            action_type: 'ENCODE_CREDENTIAL'
+            /** Result of an encoding attempt. If the attempt was successful, includes the credential data that was encoded onto the card. */
+            result:
+              | {
+                  /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  acs_credential_id: string
+                  /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  acs_user_id?: string | undefined
+                  /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  user_identity_id?: string | undefined
+                  /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  connected_account_id: string
+                  /** ID of the credential pool to which the credential belongs. */
+                  acs_credential_pool_id?: string | undefined
+                  /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  acs_system_id: string
+                  /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  parent_acs_credential_id?: string | undefined
+                  /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                  display_name: string
+                  /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  code?: (string | undefined) | null
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+                  is_one_time_use?: boolean | undefined
+                  /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  card_number?: (string | undefined) | null
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+                  is_issued?: boolean | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+                  issued_at?: (string | undefined) | null
+                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+                  /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+                  external_type?:
+                    | (
+                        | 'pti_card'
+                        | 'brivo_credential'
+                        | 'hid_credential'
+                        | 'visionline_card'
+                        | 'salto_ks_credential'
+                        | 'assa_abloy_vostio_key'
+                        | 'salto_space_key'
+                        | 'latch_access'
+                        | 'dormakaba_ambiance_credential'
+                        | 'hotek_card'
+                        | 'salto_ks_tag'
+                        | 'avigilon_alta_credential'
+                        | 'kisi_credential'
+                        | 'akiles_credential'
+                      )
+                    | undefined
+                  /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                  external_type_display_name?: string | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                  created_at: string
+                  /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  workspace_id: string
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+                  starts_at?: string | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+                  ends_at?: string | undefined
+                  /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  errors: {
+                    error_code: string
+                    message: string
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                  }[]
+                  /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  warnings: (
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'waiting_to_be_issued'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_externally_modified'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_modified'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'being_deleted'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'unknown_issue_with_acs_credential'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'needs_to_be_reissued'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'requested_code_unavailable'
+                        /** The originally requested PIN code that could not be used. */
+                        original_code: string
+                        /** The PIN code that was assigned instead. */
+                        new_code: string
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_rounded_up'
+                      }
+                  )[]
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+                  is_multi_phone_sync_credential?: boolean | undefined
+                  /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+                  is_latest_desired_state_synced_with_provider?:
+                    (boolean | null) | undefined
+                  /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+                  latest_desired_state_synced_with_provider_at?:
+                    (string | null) | undefined
+                  /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  visionline_metadata?:
+                    | {
+                        /** Card function type in the Visionline access system. */
+                        card_function_type?:
+                          (('guest' | 'staff') | undefined) | undefined
+                        /** IDs of the credentials to which you want to join. */
+                        joiner_acs_credential_ids?:
+                          (string[] | undefined) | undefined
+                        /** Guest entrance IDs in the Visionline access system. */
+                        guest_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Common entrance IDs in the Visionline access system. */
+                        common_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Indicates whether the credential is valid. */
+                        is_valid?: (boolean | undefined) | undefined
+                        /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                        auto_join?: (boolean | undefined) | undefined
+                        /** ID of the card in the Visionline access system. */
+                        card_id?: (string | undefined) | undefined
+                        /** ID of the credential in the Visionline access system. */
+                        credential_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  assa_abloy_vostio_metadata?:
+                    | {
+                        /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                        auto_join?: (boolean | undefined) | undefined
+                        /** IDs of the guest entrances to override in the Vostio access system. */
+                        override_guest_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Key ID in the Vostio access system. */
+                        key_id?: (string | undefined) | undefined
+                        /** Key issuing request ID in the Vostio access system. */
+                        key_issuing_request_id?:
+                          (string | undefined) | undefined
+                        /** Names of the doors to which to grant access in the Vostio access system. */
+                        door_names?: (string[] | undefined) | undefined
+                        /** Endpoint ID in the Vostio access system. */
+                        endpoint_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  akiles_metadata?:
+                    | {
+                        /** ID of the Akiles member PIN. */
+                        member_pin_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Indicates whether Seam manages the credential. */
+                  is_managed: true
+                }
+              | {
+                  /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  acs_credential_id: string
+                  /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  acs_user_id?: string | undefined
+                  /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  user_identity_id?: string | undefined
+                  /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+                  connected_account_id: string
+                  /** ID of the credential pool to which the credential belongs. */
+                  acs_credential_pool_id?: string | undefined
+                  /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  acs_system_id: string
+                  /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  parent_acs_credential_id?: string | undefined
+                  /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                  display_name: string
+                  /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  code?: (string | undefined) | null
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+                  is_one_time_use?: boolean | undefined
+                  /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  card_number?: (string | undefined) | null
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+                  is_issued?: boolean | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+                  issued_at?: (string | undefined) | null
+                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+                  /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+                  external_type?:
+                    | (
+                        | 'pti_card'
+                        | 'brivo_credential'
+                        | 'hid_credential'
+                        | 'visionline_card'
+                        | 'salto_ks_credential'
+                        | 'assa_abloy_vostio_key'
+                        | 'salto_space_key'
+                        | 'latch_access'
+                        | 'dormakaba_ambiance_credential'
+                        | 'hotek_card'
+                        | 'salto_ks_tag'
+                        | 'avigilon_alta_credential'
+                        | 'kisi_credential'
+                        | 'akiles_credential'
+                      )
+                    | undefined
+                  /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+                  external_type_display_name?: string | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+                  created_at: string
+                  /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  workspace_id: string
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+                  starts_at?: string | undefined
+                  /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+                  ends_at?: string | undefined
+                  /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  errors: {
+                    error_code: string
+                    message: string
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                  }[]
+                  /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  warnings: (
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'waiting_to_be_issued'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_externally_modified'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_modified'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'being_deleted'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'unknown_issue_with_acs_credential'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'needs_to_be_reissued'
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'requested_code_unavailable'
+                        /** The originally requested PIN code that could not be used. */
+                        original_code: string
+                        /** The PIN code that was assigned instead. */
+                        new_code: string
+                      }
+                    | {
+                        /** Date and time at which Seam created the warning. */
+                        created_at: string
+                        /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                        message: string
+                        /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                        warning_code: 'schedule_rounded_up'
+                      }
+                  )[]
+                  /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+                  is_multi_phone_sync_credential?: boolean | undefined
+                  /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+                  is_latest_desired_state_synced_with_provider?:
+                    (boolean | null) | undefined
+                  /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+                  latest_desired_state_synced_with_provider_at?:
+                    (string | null) | undefined
+                  /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  visionline_metadata?:
+                    | {
+                        /** Card function type in the Visionline access system. */
+                        card_function_type?:
+                          (('guest' | 'staff') | undefined) | undefined
+                        /** IDs of the credentials to which you want to join. */
+                        joiner_acs_credential_ids?:
+                          (string[] | undefined) | undefined
+                        /** Guest entrance IDs in the Visionline access system. */
+                        guest_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Common entrance IDs in the Visionline access system. */
+                        common_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Indicates whether the credential is valid. */
+                        is_valid?: (boolean | undefined) | undefined
+                        /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                        auto_join?: (boolean | undefined) | undefined
+                        /** ID of the card in the Visionline access system. */
+                        card_id?: (string | undefined) | undefined
+                        /** ID of the credential in the Visionline access system. */
+                        credential_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  assa_abloy_vostio_metadata?:
+                    | {
+                        /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                        auto_join?: (boolean | undefined) | undefined
+                        /** IDs of the guest entrances to override in the Vostio access system. */
+                        override_guest_acs_entrance_ids?:
+                          (string[] | undefined) | undefined
+                        /** Key ID in the Vostio access system. */
+                        key_id?: (string | undefined) | undefined
+                        /** Key issuing request ID in the Vostio access system. */
+                        key_issuing_request_id?:
+                          (string | undefined) | undefined
+                        /** Names of the doors to which to grant access in the Vostio access system. */
+                        door_names?: (string[] | undefined) | undefined
+                        /** Endpoint ID in the Vostio access system. */
+                        endpoint_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+                  akiles_metadata?:
+                    | {
+                        /** ID of the Akiles member PIN. */
+                        member_pin_id?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  is_managed: false
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of encoding credential data from the physical encoder onto a card. */
+            action_type: 'ENCODE_CREDENTIAL'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that there is no credential on the encoder. */
+                  type: 'no_credential_on_encoder'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate an incompatible card format. */
+                  type: 'incompatible_card_format'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the affected credential cannot be reissued. */
+                  type: 'credential_cannot_be_reissued'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the encoder is not online. */
+                  type: 'encoder_not_online'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that communication with the encoder timed out. */
+                  type: 'encoder_communication_timeout'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the Seam Bridge is disconnected or cannot reach the access control system. */
+                  type: 'bridge_disconnected'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that encoding was interrupted, for example, if the card was removed from the encoder before writing was complete. */
+                  type: 'encoding_interrupted'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that the credential was deleted and can no longer be encoded. */
+                  type: 'credential_deleted'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of scanning a physical card and assigning the credential to an ACS user. */
+            action_type: 'SCAN_TO_ASSIGN_CREDENTIAL'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of scanning a physical card and assigning the credential to an ACS user. */
+            action_type: 'SCAN_TO_ASSIGN_CREDENTIAL'
+            /** Result of a scan to assign attempt. If the attempt was successful, includes the credential data that was scanned and assigned. */
+            result: {
+              /** ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              acs_credential_id: string
+              /** ID of the [ACS user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+              acs_user_id?: string | undefined
+              /** ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+              user_identity_id?: string | undefined
+              /** ID of the [connected account](https://www.seam.co/docs/core-concepts/connected-accounts) to which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs. */
+              connected_account_id: string
+              /** ID of the credential pool to which the credential belongs. */
+              acs_credential_pool_id?: string | undefined
+              /** ID of the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              acs_system_id: string
+              /** ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              parent_acs_credential_id?: string | undefined
+              /** Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+              display_name: string
+              /** Access (PIN) code for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              code?: (string | undefined) | null
+              /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) can only be used once. If `true`, the code becomes invalid after the first use. */
+              is_one_time_use?: boolean | undefined
+              /** Number of the card associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              card_number?: (string | undefined) | null
+              /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been encoded onto a card. */
+              is_issued?: boolean | undefined
+              /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
+              issued_at?: (string | undefined) | null
+              /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+              access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+              /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
+              external_type?:
+                | (
+                    | 'pti_card'
+                    | 'brivo_credential'
+                    | 'hid_credential'
+                    | 'visionline_card'
+                    | 'salto_ks_credential'
+                    | 'assa_abloy_vostio_key'
+                    | 'salto_space_key'
+                    | 'latch_access'
+                    | 'dormakaba_ambiance_credential'
+                    | 'hotek_card'
+                    | 'salto_ks_tag'
+                    | 'avigilon_alta_credential'
+                    | 'kisi_credential'
+                    | 'akiles_credential'
+                  )
+                | undefined
+              /** Display name that corresponds to the brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. */
+              external_type_display_name?: string | undefined
+              /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was created. */
+              created_at: string
+              /** ID of the workspace that contains the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              workspace_id: string
+              /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
+              starts_at?: string | undefined
+              /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. */
+              ends_at?: string | undefined
+              /** Errors associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              errors: {
+                error_code: string
+                message: string
+                /** Date and time at which Seam created the error. */
+                created_at: string
+              }[]
+              /** Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              warnings: (
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'waiting_to_be_issued'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'schedule_externally_modified'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'schedule_modified'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'being_deleted'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'unknown_issue_with_acs_credential'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'needs_to_be_reissued'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'requested_code_unavailable'
+                    /** The originally requested PIN code that could not be used. */
+                    original_code: string
+                    /** The PIN code that was assigned instead. */
+                    new_code: string
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'schedule_rounded_up'
+                  }
+              )[]
+              /** Indicates whether the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) is a [multi-phone sync credential](https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials). */
+              is_multi_phone_sync_credential?: boolean | undefined
+              /** Indicates whether the latest state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) has been synced from Seam to the provider. */
+              is_latest_desired_state_synced_with_provider?:
+                (boolean | null) | undefined
+              /** Date and time at which the state of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was most recently synced from Seam to the provider. */
+              latest_desired_state_synced_with_provider_at?:
+                (string | null) | undefined
+              /** Visionline-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              visionline_metadata?:
+                | {
+                    /** Card function type in the Visionline access system. */
+                    card_function_type?:
+                      (('guest' | 'staff') | undefined) | undefined
+                    /** IDs of the credentials to which you want to join. */
+                    joiner_acs_credential_ids?:
+                      (string[] | undefined) | undefined
+                    /** Guest entrance IDs in the Visionline access system. */
+                    guest_acs_entrance_ids?: (string[] | undefined) | undefined
+                    /** Common entrance IDs in the Visionline access system. */
+                    common_acs_entrance_ids?: (string[] | undefined) | undefined
+                    /** Indicates whether the credential is valid. */
+                    is_valid?: (boolean | undefined) | undefined
+                    /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                    auto_join?: (boolean | undefined) | undefined
+                    /** ID of the card in the Visionline access system. */
+                    card_id?: (string | undefined) | undefined
+                    /** ID of the credential in the Visionline access system. */
+                    credential_id?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Vostio-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              assa_abloy_vostio_metadata?:
+                | {
+                    /** Indicates whether the credential should auto-join. For an auto-join credential, Seam automatically issues an override card if there are no other cards and a joiner card if there are existing cards on the doors. */
+                    auto_join?: (boolean | undefined) | undefined
+                    /** IDs of the guest entrances to override in the Vostio access system. */
+                    override_guest_acs_entrance_ids?:
+                      (string[] | undefined) | undefined
+                    /** Key ID in the Vostio access system. */
+                    key_id?: (string | undefined) | undefined
+                    /** Key issuing request ID in the Vostio access system. */
+                    key_issuing_request_id?: (string | undefined) | undefined
+                    /** Names of the doors to which to grant access in the Vostio access system. */
+                    door_names?: (string[] | undefined) | undefined
+                    /** Endpoint ID in the Vostio access system. */
+                    endpoint_id?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Akiles-specific metadata for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). */
+              akiles_metadata?:
+                | {
+                    /** ID of the Akiles member PIN. */
+                    member_pin_id?: (string | undefined) | undefined
+                  }
+                | undefined
+              /** Indicates whether Seam manages the credential. */
+              is_managed: true
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of scanning a physical card and assigning the credential to an ACS user. */
+            action_type: 'SCAN_TO_ASSIGN_CREDENTIAL'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that there is no credential on the encoder. */
+                  type: 'no_credential_on_encoder'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of assigning a pre-registered card credential to an access method. */
+            action_type: 'ASSIGN_CREDENTIAL'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of assigning a pre-registered card credential to an access method. */
+            action_type: 'ASSIGN_CREDENTIAL'
+            /** Result of assigning a credential. If successful, includes the updated access method with the assigned credential. */
+            result: {
+              /** ID of the Seam workspace associated with the access method. */
+              workspace_id: string
+              /** ID of the access method. */
+              access_method_id: string
+              /** Display name of the access method. */
+              display_name: string
+              /** Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+              mode: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+              /** Date and time at which the access method was created. */
+              created_at: string
+              /** Date and time at which the access method was issued. */
+              issued_at: string | null
+              /** Indicates whether the access method has been issued. */
+              is_issued: boolean
+              /** Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example `Ready for encoding`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `is_issued`, `errors`, and `pending_mutations`. */
+              display_status: string
+              /** URL of the Instant Key for mobile key access methods. */
+              instant_key_url?: string | undefined
+              /** Token of the client session associated with the access method. */
+              client_session_token?: string | undefined
+              /** Indicates whether encoding with an card encoder is required to issue or reissue the plastic card associated with the access method. */
+              is_encoding_required?: boolean | undefined
+              /** Indicates whether the access method is ready to be encoded. This is true when the card has not yet been issued and the access system has received all the access the card needs. While it is false, `pending_mutations` contains `waiting_for_access_on_acs_system`. */
+              is_ready_for_encoding?: boolean | undefined
+              /** Indicates whether an existing card credential must be assigned to this access method before it can be issued. Only applies to card-mode access methods on systems that support credential assignment. */
+              is_assignment_required?: boolean | undefined
+              /** Indicates whether the access method is ready for card assignment. This is true when the access method is in card mode, has not yet been issued, and the system supports credential assignment. */
+              is_ready_for_assignment?: boolean | undefined
+              /** The actual PIN code for code access methods. */
+              code?: (string | null) | undefined
+              /** Warnings associated with the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). */
+              warnings: (
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'being_deleted'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'updating_access_times'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'pulled_backup_access_code'
+                    /** ID of the original access method from which this backup access method was split, if applicable. */
+                    original_access_method_id?: string | undefined
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'delay_in_issuing'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'user_identity_missing_email_address'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'user_identity_missing_phone_number'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'requested_code_unavailable'
+                    /** The originally requested PIN code that could not be used. */
+                    original_code: string
+                    /** The PIN code that was assigned instead. */
+                    new_code: string
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'schedule_rounded_up'
+                  }
+              )[]
+              /** Errors associated with the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). */
+              errors: (
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_issue'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'access_not_provisioned'
+                  }
+                | {
+                    /** Date and time at which Seam created the error. */
+                    created_at: string
+                    /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of error. Enables quick recognition and categorization of the issue. */
+                    error_code: 'failed_to_delete'
+                  }
+              )[]
+              /** Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress. */
+              pending_mutations: (
+                | {
+                    /** Date and time at which the mutation was created. */
+                    created_at: string
+                    /** Detailed description of the mutation. */
+                    message: string
+                    /** Mutation code to indicate that Seam is in the process of provisioning access for this access method on new devices. */
+                    mutation_code: 'provisioning_access'
+                    /** Previous device configuration. */
+                    from: {
+                      /** Previous device IDs where access was provisioned. */
+                      device_ids: string[]
+                    }
+                    /** New device configuration. */
+                    to: {
+                      /** New device IDs where access is being provisioned. */
+                      device_ids: string[]
+                    }
+                  }
+                | {
+                    /** Date and time at which the mutation was created. */
+                    created_at: string
+                    /** Detailed description of the mutation. */
+                    message: string
+                    /** Mutation code to indicate that Seam is in the process of revoking access for this access method from devices. */
+                    mutation_code: 'revoking_access'
+                    /** Previous device configuration. */
+                    from: {
+                      /** Previous device IDs where access existed. */
+                      device_ids: string[]
+                    }
+                    /** New device configuration. */
+                    to: {
+                      /** New device IDs where access should remain. */
+                      device_ids: string[]
+                    }
+                  }
+                | {
+                    /** Date and time at which the mutation was created. */
+                    created_at: string
+                    /** Detailed description of the mutation. */
+                    message: string
+                    /** Mutation code to indicate that Seam is in the process of updating the access times for this access method. */
+                    mutation_code: 'updating_access_times'
+                    /** Previous access time configuration. */
+                    from: {
+                      /** Previous start time for access. */
+                      starts_at: string | null
+                      /** Previous end time for access. */
+                      ends_at: string | null
+                    }
+                    /** New access time configuration. */
+                    to: {
+                      /** New start time for access. */
+                      starts_at: string | null
+                      /** New end time for access. */
+                      ends_at: string | null
+                    }
+                  }
+                | {
+                    /** Date and time at which the mutation was created. */
+                    created_at: string
+                    /** Detailed description of the mutation. */
+                    message: string
+                    /** Mutation code to indicate that the access system has not yet received all the access this card needs, so the card is not ready to be encoded. */
+                    mutation_code: 'waiting_for_access_on_acs_system'
+                  }
+              )[]
+              /** ID of the customization profile associated with the access method. */
+              customization_profile_id?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of assigning a pre-registered card credential to an access method. */
+            action_type: 'ASSIGN_CREDENTIAL'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Error type to indicate that no matching credential was found. */
+                  type: 'credential_not_found'
+                  /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of resetting a sandbox workspace. */
+            action_type: 'RESET_SANDBOX_WORKSPACE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of resetting a sandbox workspace. */
+            action_type: 'RESET_SANDBOX_WORKSPACE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of resetting a sandbox workspace. */
+            action_type: 'RESET_SANDBOX_WORKSPACE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the fan mode on a thermostat. */
+            action_type: 'SET_FAN_MODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the fan mode on a thermostat. */
+            action_type: 'SET_FAN_MODE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of setting the fan mode on a thermostat. */
+            action_type: 'SET_FAN_MODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the HVAC mode on a thermostat. */
+            action_type: 'SET_HVAC_MODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the HVAC mode on a thermostat. */
+            action_type: 'SET_HVAC_MODE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of setting the HVAC mode on a thermostat. */
+            action_type: 'SET_HVAC_MODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of a climate preset activation. */
+            action_type: 'ACTIVATE_CLIMATE_PRESET'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of a climate preset activation. */
+            action_type: 'ACTIVATE_CLIMATE_PRESET'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of a climate preset activation. */
+            action_type: 'ACTIVATE_CLIMATE_PRESET'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of returning a thermostat to its weekly program. */
+            action_type: 'ACTIVATE_WEEKLY_PROGRAM'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of returning a thermostat to its weekly program. */
+            action_type: 'ACTIVATE_WEEKLY_PROGRAM'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of returning a thermostat to its weekly program. */
+            action_type: 'ACTIVATE_WEEKLY_PROGRAM'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of simulating a keypad code entry. */
+            action_type: 'SIMULATE_KEYPAD_CODE_ENTRY'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of simulating a keypad code entry. */
+            action_type: 'SIMULATE_KEYPAD_CODE_ENTRY'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of simulating a keypad code entry. */
+            action_type: 'SIMULATE_KEYPAD_CODE_ENTRY'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of simulating a manual lock action using a keypad. */
+            action_type: 'SIMULATE_MANUAL_LOCK_VIA_KEYPAD'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of simulating a manual lock action using a keypad. */
+            action_type: 'SIMULATE_MANUAL_LOCK_VIA_KEYPAD'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of simulating a manual lock action using a keypad. */
+            action_type: 'SIMULATE_MANUAL_LOCK_VIA_KEYPAD'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of pushing thermostat programs. */
+            action_type: 'PUSH_THERMOSTAT_PROGRAMS'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of pushing thermostat programs. */
+            action_type: 'PUSH_THERMOSTAT_PROGRAMS'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of pushing thermostat programs. */
+            action_type: 'PUSH_THERMOSTAT_PROGRAMS'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of replacing a thermostat's weekly program. */
+            action_type: 'REPLACE_THERMOSTAT_WEEKLY_PROGRAM'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of replacing a thermostat's weekly program. */
+            action_type: 'REPLACE_THERMOSTAT_WEEKLY_PROGRAM'
+            /** Result of the action. */
+            result: {
+              /**
+                  The weekly program the thermostat reported after replacing it, the same as `device.properties.weekly_program`. `null` when the thermostat runs no program. If the thermostat didn't show the new week in time, this is the week it last reported, and the device has a `weekly_program_not_confirmed` warning until it does. Left out when Seam has never read the thermostat's week.
+                 */
+              weekly_program?:
+                | (
+                    | (
+                        | {
+                            weekly_program_mode: 'same_every_day'
+                            /** Periods for every day of the week. */
+                            daily_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                          }
+                        | {
+                            weekly_program_mode: 'weekday_weekend'
+                            /** Periods for Monday through Friday. */
+                            weekday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Saturday and Sunday. */
+                            weekend_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                          }
+                        | {
+                            weekly_program_mode: 'per_day'
+                            /** Periods for Monday. */
+                            monday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Tuesday. */
+                            tuesday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Wednesday. */
+                            wednesday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Thursday. */
+                            thursday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Friday. */
+                            friday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Saturday. */
+                            saturday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                            /** Periods for Sunday. */
+                            sunday_periods: {
+                              /** HVAC mode setting for the thermostat, such as `heat`, `cool`, `heat_cool`, `eco`, or `off`. */
+                              hvac_mode_setting:
+                                'off' | 'heat' | 'cool' | 'heat_cool' | 'eco'
+                              /** Temperature to which the thermostat should heat (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should heat (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              heating_set_point_fahrenheit?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °C). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_celsius?: number | undefined
+                              /** Temperature to which the thermostat should cool (in °F). See also [Set Points](https://www.seam.co/docs/capability-guides/thermostats/understanding-thermostat-concepts/set-points). */
+                              cooling_set_point_fahrenheit?: number | undefined
+                              /** Desired [fan mode setting](https://www.seam.co/docs/capability-guides/thermostats/configure-current-climate-settings#fan-mode-settings), such as `on`, `auto`, or `circulate`. */
+                              fan_mode_setting?:
+                                ('auto' | 'on' | 'circulate') | undefined
+                              /** Time at which the period starts, in `HH:MM:SS` format, in the thermostat's local time. The period runs until the next period starts, overnight included. */
+                              starts_at_time: string
+                            }[]
+                          }
+                      )
+                    | null
+                  )
+                | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of replacing a thermostat's weekly program. */
+            action_type: 'REPLACE_THERMOSTAT_WEEKLY_PROGRAM'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of configuring the auto-lock on a lock. */
+            action_type: 'CONFIGURE_AUTO_LOCK'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of configuring the auto-lock on a lock. */
+            action_type: 'CONFIGURE_AUTO_LOCK'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of configuring the auto-lock on a lock. */
+            action_type: 'CONFIGURE_AUTO_LOCK'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of converting an unmanaged access code to a managed access code. */
+            action_type: 'CONVERT_ACCESS_CODE_TO_MANAGED'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of converting an unmanaged access code to a managed access code. */
+            action_type: 'CONVERT_ACCESS_CODE_TO_MANAGED'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of converting an unmanaged access code to a managed access code. */
+            action_type: 'CONVERT_ACCESS_CODE_TO_MANAGED'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the volume on a speaker. */
+            action_type: 'SET_SPEAKER_VOLUME'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the volume on a speaker. */
+            action_type: 'SET_SPEAKER_VOLUME'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of setting the volume on a speaker. */
+            action_type: 'SET_SPEAKER_VOLUME'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of muting or unmuting a speaker. */
+            action_type: 'SET_SPEAKER_MUTE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of muting or unmuting a speaker. */
+            action_type: 'SET_SPEAKER_MUTE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of muting or unmuting a speaker. */
+            action_type: 'SET_SPEAKER_MUTE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of pausing playback on a speaker. */
+            action_type: 'PAUSE_SPEAKER_PLAYBACK'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of pausing playback on a speaker. */
+            action_type: 'PAUSE_SPEAKER_PLAYBACK'
+            /** Result of the action. */
+            result: {
+              /** IDs of the speakers whose playback was paused, including speakers grouped with the requested speaker. */
+              affected_device_ids: string[]
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of pausing playback on a speaker. */
+            action_type: 'PAUSE_SPEAKER_PLAYBACK'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of resuming playback on a speaker. */
+            action_type: 'RESUME_SPEAKER_PLAYBACK'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of resuming playback on a speaker. */
+            action_type: 'RESUME_SPEAKER_PLAYBACK'
+            /** Result of the action. */
+            result: {
+              /** IDs of the speakers whose playback was resumed, including speakers grouped with the requested speaker. */
+              affected_device_ids: string[]
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of resuming playback on a speaker. */
+            action_type: 'RESUME_SPEAKER_PLAYBACK'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of playing a chime on a speaker. */
+            action_type: 'PLAY_SPEAKER_CHIME'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of playing a chime on a speaker. */
+            action_type: 'PLAY_SPEAKER_CHIME'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of playing a chime on a speaker. */
+            action_type: 'PLAY_SPEAKER_CHIME'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of playing a favorite on a speaker. */
+            action_type: 'PLAY_SPEAKER_FAVORITE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of playing a favorite on a speaker. */
+            action_type: 'PLAY_SPEAKER_FAVORITE'
+            /** Result of the action. */
+            result: {
+              /** IDs of the speakers now playing the favorite, including speakers grouped with the requested speaker. */
+              affected_device_ids: string[]
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of playing a favorite on a speaker. */
+            action_type: 'PLAY_SPEAKER_FAVORITE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of playing an audio clip on a speaker. */
+            action_type: 'PLAY_SPEAKER_AUDIO_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of playing an audio clip on a speaker. */
+            action_type: 'PLAY_SPEAKER_AUDIO_CLIP'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of playing an audio clip on a speaker. */
+            action_type: 'PLAY_SPEAKER_AUDIO_CLIP'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back. */
+            action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back. */
+            action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back. */
+            action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Syncing access codes is pending. */
+            action_type: 'SYNC_ACCESS_CODES'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Syncing access codes succeeded. */
+            action_type: 'SYNC_ACCESS_CODES'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Syncing access codes failed. */
+            action_type: 'SYNC_ACCESS_CODES'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Creating an access code is pending. */
+            action_type: 'CREATE_ACCESS_CODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Creating an access code succeeded. */
+            action_type: 'CREATE_ACCESS_CODE'
+            /** Result of the action. */
+            result: {
+              /** Created access code. */
+              access_code: {
+                [x: string]: any
+              }
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Creating an access code failed. */
+            action_type: 'CREATE_ACCESS_CODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Deleting an access code is pending. */
+            action_type: 'DELETE_ACCESS_CODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Deleting an access code succeeded. */
+            action_type: 'DELETE_ACCESS_CODE'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Deleting an access code failed. */
+            action_type: 'DELETE_ACCESS_CODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Updating an access code is pending. */
+            action_type: 'UPDATE_ACCESS_CODE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Updating an access code succeeded. */
+            action_type: 'UPDATE_ACCESS_CODE'
+            /** Result of the action. */
+            result: {
+              /** Updated access code. */
+              access_code?:
+                | {
+                    [x: string]: any
+                  }
+                | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Updating an access code failed. */
+            action_type: 'UPDATE_ACCESS_CODE'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Creating a noise threshold is pending. */
+            action_type: 'CREATE_NOISE_THRESHOLD'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Creating a noise threshold succeeded. */
+            action_type: 'CREATE_NOISE_THRESHOLD'
+            /** Result of the action. */
+            result: {
+              /** Created noise threshold. */
+              noise_threshold: {
+                [x: string]: any
+              }
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Creating a noise threshold failed. */
+            action_type: 'CREATE_NOISE_THRESHOLD'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Deleting a noise threshold is pending. */
+            action_type: 'DELETE_NOISE_THRESHOLD'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Deleting a noise threshold succeeded. */
+            action_type: 'DELETE_NOISE_THRESHOLD'
+            /** Result of the action. */
+            result: {}
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Deleting a noise threshold failed. */
+            action_type: 'DELETE_NOISE_THRESHOLD'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            /** Updating a noise threshold is pending. */
+            action_type: 'UPDATE_NOISE_THRESHOLD'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            /** Updating a noise threshold succeeded. */
+            action_type: 'UPDATE_NOISE_THRESHOLD'
+            /** Result of the action. */
+            result: {
+              /** Updated noise threshold. */
+              noise_threshold: {
+                [x: string]: any
+              }
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            /** Updating a noise threshold failed. */
+            action_type: 'UPDATE_NOISE_THRESHOLD'
+            /** Error associated with the action. */
+            error: {
+              /** Type of the error. */
+              type: string
+              /** Detailed description of the error. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+            }
+          }
     }
     maxDuration: undefined
   }
@@ -80711,17 +88613,24 @@ export type Routes = {
                       [x: string]: string | boolean
                     }
                   | undefined
+                /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+                can_get_image?: boolean | undefined
+                /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+                can_get_clip?: boolean | undefined
                 event_type: 'camera.activated'
                 /** Whether motion detection activated the camera, if known. */
                 is_motion_detected?: boolean | undefined
                 /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
                 detected_objects?:
                   ('human' | 'vehicle' | 'package')[] | undefined
-                /** URL to a thumbnail image captured at the time of activation. */
+                /** URL to a thumbnail image captured at the time of activation.
+                 * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
                 image_url?: string | undefined
-                /** URL to a short video clip captured at the time of activation. */
+                /** URL to a short video clip captured at the time of activation.
+                 * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
                 video_url?: string | undefined
-                /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one. */
+                /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
+                 * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
                 media_ids?: string[] | undefined
               }
             | {
@@ -80753,12 +88662,19 @@ export type Routes = {
                       [x: string]: string | boolean
                     }
                   | undefined
+                /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+                can_get_image?: boolean | undefined
+                /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+                can_get_clip?: boolean | undefined
                 event_type: 'device.doorbell_rang'
-                /** URL to a thumbnail image captured at the time the doorbell was pressed. */
+                /** URL to a thumbnail image captured at the time the doorbell was pressed.
+                 * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
                 image_url?: string | undefined
-                /** URL to a short video clip captured at the time the doorbell was pressed. */
+                /** URL to a short video clip captured at the time the doorbell was pressed.
+                 * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
                 video_url?: string | undefined
-                /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one. */
+                /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.
+                 * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
                 media_ids?: string[] | undefined
               }
             | {
@@ -85506,16 +93422,23 @@ export type Routes = {
                   [x: string]: string | boolean
                 }
               | undefined
+            /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_image?: boolean | undefined
+            /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_clip?: boolean | undefined
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
-            /** URL to a thumbnail image captured at the time of activation. */
+            /** URL to a thumbnail image captured at the time of activation.
+             * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
             image_url?: string | undefined
-            /** URL to a short video clip captured at the time of activation. */
+            /** URL to a short video clip captured at the time of activation.
+             * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
             video_url?: string | undefined
-            /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one. */
+            /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
+             * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
             media_ids?: string[] | undefined
           }
         | {
@@ -85547,12 +93470,19 @@ export type Routes = {
                   [x: string]: string | boolean
                 }
               | undefined
+            /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_image?: boolean | undefined
+            /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_clip?: boolean | undefined
             event_type: 'device.doorbell_rang'
-            /** URL to a thumbnail image captured at the time the doorbell was pressed. */
+            /** URL to a thumbnail image captured at the time the doorbell was pressed.
+             * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
             image_url?: string | undefined
-            /** URL to a short video clip captured at the time the doorbell was pressed. */
+            /** URL to a short video clip captured at the time the doorbell was pressed.
+             * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
             video_url?: string | undefined
-            /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one. */
+            /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.
+             * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
             media_ids?: string[] | undefined
           }
         | {
@@ -86044,6 +93974,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -100603,6 +108655,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -103641,6 +111815,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -106697,6 +114993,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -109743,6 +118161,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -112775,7 +121315,8 @@ export type Routes = {
     }
     formData: {}
     jsonResponse: {
-      /** Represents a piece of media, such as a video clip or a thumbnail image, that a device captured for an event. Media is in beta. */
+      /** Represents a piece of media, such as a video clip or a thumbnail image, that a device captured for an event. Media is in beta.
+       * @deprecated Use `/cameras/get_clip` or `/cameras/get_image` with `event_id` instead.*/
       media: {
         /** ID of the media. */
         media_id: string
@@ -118534,6 +127075,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -121589,6 +130252,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -124710,6 +133495,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -129321,6 +138228,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -135520,6 +144549,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -141929,6 +151080,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -151217,16 +160490,23 @@ export type Routes = {
                   [x: string]: string | boolean
                 }
               | undefined
+            /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_image?: boolean | undefined
+            /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_clip?: boolean | undefined
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
-            /** URL to a thumbnail image captured at the time of activation. */
+            /** URL to a thumbnail image captured at the time of activation.
+             * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
             image_url?: string | undefined
-            /** URL to a short video clip captured at the time of activation. */
+            /** URL to a short video clip captured at the time of activation.
+             * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
             video_url?: string | undefined
-            /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one. */
+            /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
+             * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
             media_ids?: string[] | undefined
           }
         | {
@@ -151258,12 +160538,19 @@ export type Routes = {
                   [x: string]: string | boolean
                 }
               | undefined
+            /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_image?: boolean | undefined
+            /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_clip?: boolean | undefined
             event_type: 'device.doorbell_rang'
-            /** URL to a thumbnail image captured at the time the doorbell was pressed. */
+            /** URL to a thumbnail image captured at the time the doorbell was pressed.
+             * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
             image_url?: string | undefined
-            /** URL to a short video clip captured at the time the doorbell was pressed. */
+            /** URL to a short video clip captured at the time the doorbell was pressed.
+             * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
             video_url?: string | undefined
-            /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one. */
+            /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.
+             * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
             media_ids?: string[] | undefined
           }
         | {
@@ -158595,16 +167882,23 @@ export type Routes = {
                   [x: string]: string | boolean
                 }
               | undefined
+            /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_image?: boolean | undefined
+            /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_clip?: boolean | undefined
             event_type: 'camera.activated'
             /** Whether motion detection activated the camera, if known. */
             is_motion_detected?: boolean | undefined
             /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
             detected_objects?: ('human' | 'vehicle' | 'package')[] | undefined
-            /** URL to a thumbnail image captured at the time of activation. */
+            /** URL to a thumbnail image captured at the time of activation.
+             * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
             image_url?: string | undefined
-            /** URL to a short video clip captured at the time of activation. */
+            /** URL to a short video clip captured at the time of activation.
+             * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
             video_url?: string | undefined
-            /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one. */
+            /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
+             * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
             media_ids?: string[] | undefined
           }
         | {
@@ -158636,12 +167930,19 @@ export type Routes = {
                   [x: string]: string | boolean
                 }
               | undefined
+            /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_image?: boolean | undefined
+            /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+            can_get_clip?: boolean | undefined
             event_type: 'device.doorbell_rang'
-            /** URL to a thumbnail image captured at the time the doorbell was pressed. */
+            /** URL to a thumbnail image captured at the time the doorbell was pressed.
+             * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
             image_url?: string | undefined
-            /** URL to a short video clip captured at the time the doorbell was pressed. */
+            /** URL to a short video clip captured at the time the doorbell was pressed.
+             * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
             video_url?: string | undefined
-            /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one. */
+            /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.
+             * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
             media_ids?: string[] | undefined
           }
         | {
@@ -163314,6 +172615,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -166350,6 +175773,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -169410,6 +178955,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -172448,6 +182115,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -175508,6 +185297,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -178544,6 +188455,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -181602,6 +191635,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -184638,6 +194793,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -187696,6 +197973,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -190732,6 +201131,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -193782,6 +204303,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -196945,6 +207588,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -202872,6 +213637,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -205916,6 +216803,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -214710,6 +225719,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -217967,6 +229098,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -221259,6 +232512,128 @@ export type Routes = {
             result: null
             /** Errors associated with the action attempt. Null for pending action attempts. */
             error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
             /** Action attempt to track the status of locking a door. */
             action_type: 'LOCK_DOOR'
           }
@@ -224333,6 +235708,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -227533,6 +239030,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string
@@ -244218,6 +255837,128 @@ export type Routes = {
                   result: null
                   /** Errors associated with the action attempt. Null for pending action attempts. */
                   error: null
+                  action_type: 'GET_CAMERA_CLIP'
+                }
+              | {
+                  /** ID of the action attempt. */
+                  action_attempt_id: string
+                  status: 'success'
+                  /** Date and time at which the action attempt was created. */
+                  created_at: string
+                  /** Errors associated with the action attempt. Null for successful action attempts. */
+                  error: null
+                  action_type: 'GET_CAMERA_CLIP'
+                  result: {
+                    /** Short-lived download URL for the clip. */
+                    url: string
+                    /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+                    expires_at?: string | undefined
+                    /** MIME type of the clip, when known. */
+                    mime_type?: string | undefined
+                  }
+                }
+              | {
+                  /** ID of the action attempt. */
+                  action_attempt_id: string
+                  status: 'error'
+                  /** Date and time at which the action attempt was created. */
+                  created_at: string
+                  /** Result of the action attempt. Null for failed action attempts. */
+                  result: null
+                  action_type: 'GET_CAMERA_CLIP'
+                  error:
+                    | {
+                        /** Type of the error associated with the action attempt. */
+                        type: 'uncategorized_error'
+                        /** Message for the error associated with the action attempt. */
+                        message: string
+                      }
+                    | {
+                        /** Type of the error associated with the action attempt. */
+                        type: 'action_attempt_expired'
+                        /** Message for the error associated with the action attempt. */
+                        message: string
+                      }
+                    | {
+                        type: 'clip_not_found'
+                        message: string
+                      }
+                    | {
+                        type: 'clip_expired'
+                        message: string
+                      }
+                }
+              | {
+                  /** ID of the action attempt. */
+                  action_attempt_id: string
+                  status: 'pending'
+                  /** Date and time at which the action attempt was created. */
+                  created_at: string
+                  /** Result of the action attempt. Null for pending action attempts. */
+                  result: null
+                  /** Errors associated with the action attempt. Null for pending action attempts. */
+                  error: null
+                  action_type: 'GET_CAMERA_IMAGE'
+                }
+              | {
+                  /** ID of the action attempt. */
+                  action_attempt_id: string
+                  status: 'success'
+                  /** Date and time at which the action attempt was created. */
+                  created_at: string
+                  /** Errors associated with the action attempt. Null for successful action attempts. */
+                  error: null
+                  action_type: 'GET_CAMERA_IMAGE'
+                  result: {
+                    /** Short-lived download URL for the image. */
+                    url: string
+                    /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+                    expires_at?: string | undefined
+                    /** MIME type of the image, when known. */
+                    mime_type?: string | undefined
+                  }
+                }
+              | {
+                  /** ID of the action attempt. */
+                  action_attempt_id: string
+                  status: 'error'
+                  /** Date and time at which the action attempt was created. */
+                  created_at: string
+                  /** Result of the action attempt. Null for failed action attempts. */
+                  result: null
+                  action_type: 'GET_CAMERA_IMAGE'
+                  error:
+                    | {
+                        /** Type of the error associated with the action attempt. */
+                        type: 'uncategorized_error'
+                        /** Message for the error associated with the action attempt. */
+                        message: string
+                      }
+                    | {
+                        /** Type of the error associated with the action attempt. */
+                        type: 'action_attempt_expired'
+                        /** Message for the error associated with the action attempt. */
+                        message: string
+                      }
+                    | {
+                        type: 'image_not_found'
+                        message: string
+                      }
+                    | {
+                        type: 'image_expired'
+                        message: string
+                      }
+                }
+              | {
+                  /** ID of the action attempt. */
+                  action_attempt_id: string
+                  status: 'pending'
+                  /** Date and time at which the action attempt was created. */
+                  created_at: string
+                  /** Result of the action attempt. Null for pending action attempts. */
+                  result: null
+                  /** Errors associated with the action attempt. Null for pending action attempts. */
+                  error: null
                   /** Action attempt to track the status of locking a door. */
                   action_type: 'LOCK_DOOR'
                 }
@@ -253717,17 +265458,24 @@ export type Routes = {
                         [x: string]: string | boolean
                       }
                     | undefined
+                  /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+                  can_get_image?: boolean | undefined
+                  /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+                  can_get_clip?: boolean | undefined
                   event_type: 'camera.activated'
                   /** Whether motion detection activated the camera, if known. */
                   is_motion_detected?: boolean | undefined
                   /** Unique objects detected by the camera. Omitted when no recognized object type was detected. */
                   detected_objects?:
                     ('human' | 'vehicle' | 'package')[] | undefined
-                  /** URL to a thumbnail image captured at the time of activation. */
+                  /** URL to a thumbnail image captured at the time of activation.
+                   * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
                   image_url?: string | undefined
-                  /** URL to a short video clip captured at the time of activation. */
+                  /** URL to a short video clip captured at the time of activation.
+                   * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
                   video_url?: string | undefined
-                  /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one. */
+                  /** IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
+                   * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
                   media_ids?: string[] | undefined
                 }
               | {
@@ -253759,12 +265507,19 @@ export type Routes = {
                         [x: string]: string | boolean
                       }
                     | undefined
+                  /** Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+                  can_get_image?: boolean | undefined
+                  /** Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected. */
+                  can_get_clip?: boolean | undefined
                   event_type: 'device.doorbell_rang'
-                  /** URL to a thumbnail image captured at the time the doorbell was pressed. */
+                  /** URL to a thumbnail image captured at the time the doorbell was pressed.
+                   * @deprecated Use `/cameras/get_image` with `event_id` instead.*/
                   image_url?: string | undefined
-                  /** URL to a short video clip captured at the time the doorbell was pressed. */
+                  /** URL to a short video clip captured at the time the doorbell was pressed.
+                   * @deprecated Use `/cameras/get_clip` with `event_id` instead.*/
                   video_url?: string | undefined
-                  /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one. */
+                  /** IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.
+                   * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.*/
                   media_ids?: string[] | undefined
                 }
               | {
@@ -256046,6 +267801,128 @@ export type Routes = {
     
     See also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts). */
       action_attempt:
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_CLIP'
+            result: {
+              /** Short-lived download URL for the clip. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the clip, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_CLIP'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'clip_not_found'
+                  message: string
+                }
+              | {
+                  type: 'clip_expired'
+                  message: string
+                }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'pending'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for pending action attempts. */
+            result: null
+            /** Errors associated with the action attempt. Null for pending action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'success'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Errors associated with the action attempt. Null for successful action attempts. */
+            error: null
+            action_type: 'GET_CAMERA_IMAGE'
+            result: {
+              /** Short-lived download URL for the image. */
+              url: string
+              /** When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown. */
+              expires_at?: string | undefined
+              /** MIME type of the image, when known. */
+              mime_type?: string | undefined
+            }
+          }
+        | {
+            /** ID of the action attempt. */
+            action_attempt_id: string
+            status: 'error'
+            /** Date and time at which the action attempt was created. */
+            created_at: string
+            /** Result of the action attempt. Null for failed action attempts. */
+            result: null
+            action_type: 'GET_CAMERA_IMAGE'
+            error:
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'uncategorized_error'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  /** Type of the error associated with the action attempt. */
+                  type: 'action_attempt_expired'
+                  /** Message for the error associated with the action attempt. */
+                  message: string
+                }
+              | {
+                  type: 'image_not_found'
+                  message: string
+                }
+              | {
+                  type: 'image_expired'
+                  message: string
+                }
+          }
         | {
             /** ID of the action attempt. */
             action_attempt_id: string

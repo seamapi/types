@@ -1012,7 +1012,23 @@ export const device_name_changed_event = device_event.extend({
 
 export type DeviceNameChangedEvent = z.infer<typeof device_name_changed_event>
 
+const camera_event_media_capabilities = {
+  can_get_image: z
+    .boolean()
+    .optional()
+    .describe(
+      'Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.',
+    ),
+  can_get_clip: z
+    .boolean()
+    .optional()
+    .describe(
+      'Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.',
+    ),
+}
+
 export const camera_activated_event = device_event.extend({
+  ...camera_event_media_capabilities,
   event_type: z.literal('camera.activated'),
   is_motion_detected: z
     .boolean()
@@ -1024,22 +1040,24 @@ export const camera_activated_event = device_event.extend({
     .describe(
       'Unique objects detected by the camera. Omitted when no recognized object type was detected.',
     ),
-  image_url: z
-    .string()
-    .url()
-    .optional()
-    .describe('URL to a thumbnail image captured at the time of activation.'),
-  video_url: z
-    .string()
-    .url()
-    .optional()
-    .describe('URL to a short video clip captured at the time of activation.'),
-  media_ids: z
-    .array(z.string().uuid())
-    .optional()
-    .describe(
-      'IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.',
-    ),
+  image_url: z.string().url().optional().describe(`
+    ---
+    deprecated: Use \`/cameras/get_image\` with \`event_id\` instead.
+    ---
+    URL to a thumbnail image captured at the time of activation.
+  `),
+  video_url: z.string().url().optional().describe(`
+    ---
+    deprecated: Use \`/cameras/get_clip\` with \`event_id\` instead.
+    ---
+    URL to a short video clip captured at the time of activation.
+  `),
+  media_ids: z.array(z.string().uuid()).optional().describe(`
+    ---
+    deprecated: Use \`/cameras/get_image\` or \`/cameras/get_clip\` with \`event_id\` instead.
+    ---
+    IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use \`/media/get\` to retrieve each one.
+  `),
 }).describe(`
   ---
   route_path: /devices
@@ -1050,27 +1068,26 @@ export const camera_activated_event = device_event.extend({
 export type CameraActivatedEvent = z.infer<typeof camera_activated_event>
 
 export const device_doorbell_rang_event = device_event.extend({
+  ...camera_event_media_capabilities,
   event_type: z.literal('device.doorbell_rang'),
-  image_url: z
-    .string()
-    .url()
-    .optional()
-    .describe(
-      'URL to a thumbnail image captured at the time the doorbell was pressed.',
-    ),
-  video_url: z
-    .string()
-    .url()
-    .optional()
-    .describe(
-      'URL to a short video clip captured at the time the doorbell was pressed.',
-    ),
-  media_ids: z
-    .array(z.string().uuid())
-    .optional()
-    .describe(
-      'IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.',
-    ),
+  image_url: z.string().url().optional().describe(`
+    ---
+    deprecated: Use \`/cameras/get_image\` with \`event_id\` instead.
+    ---
+    URL to a thumbnail image captured at the time the doorbell was pressed.
+  `),
+  video_url: z.string().url().optional().describe(`
+    ---
+    deprecated: Use \`/cameras/get_clip\` with \`event_id\` instead.
+    ---
+    URL to a short video clip captured at the time the doorbell was pressed.
+  `),
+  media_ids: z.array(z.string().uuid()).optional().describe(`
+    ---
+    deprecated: Use \`/cameras/get_image\` or \`/cameras/get_clip\` with \`event_id\` instead.
+    ---
+    IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use \`/media/get\` to retrieve each one.
+  `),
 }).describe(`
   ---
   route_path: /devices
