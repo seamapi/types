@@ -162,6 +162,12 @@ export const acs_entrance_capability_flags = z.object({
     .describe(
       'Indicates whether the ACS entrance can be unlocked with cloud key credentials.',
     ),
+  can_unlock_with_qr_code: z
+    .boolean()
+    .optional()
+    .describe(
+      'Indicates whether the ACS entrance can be unlocked with QR code credentials.',
+    ),
   can_belong_to_reservation: z
     .boolean()
     .optional()

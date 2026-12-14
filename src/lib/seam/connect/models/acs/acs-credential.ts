@@ -29,6 +29,7 @@ export const acs_credential_access_method_type = z.enum([
   'card',
   'mobile_key',
   'cloud_key',
+  'qr_code',
 ])
 
 export type AcsCredentialExternalType = z.infer<
@@ -246,7 +247,7 @@ const common_acs_credential = z.object({
       'Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card.',
     ),
   access_method: acs_credential_access_method_type.describe(
-    'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
+    'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
   ),
   external_type: acs_credential_external_type
     .optional()
