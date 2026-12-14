@@ -2245,8 +2245,8 @@ const openapi: OpenAPISpec = {
                 },
                 mode: {
                   description:
-                    'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                  enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                    'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                  enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                   type: 'string',
                 },
               },
@@ -2825,8 +2825,8 @@ const openapi: OpenAPISpec = {
           },
           mode: {
             description:
-              'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-            enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+              'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+            enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
             type: 'string',
           },
           pending_mutations: {
@@ -3886,8 +3886,8 @@ const openapi: OpenAPISpec = {
         properties: {
           access_method: {
             description:
-              'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-            enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+              'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+            enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
             type: 'string',
           },
           acs_credential_id: {
@@ -4695,6 +4695,11 @@ const openapi: OpenAPISpec = {
           can_unlock_with_mobile_key: {
             description:
               'Indicates whether the ACS entrance can be unlocked with mobile key credentials.',
+            type: 'boolean',
+          },
+          can_unlock_with_qr_code: {
+            description:
+              'Indicates whether the ACS entrance can be unlocked with QR code credentials.',
             type: 'boolean',
           },
           connected_account_id: {
@@ -7124,8 +7129,14 @@ const openapi: OpenAPISpec = {
                         properties: {
                           access_method: {
                             description:
-                              'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                            enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                              'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                            enum: [
+                              'code',
+                              'card',
+                              'mobile_key',
+                              'cloud_key',
+                              'qr_code',
+                            ],
                             type: 'string',
                           },
                           acs_credential_id: {
@@ -7677,8 +7688,14 @@ const openapi: OpenAPISpec = {
                         properties: {
                           access_method: {
                             description:
-                              'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                            enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                              'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                            enum: [
+                              'code',
+                              'card',
+                              'mobile_key',
+                              'cloud_key',
+                              'qr_code',
+                            ],
                             type: 'string',
                           },
                           acs_credential_id: {
@@ -8503,8 +8520,14 @@ const openapi: OpenAPISpec = {
                     properties: {
                       access_method: {
                         description:
-                          'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                        enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                          'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                        enum: [
+                          'code',
+                          'card',
+                          'mobile_key',
+                          'cloud_key',
+                          'qr_code',
+                        ],
                         type: 'string',
                       },
                       acs_credential_id: {
@@ -9053,8 +9076,14 @@ const openapi: OpenAPISpec = {
                     properties: {
                       access_method: {
                         description:
-                          'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                        enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                          'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                        enum: [
+                          'code',
+                          'card',
+                          'mobile_key',
+                          'cloud_key',
+                          'qr_code',
+                        ],
                         type: 'string',
                       },
                       acs_credential_id: {
@@ -9913,8 +9942,14 @@ const openapi: OpenAPISpec = {
                 properties: {
                   access_method: {
                     description:
-                      'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                    enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                      'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                    enum: [
+                      'code',
+                      'card',
+                      'mobile_key',
+                      'cloud_key',
+                      'qr_code',
+                    ],
                     type: 'string',
                   },
                   acs_credential_id: {
@@ -10776,8 +10811,14 @@ const openapi: OpenAPISpec = {
                   },
                   mode: {
                     description:
-                      'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                    enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                      'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                    enum: [
+                      'code',
+                      'card',
+                      'mobile_key',
+                      'cloud_key',
+                      'qr_code',
+                    ],
                     type: 'string',
                   },
                   pending_mutations: {
@@ -29517,8 +29558,8 @@ const openapi: OpenAPISpec = {
               },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -29583,8 +29624,8 @@ const openapi: OpenAPISpec = {
               event_type: { enum: ['access_method.revoked'], type: 'string' },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -29653,8 +29694,8 @@ const openapi: OpenAPISpec = {
               },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -29725,8 +29766,8 @@ const openapi: OpenAPISpec = {
               },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -29801,8 +29842,8 @@ const openapi: OpenAPISpec = {
               },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -29867,8 +29908,8 @@ const openapi: OpenAPISpec = {
               event_type: { enum: ['access_method.created'], type: 'string' },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -29937,8 +29978,8 @@ const openapi: OpenAPISpec = {
               },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -30007,8 +30048,8 @@ const openapi: OpenAPISpec = {
               },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -30077,8 +30118,8 @@ const openapi: OpenAPISpec = {
               },
               mode: {
                 description:
-                  'Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.',
-                enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                  'Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.',
+                enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                 type: 'string',
               },
               occurred_at: {
@@ -39597,8 +39638,14 @@ const openapi: OpenAPISpec = {
                     properties: {
                       access_method: {
                         description:
-                          'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                        enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                          'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                        enum: [
+                          'code',
+                          'card',
+                          'mobile_key',
+                          'cloud_key',
+                          'qr_code',
+                        ],
                         type: 'string',
                       },
                       acs_credential_id: { nullable: true, type: 'string' },
@@ -39795,6 +39842,11 @@ const openapi: OpenAPISpec = {
                             can_unlock_with_mobile_key: {
                               description:
                                 'Indicates whether the ACS entrance can be unlocked with mobile key credentials.',
+                              type: 'boolean',
+                            },
+                            can_unlock_with_qr_code: {
+                              description:
+                                'Indicates whether the ACS entrance can be unlocked with QR code credentials.',
                               type: 'boolean',
                             },
                             connected_account_id: {
@@ -43581,8 +43633,8 @@ const openapi: OpenAPISpec = {
                 },
                 mode: {
                   description:
-                    'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                  enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                    'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                  enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
                   type: 'string',
                 },
               },
@@ -44142,8 +44194,8 @@ const openapi: OpenAPISpec = {
           },
           mode: {
             description:
-              'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-            enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+              'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+            enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
             type: 'string',
           },
           pending_mutations: {
@@ -45198,8 +45250,8 @@ const openapi: OpenAPISpec = {
         properties: {
           access_method: {
             description:
-              'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-            enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+              'Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+            enum: ['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'],
             type: 'string',
           },
           acs_credential_id: {
@@ -51152,8 +51204,14 @@ const openapi: OpenAPISpec = {
                             },
                             mode: {
                               description:
-                                'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                              enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                                'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                              enum: [
+                                'code',
+                                'card',
+                                'mobile_key',
+                                'cloud_key',
+                                'qr_code',
+                              ],
                               type: 'string',
                             },
                           },
@@ -51720,8 +51778,14 @@ const openapi: OpenAPISpec = {
                         },
                         mode: {
                           description:
-                            'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
-                          enum: ['code', 'card', 'mobile_key', 'cloud_key'],
+                            'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
+                          enum: [
+                            'code',
+                            'card',
+                            'mobile_key',
+                            'cloud_key',
+                            'qr_code',
+                          ],
                           type: 'string',
                         },
                       },

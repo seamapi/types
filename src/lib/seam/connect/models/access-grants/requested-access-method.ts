@@ -5,9 +5,9 @@ import { datetime } from '../datetime.js'
 export const requested_access_method = z.object({
   display_name: z.string().describe('Display name of the access method.'),
   mode: z
-    .enum(['code', 'card', 'mobile_key', 'cloud_key'])
+    .enum(['code', 'card', 'mobile_key', 'cloud_key', 'qr_code'])
     .describe(
-      'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.',
+      'Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.',
     ),
   code: z
     .string()
