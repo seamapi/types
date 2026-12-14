@@ -65760,9 +65760,13 @@ export type Routes = {
                         is_issued?: boolean | undefined
                         /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
                         issued_at?: (string | undefined) | null
-                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
                         access_method:
-                          'code' | 'card' | 'mobile_key' | 'cloud_key'
+                          | 'code'
+                          | 'card'
+                          | 'mobile_key'
+                          | 'cloud_key'
+                          | 'qr_code'
                         /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
                         external_type?:
                           | (
@@ -65959,9 +65963,13 @@ export type Routes = {
                         is_issued?: boolean | undefined
                         /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
                         issued_at?: (string | undefined) | null
-                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
                         access_method:
-                          'code' | 'card' | 'mobile_key' | 'cloud_key'
+                          | 'code'
+                          | 'card'
+                          | 'mobile_key'
+                          | 'cloud_key'
+                          | 'qr_code'
                         /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
                         external_type?:
                           | (
@@ -66247,8 +66255,9 @@ export type Routes = {
                   is_issued?: boolean | undefined
                   /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
                   issued_at?: (string | undefined) | null
-                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
-                  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
+                  access_method:
+                    'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
                   /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
                   external_type?:
                     | (
@@ -66445,8 +66454,9 @@ export type Routes = {
                   is_issued?: boolean | undefined
                   /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
                   issued_at?: (string | undefined) | null
-                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
-                  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
+                  access_method:
+                    'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
                   /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
                   external_type?:
                     | (
@@ -66739,8 +66749,9 @@ export type Routes = {
               is_issued?: boolean | undefined
               /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
               issued_at?: (string | undefined) | null
-              /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
-              access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+              /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
+              access_method:
+                'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
               /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
               external_type?:
                 | (
@@ -66969,8 +66980,8 @@ export type Routes = {
               access_method_id: string
               /** Display name of the access method. */
               display_name: string
-              /** Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
-              mode: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+              /** Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
+              mode: 'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
               /** Date and time at which the access method was created. */
               created_at: string
               /** Date and time at which the access method was issued. */
@@ -68917,9 +68928,13 @@ export type Routes = {
                         is_issued?: boolean | undefined
                         /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
                         issued_at?: (string | undefined) | null
-                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
                         access_method:
-                          'code' | 'card' | 'mobile_key' | 'cloud_key'
+                          | 'code'
+                          | 'card'
+                          | 'mobile_key'
+                          | 'cloud_key'
+                          | 'qr_code'
                         /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
                         external_type?:
                           | (
@@ -69116,9 +69131,13 @@ export type Routes = {
                         is_issued?: boolean | undefined
                         /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
                         issued_at?: (string | undefined) | null
-                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
+                        /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
                         access_method:
-                          'code' | 'card' | 'mobile_key' | 'cloud_key'
+                          | 'code'
+                          | 'card'
+                          | 'mobile_key'
+                          | 'cloud_key'
+                          | 'qr_code'
                         /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
                         external_type?:
                           | (
@@ -69404,8 +69423,9 @@ export type Routes = {
                   is_issued?: boolean | undefined
                   /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
                   issued_at?: (string | undefined) | null
-                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
-                  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
+                  access_method:
+                    'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
                   /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
                   external_type?:
                     | (
@@ -69602,8 +69622,9 @@ export type Routes = {
                   is_issued?: boolean | undefined
                   /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
                   issued_at?: (string | undefined) | null
-                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
-                  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+                  /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
+                  access_method:
+                    'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
                   /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
                   external_type?:
                     | (
@@ -69896,8 +69917,9 @@ export type Routes = {
               is_issued?: boolean | undefined
               /** Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) was encoded onto a card. */
               issued_at?: (string | undefined) | null
-              /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
-              access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+              /** Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
+              access_method:
+                'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
               /** Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`. */
               external_type?:
                 | (
@@ -70126,8 +70148,8 @@ export type Routes = {
               access_method_id: string
               /** Display name of the access method. */
               display_name: string
-              /** Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`. */
-              mode: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+              /** Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`. */
+              mode: 'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
               /** Date and time at which the access method was created. */
               created_at: string
               /** Date and time at which the access method was issued. */
