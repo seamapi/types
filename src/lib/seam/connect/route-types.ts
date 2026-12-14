@@ -67002,7 +67002,7 @@ export type Routes = {
               is_assignment_required?: boolean | undefined
               /** Indicates whether the access method is ready for card assignment. This is true when the access method is in card mode, has not yet been issued, and the system supports credential assignment. */
               is_ready_for_assignment?: boolean | undefined
-              /** The actual PIN code for code access methods. */
+              /** The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN. */
               code?: (string | null) | undefined
               /** Warnings associated with the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). */
               warnings: (
@@ -70170,7 +70170,7 @@ export type Routes = {
               is_assignment_required?: boolean | undefined
               /** Indicates whether the access method is ready for card assignment. This is true when the access method is in card mode, has not yet been issued, and the system supports credential assignment. */
               is_ready_for_assignment?: boolean | undefined
-              /** The actual PIN code for code access methods. */
+              /** The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN. */
               code?: (string | null) | undefined
               /** Warnings associated with the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). */
               warnings: (
