@@ -75869,6 +75869,45 @@ const openapi: OpenAPISpec = {
         'x-undocumented': 'Internal endpoint for Console',
       },
     },
+    '/seam/console/v1/workspace/feature_flags/enable_access_code_deadline_lifecycle':
+      {
+        post: {
+          description:
+            'Enables the new access code lifecycle for the workspace. Only a workspace owner can enable it, and it cannot be disabled.',
+          operationId:
+            'seamConsoleV1WorkspaceFeatureFlagsEnableAccessCodeDeadlineLifecyclePost',
+          responses: {
+            '200': {
+              content: {
+                'application/json': {
+                  schema: {
+                    properties: { ok: { type: 'boolean' } },
+                    required: ['ok'],
+                    type: 'object',
+                  },
+                },
+              },
+              description: 'OK',
+            },
+            '400': { description: 'Bad Request' },
+            '401': { description: 'Unauthorized' },
+          },
+          security: [{ console_session_with_workspace: [] }],
+          summary:
+            '/seam/console/v1/workspace/feature_flags/enable_access_code_deadline_lifecycle',
+          tags: [],
+          'x-fern-sdk-group-name': [
+            'seam',
+            'console',
+            'v1',
+            'workspace',
+            'feature_flags',
+          ],
+          'x-fern-sdk-method-name': 'enable_access_code_deadline_lifecycle',
+          'x-response-key': null,
+          'x-undocumented': 'Internal endpoint for Console',
+        },
+      },
     '/seam/console/v1/workspace/feature_flags/list': {
       get: {
         description: 'Lists the workspace feature flags the Console reads.',
