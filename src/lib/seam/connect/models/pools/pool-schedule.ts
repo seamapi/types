@@ -117,7 +117,6 @@ export const pool_schedule = z.object({
 }).describe(`
   ---
   route_path: /pools/schedules
-  undocumented: Unreleased.
   ---
   Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. Pool heating needs circulating water, and Seam never starts pumps or moves valves.
 `)
