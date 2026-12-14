@@ -54,6 +54,7 @@ export const media = z.object({
 }).describe(`
   ---
   route_path: /media
+  deprecated: Use \`/cameras/get_clip\` or \`/cameras/get_image\` with \`event_id\` instead.
   ---
   Represents a piece of media, such as a video clip or a thumbnail image, that a device captured for an event. Media is in beta.
 `)

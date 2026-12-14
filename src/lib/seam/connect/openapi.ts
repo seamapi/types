@@ -6635,6 +6635,358 @@ const openapi: OpenAPISpec = {
           'Represents an action attempt that enables you to keep track of the progress of your action that affects a physical device or system.actions against a device. Action attempts are useful because the physical world is intrinsically asynchronous.\n\nWhen you request for a device to perform an action, the Seam API immediately returns an action attempt object. In the background, the Seam API performs the action.\n\nSee also [Action Attempts](https://www.seam.co/docs/core-concepts/action-attempts).',
         oneOf: [
           {
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: { enum: ['GET_CAMERA_CLIP'], type: 'string' },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['pending'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'error',
+              'action_type',
+            ],
+            type: 'object',
+          },
+          {
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: { enum: ['GET_CAMERA_CLIP'], type: 'string' },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for successful action attempts.',
+                nullable: true,
+              },
+              result: {
+                properties: {
+                  expires_at: {
+                    description:
+                      'When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown.',
+                    format: 'date-time',
+                    type: 'string',
+                  },
+                  mime_type: {
+                    description: 'MIME type of the clip, when known.',
+                    type: 'string',
+                  },
+                  url: {
+                    description: 'Short-lived download URL for the clip.',
+                    format: 'uri',
+                    type: 'string',
+                  },
+                },
+                required: ['url'],
+                type: 'object',
+              },
+              status: { enum: ['success'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'error',
+              'action_type',
+              'result',
+            ],
+            type: 'object',
+          },
+          {
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: { enum: ['GET_CAMERA_CLIP'], type: 'string' },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                oneOf: [
+                  {
+                    description:
+                      "Error that doesn't fit into other specific error categories.",
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['uncategorized_error'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description: 'Error to indicate an expired action attempt.',
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['action_attempt_expired'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    properties: {
+                      message: { type: 'string' },
+                      type: { enum: ['clip_not_found'], type: 'string' },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    properties: {
+                      message: { type: 'string' },
+                      type: { enum: ['clip_expired'], type: 'string' },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                ],
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for failed action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['error'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'action_type',
+              'error',
+            ],
+            type: 'object',
+          },
+          {
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: { enum: ['GET_CAMERA_IMAGE'], type: 'string' },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['pending'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'error',
+              'action_type',
+            ],
+            type: 'object',
+          },
+          {
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: { enum: ['GET_CAMERA_IMAGE'], type: 'string' },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for successful action attempts.',
+                nullable: true,
+              },
+              result: {
+                properties: {
+                  expires_at: {
+                    description:
+                      'When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown.',
+                    format: 'date-time',
+                    type: 'string',
+                  },
+                  mime_type: {
+                    description: 'MIME type of the image, when known.',
+                    type: 'string',
+                  },
+                  url: {
+                    description: 'Short-lived download URL for the image.',
+                    format: 'uri',
+                    type: 'string',
+                  },
+                },
+                required: ['url'],
+                type: 'object',
+              },
+              status: { enum: ['success'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'error',
+              'action_type',
+              'result',
+            ],
+            type: 'object',
+          },
+          {
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: { enum: ['GET_CAMERA_IMAGE'], type: 'string' },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                oneOf: [
+                  {
+                    description:
+                      "Error that doesn't fit into other specific error categories.",
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['uncategorized_error'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description: 'Error to indicate an expired action attempt.',
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['action_attempt_expired'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    properties: {
+                      message: { type: 'string' },
+                      type: { enum: ['image_not_found'], type: 'string' },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    properties: {
+                      message: { type: 'string' },
+                      type: { enum: ['image_expired'], type: 'string' },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                ],
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for failed action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['error'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'action_type',
+              'error',
+            ],
+            type: 'object',
+          },
+          {
             description: 'Locking a door is pending.',
             properties: {
               action_attempt_id: {
@@ -36872,6 +37224,16 @@ const openapi: OpenAPISpec = {
             description:
               'A camera was activated, for example, by motion detection. For Ring cameras, this event is available only in the Seam Console, not through the API or webhooks.',
             properties: {
+              can_get_clip: {
+                description:
+                  'Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.',
+                type: 'boolean',
+              },
+              can_get_image: {
+                description:
+                  'Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.',
+                type: 'boolean',
+              },
               connected_account_custom_metadata: {
                 additionalProperties: {
                   oneOf: [{ type: 'string' }, { type: 'boolean' }],
@@ -36930,10 +37292,13 @@ const openapi: OpenAPISpec = {
               },
               event_type: { enum: ['camera.activated'], type: 'string' },
               image_url: {
+                deprecated: true,
                 description:
                   'URL to a thumbnail image captured at the time of activation.',
                 format: 'uri',
                 type: 'string',
+                'x-deprecated':
+                  'Use `/cameras/get_image` with `event_id` instead.',
               },
               is_motion_detected: {
                 description:
@@ -36941,10 +37306,13 @@ const openapi: OpenAPISpec = {
                 type: 'boolean',
               },
               media_ids: {
+                deprecated: true,
                 description:
                   'IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.',
                 items: { format: 'uuid', type: 'string' },
                 type: 'array',
+                'x-deprecated':
+                  'Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.',
               },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
@@ -36952,10 +37320,13 @@ const openapi: OpenAPISpec = {
                 type: 'string',
               },
               video_url: {
+                deprecated: true,
                 description:
                   'URL to a short video clip captured at the time of activation.',
                 format: 'uri',
                 type: 'string',
+                'x-deprecated':
+                  'Use `/cameras/get_clip` with `event_id` instead.',
               },
               workspace_id: {
                 description: 'ID of the workspace associated with the event.',
@@ -36980,6 +37351,16 @@ const openapi: OpenAPISpec = {
             description:
               'A doorbell button was pressed on a device. For Ring cameras, this event is available only in the Seam Console, not through the API or webhooks.',
             properties: {
+              can_get_clip: {
+                description:
+                  'Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.',
+                type: 'boolean',
+              },
+              can_get_image: {
+                description:
+                  'Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.',
+                type: 'boolean',
+              },
               connected_account_custom_metadata: {
                 additionalProperties: {
                   oneOf: [{ type: 'string' }, { type: 'boolean' }],
@@ -37029,16 +37410,22 @@ const openapi: OpenAPISpec = {
               },
               event_type: { enum: ['device.doorbell_rang'], type: 'string' },
               image_url: {
+                deprecated: true,
                 description:
                   'URL to a thumbnail image captured at the time the doorbell was pressed.',
                 format: 'uri',
                 type: 'string',
+                'x-deprecated':
+                  'Use `/cameras/get_image` with `event_id` instead.',
               },
               media_ids: {
+                deprecated: true,
                 description:
                   'IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.',
                 items: { format: 'uuid', type: 'string' },
                 type: 'array',
+                'x-deprecated':
+                  'Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.',
               },
               occurred_at: {
                 description: 'Date and time at which the event occurred.',
@@ -37046,10 +37433,13 @@ const openapi: OpenAPISpec = {
                 type: 'string',
               },
               video_url: {
+                deprecated: true,
                 description:
                   'URL to a short video clip captured at the time the doorbell was pressed.',
                 format: 'uri',
                 type: 'string',
+                'x-deprecated':
+                  'Use `/cameras/get_clip` with `event_id` instead.',
               },
               workspace_id: {
                 description: 'ID of the workspace associated with the event.',
@@ -37824,6 +38214,7 @@ const openapi: OpenAPISpec = {
         'x-undocumented': 'Unreleased.',
       },
       media: {
+        deprecated: true,
         description:
           'Represents a piece of media, such as a video clip or a thumbnail image, that a device captured for an event. Media is in beta.',
         properties: {
@@ -37905,6 +38296,8 @@ const openapi: OpenAPISpec = {
           'created_at',
         ],
         type: 'object',
+        'x-deprecated':
+          'Use `/cameras/get_clip` or `/cameras/get_image` with `event_id` instead.',
         'x-route-path': '/media',
       },
       noise_threshold: {
@@ -57056,6 +57449,8 @@ const openapi: OpenAPISpec = {
                 'Types of the action attempts that you want to list, such as `LOCK_DOOR` and `UNLOCK_DOOR`.',
               items: {
                 enum: [
+                  'GET_CAMERA_CLIP',
+                  'GET_CAMERA_IMAGE',
                   'LOCK_DOOR',
                   'UNLOCK_DOOR',
                   'SCAN_CREDENTIAL',
@@ -57299,6 +57694,128 @@ const openapi: OpenAPISpec = {
         'x-response-key': 'bridges',
         'x-title': 'List Seam Bridges',
         'x-undocumented': 'Not yet for customer use.',
+      },
+    },
+    '/cameras/get_clip': {
+      post: {
+        description:
+          'Retrieves a short video clip captured for a camera event. Use the returned action attempt to track provider-hosted media retrieval.',
+        operationId: 'camerasGetClipPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  event_id: {
+                    description:
+                      'ID of the camera event whose clip you want to retrieve.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                },
+                required: ['event_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    action_attempt: {
+                      $ref: '#/components/schemas/action_attempt',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['action_attempt', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session: [] },
+          { client_session_with_customer: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/cameras/get_clip',
+        tags: [],
+        'x-action-attempt-type': 'GET_CAMERA_CLIP',
+        'x-fern-sdk-group-name': ['cameras'],
+        'x-fern-sdk-method-name': 'get_clip',
+        'x-fern-sdk-return-value': 'action_attempt',
+        'x-response-key': 'action_attempt',
+        'x-title': 'Get a Camera Clip',
+      },
+    },
+    '/cameras/get_image': {
+      post: {
+        description:
+          'Retrieves a representative still image captured for a camera event. Use the returned action attempt to track provider-hosted media retrieval.',
+        operationId: 'camerasGetImagePost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  event_id: {
+                    description:
+                      'ID of the camera event whose image you want to retrieve.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                },
+                required: ['event_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    action_attempt: {
+                      $ref: '#/components/schemas/action_attempt',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['action_attempt', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session: [] },
+          { client_session_with_customer: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/cameras/get_image',
+        tags: [],
+        'x-action-attempt-type': 'GET_CAMERA_IMAGE',
+        'x-fern-sdk-group-name': ['cameras'],
+        'x-fern-sdk-method-name': 'get_image',
+        'x-fern-sdk-return-value': 'action_attempt',
+        'x-response-key': 'action_attempt',
+        'x-title': 'Get a Camera Image',
       },
     },
     '/cameras/live_views/create': {
@@ -66971,6 +67488,8 @@ const openapi: OpenAPISpec = {
         ],
         summary: '/media/get',
         tags: [],
+        'x-deprecated':
+          'Use `/cameras/get_clip` or `/cameras/get_image` with `event_id` instead.',
         'x-fern-sdk-group-name': ['media'],
         'x-fern-sdk-method-name': 'get',
         'x-fern-sdk-return-value': 'media',
