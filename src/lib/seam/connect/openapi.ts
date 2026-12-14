@@ -2672,7 +2672,8 @@ const openapi: OpenAPISpec = {
             type: 'string',
           },
           code: {
-            description: 'The actual PIN code for code access methods.',
+            description:
+              'The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN.',
             nullable: true,
             type: 'string',
           },
@@ -11008,7 +11009,8 @@ const openapi: OpenAPISpec = {
                     type: 'string',
                   },
                   code: {
-                    description: 'The actual PIN code for code access methods.',
+                    description:
+                      'The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN.',
                     nullable: true,
                     type: 'string',
                   },
