@@ -27,7 +27,7 @@ const provider_issue = common_access_code_error.extend({
     ---
     resource_type: access_code
     ---
-    Indicates a provider-specific issue that prevents the access code from being set or managed. Check the error message for details.
+    Indicates an issue with the device provider that prevents Seam from setting or managing the access code. Seam sets this error only when it knows the cause. The error message describes the cause and what to do.
     `)
 
 const modified_field = z.object({
@@ -383,7 +383,9 @@ const unknown_issue_with_access_code = common_access_code_warning
       .literal('unknown_issue_with_access_code')
       .describe(warning_code_description),
   })
-  .describe('An unknown issue occurred with the access code.')
+  .describe(
+    'Indicates that the device provider returned an error that Seam does not recognize, so Seam cannot name the cause. Appears only when an operation on the access code is also delayed or has failed.',
+  )
 
 const access_code_warning = z
   .discriminatedUnion('warning_code', [
