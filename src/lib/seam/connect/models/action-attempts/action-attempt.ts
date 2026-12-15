@@ -11,6 +11,7 @@ import {
   get_camera_clip_action_attempt,
   get_camera_image_action_attempt,
 } from './get-camera-media.js'
+import { get_qr_code_action_attempt } from './get-qr-code.js'
 import { lock_door_action_attempt } from './lock-door.js'
 import { pause_speaker_playback_action_attempt } from './pause-speaker-playback.js'
 import { play_speaker_audio_clip_action_attempt } from './play-speaker-audio-clip.js'
@@ -40,6 +41,7 @@ export const action_attempt = z.union([
   ...encode_credential_action_attempt.options,
   ...scan_to_assign_credential_action_attempt.options,
   ...assign_credential_action_attempt.options,
+  ...get_qr_code_action_attempt.options,
   ...reset_sandbox_workspace_action_attempt.options,
   ...set_fan_mode_action_attempt.options,
   ...set_hvac_mode_action_attempt.options,

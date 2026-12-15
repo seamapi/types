@@ -11761,6 +11761,207 @@ const openapi: OpenAPISpec = {
             type: 'object',
           },
           {
+            description: 'Getting the QR code of an access method is pending.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of getting the current QR code of an access method.',
+                enum: ['GET_QR_CODE'],
+                type: 'string',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['pending'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'error',
+              'action_type',
+            ],
+            type: 'object',
+          },
+          {
+            description: 'Getting the QR code of an access method succeeded.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of getting the current QR code of an access method.',
+                enum: ['GET_QR_CODE'],
+                type: 'string',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for successful action attempts.',
+                nullable: true,
+              },
+              result: {
+                description:
+                  'Result of getting the QR code of an access method.',
+                properties: {
+                  access_method_id: {
+                    description:
+                      'ID of the access method that the QR code belongs to.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                  expires_at: {
+                    description:
+                      'Date and time at which the QR code stops working. Request a new QR code shortly before then. Omitted when the QR code does not change, in which case you can print or email it.',
+                    format: 'date-time',
+                    type: 'string',
+                  },
+                  svg: {
+                    description:
+                      'QR code as SVG markup, black on white, with a logo in the middle. Anyone who has it can open the door. Returned when you get the action attempt, for at most 10 minutes after it succeeds. Omitted when you list action attempts.',
+                    type: 'string',
+                  },
+                },
+                required: ['access_method_id'],
+                type: 'object',
+              },
+              status: { enum: ['success'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'error',
+              'action_type',
+              'result',
+            ],
+            type: 'object',
+          },
+          {
+            description: 'Getting the QR code of an access method failed.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of getting the current QR code of an access method.',
+                enum: ['GET_QR_CODE'],
+                type: 'string',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                oneOf: [
+                  {
+                    description:
+                      "Error that doesn't fit into other specific error categories.",
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['uncategorized_error'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description: 'Error to indicate an expired action attempt.',
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['action_attempt_expired'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description:
+                      'Error to indicate that the QR code cannot be shown.',
+                    properties: {
+                      message: {
+                        description:
+                          'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Error type to indicate that the QR code cannot be shown. The access method is not issued yet or was revoked, its Access Grant has ended, or the QR code that this action attempt returned has expired.',
+                        enum: ['qr_code_unavailable'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                ],
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for failed action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['error'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'action_type',
+              'error',
+            ],
+            type: 'object',
+          },
+          {
             description: 'Resetting a sandbox workspace is pending.',
             properties: {
               action_attempt_id: {
@@ -52791,6 +52992,67 @@ const openapi: OpenAPISpec = {
         'x-title': 'Get an Access Method',
       },
     },
+    '/access_methods/get_qr_code': {
+      post: {
+        description:
+          'Gets the current QR code of a specified `qr_code` access method. Returns an [action attempt](https://www.seam.co/docs/core-concepts/action-attempts) whose result contains the QR code as an SVG image.',
+        operationId: 'accessMethodsGetQrCodePost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  access_method_id: {
+                    description:
+                      'ID of the `qr_code` access method whose QR code to get.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                },
+                required: ['access_method_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    action_attempt: {
+                      $ref: '#/components/schemas/action_attempt',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['action_attempt', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+          { client_session_with_customer_ro: [] },
+        ],
+        summary: '/access_methods/get_qr_code',
+        tags: [],
+        'x-action-attempt-type': 'GET_QR_CODE',
+        'x-fern-sdk-group-name': ['access_methods'],
+        'x-fern-sdk-method-name': 'get_qr_code',
+        'x-fern-sdk-return-value': 'action_attempt',
+        'x-response-key': 'action_attempt',
+        'x-title': 'Get the QR Code of an Access Method',
+      },
+    },
     '/access_methods/get_related': {
       get: {
         description:
@@ -57458,6 +57720,7 @@ const openapi: OpenAPISpec = {
                   'ENCODE_CREDENTIAL',
                   'SCAN_TO_ASSIGN_CREDENTIAL',
                   'ASSIGN_CREDENTIAL',
+                  'GET_QR_CODE',
                   'RESET_SANDBOX_WORKSPACE',
                   'SET_FAN_MODE',
                   'SET_HVAC_MODE',
