@@ -58750,7 +58750,7 @@ const openapi: OpenAPISpec = {
                   },
                   customization_profile_id: {
                     description:
-                      "ID of the customization profile whose theme, logo and message overrides Connect Webview v2 uses: a workspace-level profile, or one owned by the Connect Webview's customer. Defaults to the customer's customization profile, then to the workspace's default profile.",
+                      "ID of the customization profile whose theme and message overrides Connect Webview v2 uses: a workspace-level profile, or one owned by the Connect Webview's customer. The profile's logo is used only when the workspace and its organization don't have one. Defaults to the customer's customization profile, then to the workspace's default profile.",
                     format: 'uuid',
                     type: 'string',
                     'x-undocumented':
@@ -59096,6 +59096,14 @@ const openapi: OpenAPISpec = {
                     description:
                       'URL that you want to redirect the user to after the provider login is complete.',
                     type: 'string',
+                  },
+                  customization_profile_id: {
+                    description:
+                      "ID of the customization profile whose theme and message overrides Connect Webview v2 uses: a workspace-level profile, or one owned by the connected account's customer. The profile's logo is used only when the workspace and its organization don't have one. Defaults to the customer's customization profile, then to the workspace's default profile.",
+                    format: 'uuid',
+                    type: 'string',
+                    'x-undocumented':
+                      'Applies to Connect Webview v2, which is unreleased, as are customization profiles.',
                   },
                   locale: {
                     description:
