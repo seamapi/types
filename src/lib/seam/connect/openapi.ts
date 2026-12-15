@@ -17594,6 +17594,18 @@ const openapi: OpenAPISpec = {
                 description:
                   "Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`.",
                 properties: {
+                  accent: {
+                    description:
+                      'Hovered rows, such as brands and devices. Defaults to `muted`.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  accent_foreground: {
+                    description:
+                      'Text color on `accent`. Defaults to `foreground`.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
                   background: {
                     description: 'Page background.',
                     maxLength: 100,
@@ -17681,6 +17693,18 @@ const openapi: OpenAPISpec = {
                 description:
                   'Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default.',
                 properties: {
+                  accent: {
+                    description:
+                      'Hovered rows, such as brands and devices. Defaults to `muted`.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
+                  accent_foreground: {
+                    description:
+                      'Text color on `accent`. Defaults to `foreground`.',
+                    maxLength: 100,
+                    type: 'string',
+                  },
                   background: {
                     description: 'Page background.',
                     maxLength: 100,
@@ -92780,6 +92804,18 @@ const openapi: OpenAPISpec = {
                         description:
                           "Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`.",
                         properties: {
+                          accent: {
+                            description:
+                              'Hovered rows, such as brands and devices. Defaults to `muted`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          accent_foreground: {
+                            description:
+                              'Text color on `accent`. Defaults to `foreground`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
                           background: {
                             description: 'Page background.',
                             maxLength: 100,
@@ -92867,6 +92903,18 @@ const openapi: OpenAPISpec = {
                         description:
                           'Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default.',
                         properties: {
+                          accent: {
+                            description:
+                              'Hovered rows, such as brands and devices. Defaults to `muted`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          accent_foreground: {
+                            description:
+                              'Text color on `accent`. Defaults to `foreground`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
                           background: {
                             description: 'Page background.',
                             maxLength: 100,
@@ -93694,6 +93742,18 @@ const openapi: OpenAPISpec = {
                         description:
                           "Dark-mode colors, in the same form as `light`, used when the user's device is in dark mode. When omitted, dark mode uses the Seam default, keeping a `primary` set in `light` together with its `primary_foreground` and `ring`.",
                         properties: {
+                          accent: {
+                            description:
+                              'Hovered rows, such as brands and devices. Defaults to `muted`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          accent_foreground: {
+                            description:
+                              'Text color on `accent`. Defaults to `foreground`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
                           background: {
                             description: 'Page background.',
                             maxLength: 100,
@@ -93781,6 +93841,18 @@ const openapi: OpenAPISpec = {
                         description:
                           'Light-mode colors. Values are CSS colors in hex, `oklch()`, `rgb()`, or `hsl()` form. Colors you omit use the Seam default.',
                         properties: {
+                          accent: {
+                            description:
+                              'Hovered rows, such as brands and devices. Defaults to `muted`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
+                          accent_foreground: {
+                            description:
+                              'Text color on `accent`. Defaults to `foreground`.',
+                            maxLength: 100,
+                            type: 'string',
+                          },
                           background: {
                             description: 'Page background.',
                             maxLength: 100,
