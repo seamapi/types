@@ -168146,6 +168146,8 @@ export type Routes = {
       collection_key?: string | undefined
       /** Connected account to scope auto-mapping to. Filters partner resources by the matching connector and limits available devices/entrances to this account. */
       connected_account_id?: string | undefined
+      /** Whether to match suggested devices and entrances to the spaces that Seam auto-maps from partner resources. Defaults to `true`. If `false`, Seam skips matching and returns each auto-mapped space as a draft with no devices or entrances. */
+      will_include_suggestions?: boolean | undefined
     }
     formData: {}
     jsonResponse: {

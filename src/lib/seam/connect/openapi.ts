@@ -85230,6 +85230,15 @@ const openapi: OpenAPISpec = {
               type: 'string',
             },
           },
+          {
+            in: 'query',
+            name: 'will_include_suggestions',
+            schema: {
+              description:
+                'Whether to match suggested devices and entrances to the spaces that Seam auto-maps from partner resources. Defaults to `true`. If `false`, Seam skips matching and returns each auto-mapped space as a draft with no devices or entrances.',
+              type: 'boolean',
+            },
+          },
         ],
         responses: {
           '200': {
