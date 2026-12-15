@@ -116,6 +116,14 @@ const connect_webview_theme_colors = z
       .optional()
       .describe('Subtle backgrounds, such as notices and empty states.'),
     muted_foreground: css_color.optional().describe('Secondary text.'),
+    accent: css_color
+      .optional()
+      .describe(
+        'Hovered rows, such as brands and devices. Defaults to `muted`.',
+      ),
+    accent_foreground: css_color
+      .optional()
+      .describe('Text color on `accent`. Defaults to `foreground`.'),
     border: css_color.optional().describe('Borders and dividers.'),
     input: css_color.optional().describe('Input borders.'),
     primary: css_color.optional().describe('Primary buttons and highlights.'),

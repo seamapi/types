@@ -154051,6 +154051,10 @@ export type Routes = {
                     muted?: string | undefined
                     /** Secondary text. */
                     muted_foreground?: string | undefined
+                    /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                    accent?: string | undefined
+                    /** Text color on `accent`. Defaults to `foreground`. */
+                    accent_foreground?: string | undefined
                     /** Borders and dividers. */
                     border?: string | undefined
                     /** Input borders. */
@@ -154084,6 +154088,10 @@ export type Routes = {
                     muted?: string | undefined
                     /** Secondary text. */
                     muted_foreground?: string | undefined
+                    /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                    accent?: string | undefined
+                    /** Text color on `accent`. Defaults to `foreground`. */
+                    accent_foreground?: string | undefined
                     /** Borders and dividers. */
                     border?: string | undefined
                     /** Input borders. */
@@ -256168,6 +256176,10 @@ export type Routes = {
                   muted?: string | undefined
                   /** Secondary text. */
                   muted_foreground?: string | undefined
+                  /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                  accent?: string | undefined
+                  /** Text color on `accent`. Defaults to `foreground`. */
+                  accent_foreground?: string | undefined
                   /** Borders and dividers. */
                   border?: string | undefined
                   /** Input borders. */
@@ -256201,6 +256213,10 @@ export type Routes = {
                   muted?: string | undefined
                   /** Secondary text. */
                   muted_foreground?: string | undefined
+                  /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                  accent?: string | undefined
+                  /** Text color on `accent`. Defaults to `foreground`. */
+                  accent_foreground?: string | undefined
                   /** Borders and dividers. */
                   border?: string | undefined
                   /** Input borders. */
@@ -256530,6 +256546,10 @@ export type Routes = {
                     muted?: string | undefined
                     /** Secondary text. */
                     muted_foreground?: string | undefined
+                    /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                    accent?: string | undefined
+                    /** Text color on `accent`. Defaults to `foreground`. */
+                    accent_foreground?: string | undefined
                     /** Borders and dividers. */
                     border?: string | undefined
                     /** Input borders. */
@@ -256563,6 +256583,10 @@ export type Routes = {
                     muted?: string | undefined
                     /** Secondary text. */
                     muted_foreground?: string | undefined
+                    /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                    accent?: string | undefined
+                    /** Text color on `accent`. Defaults to `foreground`. */
+                    accent_foreground?: string | undefined
                     /** Borders and dividers. */
                     border?: string | undefined
                     /** Input borders. */
@@ -256903,6 +256927,10 @@ export type Routes = {
                     muted?: string | undefined
                     /** Secondary text. */
                     muted_foreground?: string | undefined
+                    /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                    accent?: string | undefined
+                    /** Text color on `accent`. Defaults to `foreground`. */
+                    accent_foreground?: string | undefined
                     /** Borders and dividers. */
                     border?: string | undefined
                     /** Input borders. */
@@ -256936,6 +256964,10 @@ export type Routes = {
                     muted?: string | undefined
                     /** Secondary text. */
                     muted_foreground?: string | undefined
+                    /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                    accent?: string | undefined
+                    /** Text color on `accent`. Defaults to `foreground`. */
+                    accent_foreground?: string | undefined
                     /** Borders and dividers. */
                     border?: string | undefined
                     /** Input borders. */
@@ -257276,6 +257308,10 @@ export type Routes = {
                     muted?: string | undefined
                     /** Secondary text. */
                     muted_foreground?: string | undefined
+                    /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                    accent?: string | undefined
+                    /** Text color on `accent`. Defaults to `foreground`. */
+                    accent_foreground?: string | undefined
                     /** Borders and dividers. */
                     border?: string | undefined
                     /** Input borders. */
@@ -257309,6 +257345,10 @@ export type Routes = {
                     muted?: string | undefined
                     /** Secondary text. */
                     muted_foreground?: string | undefined
+                    /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                    accent?: string | undefined
+                    /** Text color on `accent`. Defaults to `foreground`. */
+                    accent_foreground?: string | undefined
                     /** Borders and dividers. */
                     border?: string | undefined
                     /** Input borders. */
@@ -257638,6 +257678,10 @@ export type Routes = {
                       muted?: string | undefined
                       /** Secondary text. */
                       muted_foreground?: string | undefined
+                      /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                      accent?: string | undefined
+                      /** Text color on `accent`. Defaults to `foreground`. */
+                      accent_foreground?: string | undefined
                       /** Borders and dividers. */
                       border?: string | undefined
                       /** Input borders. */
@@ -257671,6 +257715,10 @@ export type Routes = {
                       muted?: string | undefined
                       /** Secondary text. */
                       muted_foreground?: string | undefined
+                      /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                      accent?: string | undefined
+                      /** Text color on `accent`. Defaults to `foreground`. */
+                      accent_foreground?: string | undefined
                       /** Borders and dividers. */
                       border?: string | undefined
                       /** Input borders. */
@@ -273670,6 +273718,10 @@ export type Routes = {
                           muted?: string | undefined
                           /** Secondary text. */
                           muted_foreground?: string | undefined
+                          /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                          accent?: string | undefined
+                          /** Text color on `accent`. Defaults to `foreground`. */
+                          accent_foreground?: string | undefined
                           /** Borders and dividers. */
                           border?: string | undefined
                           /** Input borders. */
@@ -273703,6 +273755,10 @@ export type Routes = {
                           muted?: string | undefined
                           /** Secondary text. */
                           muted_foreground?: string | undefined
+                          /** Hovered rows, such as brands and devices. Defaults to `muted`. */
+                          accent?: string | undefined
+                          /** Text color on `accent`. Defaults to `foreground`. */
+                          accent_foreground?: string | undefined
                           /** Borders and dividers. */
                           border?: string | undefined
                           /** Input borders. */
