@@ -153071,6 +153071,8 @@ export type Routes = {
       billing_recovery: {
         organization_id: string
         service_status: 'active' | 'suspended_for_collections' | 'suspended'
+        suspended_at: string | null
+        suspension_reason: string | null
         collections_case: {
           collections_case_id: string
           status: 'open' | 'needs_accounting_review' | 'settled' | 'canceled'
