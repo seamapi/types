@@ -70228,6 +70228,12 @@ const openapi: OpenAPISpec = {
                           ],
                           type: 'string',
                         },
+                        suspended_at: {
+                          format: 'date-time',
+                          nullable: true,
+                          type: 'string',
+                        },
+                        suspension_reason: { nullable: true, type: 'string' },
                         usage: {
                           properties: {
                             acs_entrance_count: {
@@ -70259,6 +70265,8 @@ const openapi: OpenAPISpec = {
                       required: [
                         'organization_id',
                         'service_status',
+                        'suspended_at',
+                        'suspension_reason',
                         'collections_case',
                         'open_outside_notice_by_currency',
                         'is_open_outside_notice_total_complete',
