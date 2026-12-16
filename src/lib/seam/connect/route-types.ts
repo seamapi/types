@@ -20188,6 +20188,8 @@ export type Routes = {
                                 (string | undefined) | undefined
                               /** Device name configured on the camera. */
                               device_name?: (string | undefined) | undefined
+                              /** Name given to the camera when it was connected to Seam. */
+                              camera_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -35403,6 +35405,8 @@ export type Routes = {
                                 (string | undefined) | undefined
                               /** Device name configured on the camera. */
                               device_name?: (string | undefined) | undefined
+                              /** Name given to the camera when it was connected to Seam. */
+                              camera_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -80043,6 +80047,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -83286,6 +83292,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -102481,6 +102489,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -105317,6 +105327,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -108297,6 +108309,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -111132,6 +111146,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -126959,6 +126975,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -129794,6 +129812,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -147262,6 +147282,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -174464,6 +174486,8 @@ export type Routes = {
                                 (string | undefined) | undefined
                               /** Device name configured on the camera. */
                               device_name?: (string | undefined) | undefined
+                              /** Name given to the camera when it was connected to Seam. */
+                              camera_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -217518,6 +217542,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -226895,6 +226921,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -229730,6 +229758,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -250151,6 +250181,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -252988,6 +253020,8 @@ export type Routes = {
                         firmware_version?: (string | undefined) | undefined
                         /** Device name configured on the camera. */
                         device_name?: (string | undefined) | undefined
+                        /** Name given to the camera when it was connected to Seam. */
+                        camera_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -259119,6 +259153,8 @@ export type Routes = {
                                 (string | undefined) | undefined
                               /** Device name configured on the camera. */
                               device_name?: (string | undefined) | undefined
+                              /** Name given to the camera when it was connected to Seam. */
+                              camera_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
