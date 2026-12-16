@@ -1492,6 +1492,10 @@ export const device_metadata = z
           .string()
           .optional()
           .describe('Device name configured on the camera.'),
+        camera_name: z
+          .string()
+          .optional()
+          .describe('Name given to the camera when it was connected to Seam.'),
       })
       .partial()
       .optional()

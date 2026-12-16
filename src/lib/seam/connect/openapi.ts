@@ -20507,6 +20507,11 @@ const openapi: OpenAPISpec = {
                       hikvision_camera_metadata: {
                         description: 'Metadata for a Hikvision camera.',
                         properties: {
+                          camera_name: {
+                            description:
+                              'Name given to the camera when it was connected to Seam.',
+                            type: 'string',
+                          },
                           device_name: {
                             description:
                               'Device name configured on the camera.',
