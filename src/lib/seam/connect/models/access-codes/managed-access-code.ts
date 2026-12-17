@@ -243,30 +243,6 @@ const common_access_code_warning = z.object({
 const warning_code_description =
   'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.'
 
-const external_modification_in_effect_warning =
-  common_access_code_warning.extend({
-    warning_code: z
-      .literal('external_modification_in_effect')
-      .describe(warning_code_description),
-    change_type: z
-      .enum(['modified', 'removed', 'deactivated'])
-      .optional()
-      .describe(
-        "Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.",
-      ),
-    modified_fields: z
-      .array(modified_field)
-      .optional()
-      .describe(
-        'List of fields that were changed externally, with their previous and new values.',
-      ),
-  }).describe(`
-    ---
-    deprecated: Seam updates the access code to match the device instead. Use \`display_status\` to show that a code was deactivated.
-    ---
-    Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.
-    `)
-
 const code_rotates_periodically = common_access_code_warning
   .extend({
     warning_code: z
@@ -391,7 +367,6 @@ const access_code_warning = z
   .discriminatedUnion('warning_code', [
     code_rotates_periodically,
     time_frame_adjusted_for_unknown_time_zone,
-    external_modification_in_effect_warning,
     delay_in_setting_on_device,
     delay_in_removing_from_device,
     delay_in_issuing,
@@ -413,8 +388,6 @@ const _access_code_warning_map = z.object({
   code_rotates_periodically: code_rotates_periodically.optional(),
   time_frame_adjusted_for_unknown_time_zone:
     time_frame_adjusted_for_unknown_time_zone.optional(),
-  external_modification_in_effect:
-    external_modification_in_effect_warning.optional(),
   delay_in_setting_on_device: delay_in_setting_on_device.optional(),
   delay_in_removing_from_device: delay_in_removing_from_device.optional(),
   delay_in_issuing: delay_in_issuing.optional(),
