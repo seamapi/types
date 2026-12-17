@@ -70203,6 +70203,12 @@ const openapi: OpenAPISpec = {
                         organization_id: { format: 'uuid', type: 'string' },
                         plan: {
                           properties: {
+                            collection_method: {
+                              enum: ['charge_automatically', 'send_invoice'],
+                              nullable: true,
+                              type: 'string',
+                            },
+                            has_default_payment_method: { type: 'boolean' },
                             plan_kind: {
                               enum: ['enterprise', 'self_serve', 'unknown'],
                               type: 'string',
@@ -70212,7 +70218,12 @@ const openapi: OpenAPISpec = {
                               type: 'string',
                             },
                           },
-                          required: ['plan_kind', 'subscription_status'],
+                          required: [
+                            'plan_kind',
+                            'subscription_status',
+                            'collection_method',
+                            'has_default_payment_method',
+                          ],
                           type: 'object',
                         },
                         portal_available: { type: 'boolean' },
