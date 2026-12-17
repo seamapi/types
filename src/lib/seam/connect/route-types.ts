@@ -153149,6 +153149,8 @@ export type Routes = {
         plan: {
           plan_kind: 'enterprise' | 'self_serve' | 'unknown'
           subscription_status: string | null
+          collection_method: ('charge_automatically' | 'send_invoice') | null
+          has_default_payment_method: boolean
         }
       }
     }
