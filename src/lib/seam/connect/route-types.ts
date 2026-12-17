@@ -3625,27 +3625,6 @@ export type Routes = {
               /** Date and time at which Seam created the warning. */
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'delay_in_setting_on_device'
             }
           | {
@@ -4248,27 +4227,6 @@ export type Routes = {
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'time_frame_adjusted_for_unknown_time_zone'
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
             }
           | {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
@@ -8118,27 +8076,6 @@ export type Routes = {
               /** Date and time at which Seam created the warning. */
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'delay_in_setting_on_device'
             }
           | {
@@ -8857,27 +8794,6 @@ export type Routes = {
               /** Date and time at which Seam created the warning. */
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'delay_in_setting_on_device'
             }
           | {
@@ -9474,27 +9390,6 @@ export type Routes = {
               /** Date and time at which Seam created the warning. */
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'delay_in_setting_on_device'
             }
           | {
@@ -10061,27 +9956,6 @@ export type Routes = {
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'time_frame_adjusted_for_unknown_time_zone'
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
             }
           | {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
@@ -10684,27 +10558,6 @@ export type Routes = {
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'time_frame_adjusted_for_unknown_time_zone'
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
             }
           | {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
@@ -14448,27 +14301,6 @@ export type Routes = {
               /** Date and time at which Seam created the warning. */
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'delay_in_setting_on_device'
             }
           | {
@@ -14937,27 +14769,6 @@ export type Routes = {
               created_at?: string | undefined
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'time_frame_adjusted_for_unknown_time_zone'
-            }
-          | {
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Date and time at which Seam created the warning. */
-              created_at?: string | undefined
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'external_modification_in_effect'
-              /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-              change_type?: ('modified' | 'removed' | 'deactivated') | undefined
-              /** List of fields that were changed externally, with their previous and new values. */
-              modified_fields?:
-                | {
-                    /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                    field: string
-                    /** The previous value of the field. */
-                    from: string | null
-                    /** The new value of the field. */
-                    to: string | null
-                  }[]
-                | undefined
             }
           | {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
@@ -272776,28 +272587,6 @@ export type Routes = {
                     /** Date and time at which Seam created the warning. */
                     created_at?: string | undefined
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'external_modification_in_effect'
-                    /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-                    change_type?:
-                      ('modified' | 'removed' | 'deactivated') | undefined
-                    /** List of fields that were changed externally, with their previous and new values. */
-                    modified_fields?:
-                      | {
-                          /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                          field: string
-                          /** The previous value of the field. */
-                          from: string | null
-                          /** The new value of the field. */
-                          to: string | null
-                        }[]
-                      | undefined
-                  }
-                | {
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Date and time at which Seam created the warning. */
-                    created_at?: string | undefined
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'delay_in_setting_on_device'
                   }
                 | {
@@ -273257,28 +273046,6 @@ export type Routes = {
                     created_at?: string | undefined
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'time_frame_adjusted_for_unknown_time_zone'
-                  }
-                | {
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Date and time at which Seam created the warning. */
-                    created_at?: string | undefined
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'external_modification_in_effect'
-                    /** Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended. */
-                    change_type?:
-                      ('modified' | 'removed' | 'deactivated') | undefined
-                    /** List of fields that were changed externally, with their previous and new values. */
-                    modified_fields?:
-                      | {
-                          /** The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`). */
-                          field: string
-                          /** The previous value of the field. */
-                          from: string | null
-                          /** The new value of the field. */
-                          to: string | null
-                        }[]
-                      | undefined
                   }
                 | {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */

@@ -1560,66 +1560,6 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   deprecated: true,
-                  description:
-                    'Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.',
-                  properties: {
-                    change_type: {
-                      description:
-                        "Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.",
-                      enum: ['modified', 'removed', 'deactivated'],
-                      type: 'string',
-                    },
-                    created_at: {
-                      description:
-                        'Date and time at which Seam created the warning.',
-                      format: 'date-time',
-                      type: 'string',
-                    },
-                    message: {
-                      description:
-                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
-                      type: 'string',
-                    },
-                    modified_fields: {
-                      description:
-                        'List of fields that were changed externally, with their previous and new values.',
-                      items: {
-                        properties: {
-                          field: {
-                            description:
-                              'The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`).',
-                            type: 'string',
-                          },
-                          from: {
-                            description: 'The previous value of the field.',
-                            nullable: true,
-                            type: 'string',
-                          },
-                          to: {
-                            description: 'The new value of the field.',
-                            nullable: true,
-                            type: 'string',
-                          },
-                        },
-                        required: ['field', 'from', 'to'],
-                        type: 'object',
-                      },
-                      type: 'array',
-                    },
-                    warning_code: {
-                      description:
-                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
-                      enum: ['external_modification_in_effect'],
-                      type: 'string',
-                    },
-                  },
-                  required: ['message', 'warning_code'],
-                  type: 'object',
-                  'x-deprecated':
-                    'Seam updates the access code to match the device instead. Use `display_status` to show that a code was deactivated.',
-                },
-                {
-                  deprecated: true,
                   description: 'Delay in setting code on device.',
                   properties: {
                     created_at: {
@@ -43603,66 +43543,6 @@ const openapi: OpenAPISpec = {
                   },
                   required: ['message', 'warning_code'],
                   type: 'object',
-                },
-                {
-                  deprecated: true,
-                  description:
-                    'Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.',
-                  properties: {
-                    change_type: {
-                      description:
-                        "Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.",
-                      enum: ['modified', 'removed', 'deactivated'],
-                      type: 'string',
-                    },
-                    created_at: {
-                      description:
-                        'Date and time at which Seam created the warning.',
-                      format: 'date-time',
-                      type: 'string',
-                    },
-                    message: {
-                      description:
-                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
-                      type: 'string',
-                    },
-                    modified_fields: {
-                      description:
-                        'List of fields that were changed externally, with their previous and new values.',
-                      items: {
-                        properties: {
-                          field: {
-                            description:
-                              'The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`).',
-                            type: 'string',
-                          },
-                          from: {
-                            description: 'The previous value of the field.',
-                            nullable: true,
-                            type: 'string',
-                          },
-                          to: {
-                            description: 'The new value of the field.',
-                            nullable: true,
-                            type: 'string',
-                          },
-                        },
-                        required: ['field', 'from', 'to'],
-                        type: 'object',
-                      },
-                      type: 'array',
-                    },
-                    warning_code: {
-                      description:
-                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
-                      enum: ['external_modification_in_effect'],
-                      type: 'string',
-                    },
-                  },
-                  required: ['message', 'warning_code'],
-                  type: 'object',
-                  'x-deprecated':
-                    'Seam updates the access code to match the device instead. Use `display_status` to show that a code was deactivated.',
                 },
                 {
                   deprecated: true,
