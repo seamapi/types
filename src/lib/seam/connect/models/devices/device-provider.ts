@@ -90,7 +90,7 @@ export const DEVICE_PROVIDERS = {
   HAYWARD_OMNILOGIC: 'hayward_omnilogic',
   JANDY_IAQUALINK: 'jandy_iaqualink',
   PENTAIR_INTELLICENTER: 'pentair_intellicenter',
-  HIKVISION: 'hikvision',
+  HIKVISION_TERMINAL: 'hikvision_terminal',
   HIKVISION_CAMERA: 'hikvision_camera',
   TUYA: 'tuya',
 } as const
@@ -162,7 +162,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'hayward_omnilogic',
     'jandy_iaqualink',
     'pentair_intellicenter',
-    'hikvision',
+    'hikvision_terminal',
     'hikvision_camera',
   ],
 
@@ -231,7 +231,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'dormakaba_community',
     'legic_connect',
     'hotek',
-    'hikvision',
+    'hikvision_terminal',
   ],
 
   cameras: [
