@@ -76255,11 +76255,12 @@ export type Routes = {
             | 'hayward_omnilogic'
             | 'jandy_iaqualink'
             | 'pentair_intellicenter'
-            | 'hikvision'
+            | 'hikvision_terminal'
             | 'hikvision_camera'
             | 'tuya'
             | 'hid_cm'
             | 'google_nest'
+            | 'hikvision'
             | 'slack'
           )[]
         | undefined
@@ -81823,6 +81824,7 @@ export type Routes = {
             | 'ubiquiti'
             | 'trane'
             | 'american_standard'
+            | 'hikvision'
             | 'akiles'
             | 'aqara'
             | 'ecobee'
@@ -81866,7 +81868,7 @@ export type Routes = {
             | 'hayward_omnilogic'
             | 'jandy_iaqualink'
             | 'pentair_intellicenter'
-            | 'hikvision'
+            | 'hikvision_terminal'
             | 'hikvision_camera'
             | 'tuya'
           )
@@ -84986,7 +84988,7 @@ export type Routes = {
           | 'hayward_omnilogic'
           | 'jandy_iaqualink'
           | 'pentair_intellicenter'
-          | 'hikvision'
+          | 'hikvision_terminal'
           | 'hikvision_camera'
           | 'tuya'
         /** Display name for the device provider. */
@@ -87393,6 +87395,7 @@ export type Routes = {
             | 'ubiquiti'
             | 'trane'
             | 'american_standard'
+            | 'hikvision'
             | 'akiles'
             | 'aqara'
             | 'ecobee'
@@ -87436,7 +87439,7 @@ export type Routes = {
             | 'hayward_omnilogic'
             | 'jandy_iaqualink'
             | 'pentair_intellicenter'
-            | 'hikvision'
+            | 'hikvision_terminal'
             | 'hikvision_camera'
             | 'tuya'
           )
