@@ -140,6 +140,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'nexia',
     'trane_home',
     'american_standard_home',
+    'mysa',
     'assa_abloy_vostio',
     'avigilon_alta',
     'kisi',
