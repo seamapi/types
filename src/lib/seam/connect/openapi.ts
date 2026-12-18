@@ -68537,6 +68537,13 @@ const openapi: OpenAPISpec = {
                     format: 'float',
                     type: 'number',
                   },
+                  will_start_circulation: {
+                    default: false,
+                    description:
+                      'Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam stops the circulation that it started once the water reaches the set point or heating is turned off, and never stops circulation that it did not start.',
+                    type: 'boolean',
+                    'x-undocumented': 'Unreleased.',
+                  },
                 },
                 required: ['device_id'],
                 type: 'object',
