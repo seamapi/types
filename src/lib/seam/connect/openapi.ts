@@ -18708,6 +18708,7 @@ const openapi: OpenAPISpec = {
                   'arlo_camera',
                   'reolink_camera',
                   'hikvision_camera',
+                  'hikvision_nvr_camera',
                   'unifi_protect_camera',
                 ],
                 type: 'string',
@@ -20465,6 +20466,52 @@ const openapi: OpenAPISpec = {
                           model: {
                             description:
                               'Model reported by the Hikvision camera.',
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      hikvision_nvr_metadata: {
+                        description:
+                          'Metadata for a camera recorded by a Hikvision NVR.',
+                        properties: {
+                          camera_ip_address: {
+                            description:
+                              'IP address of the camera on this channel, as reported by the NVR.',
+                            type: 'string',
+                          },
+                          camera_model: {
+                            description:
+                              'Model of the camera on this channel, as reported by the NVR.',
+                            type: 'string',
+                          },
+                          camera_serial_number: {
+                            description:
+                              'Serial number of the camera on this channel, as reported by the NVR.',
+                            type: 'string',
+                          },
+                          channel_id: {
+                            description:
+                              'ID of the NVR video channel this camera is on.',
+                            type: 'string',
+                          },
+                          channel_name: {
+                            description:
+                              'Name of the video channel configured on the NVR.',
+                            type: 'string',
+                          },
+                          nvr_model: {
+                            description: 'Model of the Hikvision NVR.',
+                            type: 'string',
+                          },
+                          nvr_name: {
+                            description:
+                              'Name given to the NVR when it was connected to Seam.',
+                            type: 'string',
+                          },
+                          nvr_serial_number: {
+                            description:
+                              'Serial number of the Hikvision NVR that records this camera.',
                             type: 'string',
                           },
                         },
@@ -25345,6 +25392,7 @@ const openapi: OpenAPISpec = {
               'pentair_intellicenter',
               'hikvision_terminal',
               'hikvision_camera',
+              'hikvision_nvr',
               'tuya',
             ],
             type: 'string',
@@ -47456,6 +47504,7 @@ const openapi: OpenAPISpec = {
                   'arlo_camera',
                   'reolink_camera',
                   'hikvision_camera',
+                  'hikvision_nvr_camera',
                   'unifi_protect_camera',
                 ],
                 type: 'string',
@@ -58876,6 +58925,7 @@ const openapi: OpenAPISpec = {
                         'pentair_intellicenter',
                         'hikvision_terminal',
                         'hikvision_camera',
+                        'hikvision_nvr',
                         'tuya',
                         'hid_cm',
                         'google_nest',
@@ -63092,6 +63142,7 @@ const openapi: OpenAPISpec = {
                     'arlo_camera',
                     'reolink_camera',
                     'hikvision_camera',
+                    'hikvision_nvr_camera',
                     'unifi_protect_camera',
                   ],
                   type: 'string',
@@ -63213,6 +63264,7 @@ const openapi: OpenAPISpec = {
                       'arlo_camera',
                       'reolink_camera',
                       'hikvision_camera',
+                      'hikvision_nvr_camera',
                       'unifi_protect_camera',
                     ],
                     type: 'string',
@@ -63327,6 +63379,7 @@ const openapi: OpenAPISpec = {
                 'pentair_intellicenter',
                 'hikvision_terminal',
                 'hikvision_camera',
+                'hikvision_nvr',
                 'tuya',
               ],
               type: 'string',
@@ -65604,6 +65657,7 @@ const openapi: OpenAPISpec = {
                     'arlo_camera',
                     'reolink_camera',
                     'hikvision_camera',
+                    'hikvision_nvr_camera',
                     'unifi_protect_camera',
                   ],
                   type: 'string',
@@ -65725,6 +65779,7 @@ const openapi: OpenAPISpec = {
                       'arlo_camera',
                       'reolink_camera',
                       'hikvision_camera',
+                      'hikvision_nvr_camera',
                       'unifi_protect_camera',
                     ],
                     type: 'string',
@@ -65839,6 +65894,7 @@ const openapi: OpenAPISpec = {
                 'pentair_intellicenter',
                 'hikvision_terminal',
                 'hikvision_camera',
+                'hikvision_nvr',
                 'tuya',
               ],
               type: 'string',

@@ -92,6 +92,7 @@ export const DEVICE_PROVIDERS = {
   PENTAIR_INTELLICENTER: 'pentair_intellicenter',
   HIKVISION_TERMINAL: 'hikvision_terminal',
   HIKVISION_CAMERA: 'hikvision_camera',
+  HIKVISION_NVR: 'hikvision_nvr',
   TUYA: 'tuya',
 } as const
 
@@ -201,6 +202,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'tuya',
     'dormakaba_lyazon',
     'hikvision_camera',
+    'hikvision_nvr',
   ],
 
   thermostats: [
@@ -241,6 +243,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'reolink',
     'unifi_protect',
     'hikvision_camera',
+    'hikvision_nvr',
   ],
 
   pools: ['hayward_omnilogic', 'jandy_iaqualink', 'pentair_intellicenter'],
