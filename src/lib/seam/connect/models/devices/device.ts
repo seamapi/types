@@ -686,6 +686,17 @@ const service_mode = common_device_warning.extend({
     Indicates that a technician has put the pool controller in service mode. Schedules and remote changes will not run until it is switched back.
     `)
 
+const water_not_circulating = common_device_warning.extend({
+  warning_code: z
+    .literal('water_not_circulating')
+    .describe(warning_code_description),
+}).describe(`
+    ---
+    variant_group_key: pools
+    ---
+    Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass \`will_start_circulation\` to \`/pools/heat\`.
+    `)
+
 const provider_issue = common_device_warning.extend({
   warning_code: z.literal('provider_issue').describe(warning_code_description),
 }).describe(`
@@ -817,6 +828,7 @@ const device_warning = z.discriminatedUnion('warning_code', [
   two_n_device_missing_timezone,
   hub_required_for_additional_capabilities,
   service_mode,
+  water_not_circulating,
   provider_issue,
   keynest_unsupported_locker,
   accessory_keypad_setup_required,
@@ -859,6 +871,7 @@ export const device_warning_map = z.object({
   hub_required_for_additional_capabilities:
     hub_required_for_additional_capabilities.optional(),
   service_mode: service_mode.optional(),
+  water_not_circulating: water_not_circulating.optional(),
   provider_issue: provider_issue.optional(),
   keynest_unsupported_locker: keynest_unsupported_locker.optional(),
   accessory_keypad_setup_required: accessory_keypad_setup_required.optional(),
