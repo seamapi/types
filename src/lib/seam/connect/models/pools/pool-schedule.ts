@@ -40,7 +40,7 @@ const water_not_circulating_warning = common_pool_schedule_issue.extend({
     ---
     resource_type: pool_schedule
     ---
-    Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Seam never starts pumps; the water heats once the pool's own pump schedule or someone at the pool starts the pump.
+    Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Pool schedules do not start circulation; the water heats once the pool's own pump schedule or someone at the pool starts the pump.
     `)
 
 const schedule_activation_may_fail_warning = common_pool_schedule_issue.extend({

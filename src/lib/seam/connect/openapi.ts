@@ -24838,6 +24838,32 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
+                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      enum: ['water_not_circulating'],
+                      type: 'string',
+                    },
+                  },
+                  required: ['message', 'created_at', 'warning_code'],
+                  type: 'object',
+                  'x-variant-group-key': 'pools',
+                },
+                {
+                  description:
                     'Indicates a provider-specific issue that may affect device functionality.',
                   properties: {
                     created_at: {
@@ -39911,6 +39937,32 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
+                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      enum: ['water_not_circulating'],
+                      type: 'string',
+                    },
+                  },
+                  required: ['message', 'created_at', 'warning_code'],
+                  type: 'object',
+                  'x-variant-group-key': 'pools',
+                },
+                {
+                  description:
                     'Indicates a provider-specific issue that may affect device functionality.',
                   properties: {
                     created_at: {
@@ -41806,7 +41858,7 @@ const openapi: OpenAPISpec = {
               oneOf: [
                 {
                   description:
-                    "Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Seam never starts pumps; the water heats once the pool's own pump schedule or someone at the pool starts the pump.",
+                    "Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Pool schedules do not start circulation; the water heats once the pool's own pump schedule or someone at the pool starts the pump.",
                   properties: {
                     created_at: {
                       description:
@@ -48967,6 +49019,32 @@ const openapi: OpenAPISpec = {
                       description:
                         'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
                       enum: ['service_mode'],
+                      type: 'string',
+                    },
+                  },
+                  required: ['message', 'created_at', 'warning_code'],
+                  type: 'object',
+                  'x-variant-group-key': 'pools',
+                },
+                {
+                  description:
+                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      enum: ['water_not_circulating'],
                       type: 'string',
                     },
                   },
@@ -63625,6 +63703,7 @@ const openapi: OpenAPISpec = {
                   'two_n_device_missing_timezone',
                   'hub_required_for_additional_capabilities',
                   'service_mode',
+                  'water_not_circulating',
                   'provider_issue',
                   'keynest_unsupported_locker',
                   'accessory_keypad_setup_required',
@@ -68568,7 +68647,7 @@ const openapi: OpenAPISpec = {
     '/pools/heat': {
       post: {
         description:
-          "Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.",
+          "Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`. While heating is on and the water is not circulating, the device carries a `water_not_circulating` warning, because the heater cannot heat water that is not flowing through it.",
         operationId: 'poolsHeatPost',
         requestBody: {
           content: {
@@ -68596,9 +68675,8 @@ const openapi: OpenAPISpec = {
                   will_start_circulation: {
                     default: false,
                     description:
-                      'Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam stops the circulation that it started once the water reaches the set point or heating is turned off, and never stops circulation that it did not start.',
+                      'Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam stops the circulation that it started once the water reaches the set point, heating is turned off, or 72 hours pass, and never stops circulation that it did not start. Seam starts circulation only when it handles this request; if circulation stops later, Seam does not start it again. Not every pool or spa supports this: the request fails with `start_circulation_not_supported` if Seam cannot start circulation for the water.',
                     type: 'boolean',
-                    'x-undocumented': 'Unreleased.',
                   },
                 },
                 required: ['device_id'],
