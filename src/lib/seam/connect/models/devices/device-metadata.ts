@@ -1501,6 +1501,53 @@ export const device_metadata = z
       .optional()
       .describe('Metadata for a Hikvision camera.'),
 
+    hikvision_nvr_metadata: z
+      .object({
+        nvr_serial_number: z
+          .string()
+          .optional()
+          .describe(
+            'Serial number of the Hikvision NVR that records this camera.',
+          ),
+        nvr_model: z
+          .string()
+          .optional()
+          .describe('Model of the Hikvision NVR.'),
+        nvr_name: z
+          .string()
+          .optional()
+          .describe('Name given to the NVR when it was connected to Seam.'),
+        channel_id: z
+          .string()
+          .optional()
+          .describe('ID of the NVR video channel this camera is on.'),
+        channel_name: z
+          .string()
+          .optional()
+          .describe('Name of the video channel configured on the NVR.'),
+        camera_model: z
+          .string()
+          .optional()
+          .describe(
+            'Model of the camera on this channel, as reported by the NVR.',
+          ),
+        camera_serial_number: z
+          .string()
+          .optional()
+          .describe(
+            'Serial number of the camera on this channel, as reported by the NVR.',
+          ),
+        camera_ip_address: z
+          .string()
+          .optional()
+          .describe(
+            'IP address of the camera on this channel, as reported by the NVR.',
+          ),
+      })
+      .partial()
+      .optional()
+      .describe('Metadata for a camera recorded by a Hikvision NVR.'),
+
     alertify_metadata: z
       .object({
         device_id: z

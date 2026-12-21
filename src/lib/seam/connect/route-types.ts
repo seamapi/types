@@ -18953,6 +18953,7 @@ export type Routes = {
                     | 'arlo_camera'
                     | 'reolink_camera'
                     | 'hikvision_camera'
+                    | 'hikvision_nvr_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
@@ -20001,6 +20002,33 @@ export type Routes = {
                               device_name?: (string | undefined) | undefined
                               /** Name given to the camera when it was connected to Seam. */
                               camera_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a camera recorded by a Hikvision NVR. */
+                    hikvision_nvr_metadata?:
+                      | (
+                          | {
+                              /** Serial number of the Hikvision NVR that records this camera. */
+                              nvr_serial_number?:
+                                (string | undefined) | undefined
+                              /** Model of the Hikvision NVR. */
+                              nvr_model?: (string | undefined) | undefined
+                              /** Name given to the NVR when it was connected to Seam. */
+                              nvr_name?: (string | undefined) | undefined
+                              /** ID of the NVR video channel this camera is on. */
+                              channel_id?: (string | undefined) | undefined
+                              /** Name of the video channel configured on the NVR. */
+                              channel_name?: (string | undefined) | undefined
+                              /** Model of the camera on this channel, as reported by the NVR. */
+                              camera_model?: (string | undefined) | undefined
+                              /** Serial number of the camera on this channel, as reported by the NVR. */
+                              camera_serial_number?:
+                                (string | undefined) | undefined
+                              /** IP address of the camera on this channel, as reported by the NVR. */
+                              camera_ip_address?:
+                                (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -34170,6 +34198,7 @@ export type Routes = {
                     | 'arlo_camera'
                     | 'reolink_camera'
                     | 'hikvision_camera'
+                    | 'hikvision_nvr_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
@@ -35218,6 +35247,33 @@ export type Routes = {
                               device_name?: (string | undefined) | undefined
                               /** Name given to the camera when it was connected to Seam. */
                               camera_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a camera recorded by a Hikvision NVR. */
+                    hikvision_nvr_metadata?:
+                      | (
+                          | {
+                              /** Serial number of the Hikvision NVR that records this camera. */
+                              nvr_serial_number?:
+                                (string | undefined) | undefined
+                              /** Model of the Hikvision NVR. */
+                              nvr_model?: (string | undefined) | undefined
+                              /** Name given to the NVR when it was connected to Seam. */
+                              nvr_name?: (string | undefined) | undefined
+                              /** ID of the NVR video channel this camera is on. */
+                              channel_id?: (string | undefined) | undefined
+                              /** Name of the video channel configured on the NVR. */
+                              channel_name?: (string | undefined) | undefined
+                              /** Model of the camera on this channel, as reported by the NVR. */
+                              camera_model?: (string | undefined) | undefined
+                              /** Serial number of the camera on this channel, as reported by the NVR. */
+                              camera_serial_number?:
+                                (string | undefined) | undefined
+                              /** IP address of the camera on this channel, as reported by the NVR. */
+                              camera_ip_address?:
+                                (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -76257,6 +76313,7 @@ export type Routes = {
             | 'pentair_intellicenter'
             | 'hikvision_terminal'
             | 'hikvision_camera'
+            | 'hikvision_nvr'
             | 'tuya'
             | 'hid_cm'
             | 'google_nest'
@@ -78847,6 +78904,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -79861,6 +79919,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -81699,6 +81781,7 @@ export type Routes = {
                 | 'arlo_camera'
                 | 'reolink_camera'
                 | 'hikvision_camera'
+                | 'hikvision_nvr_camera'
                 | 'unifi_protect_camera'
               )
             | 'sonos_speaker'
@@ -81777,6 +81860,7 @@ export type Routes = {
                 | 'arlo_camera'
                 | 'reolink_camera'
                 | 'hikvision_camera'
+                | 'hikvision_nvr_camera'
                 | 'unifi_protect_camera'
               )
             | 'sonos_speaker'
@@ -81870,6 +81954,7 @@ export type Routes = {
             | 'pentair_intellicenter'
             | 'hikvision_terminal'
             | 'hikvision_camera'
+            | 'hikvision_nvr'
             | 'tuya'
           )
         | undefined
@@ -82093,6 +82178,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -83107,6 +83193,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -84990,6 +85100,7 @@ export type Routes = {
           | 'pentair_intellicenter'
           | 'hikvision_terminal'
           | 'hikvision_camera'
+          | 'hikvision_nvr'
           | 'tuya'
         /** Display name for the device provider. */
         display_name: string
@@ -86556,6 +86667,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -87270,6 +87382,7 @@ export type Routes = {
                 | 'arlo_camera'
                 | 'reolink_camera'
                 | 'hikvision_camera'
+                | 'hikvision_nvr_camera'
                 | 'unifi_protect_camera'
               )
             | 'sonos_speaker'
@@ -87348,6 +87461,7 @@ export type Routes = {
                 | 'arlo_camera'
                 | 'reolink_camera'
                 | 'hikvision_camera'
+                | 'hikvision_nvr_camera'
                 | 'unifi_protect_camera'
               )
             | 'sonos_speaker'
@@ -87441,6 +87555,7 @@ export type Routes = {
             | 'pentair_intellicenter'
             | 'hikvision_terminal'
             | 'hikvision_camera'
+            | 'hikvision_nvr'
             | 'tuya'
           )
         | undefined
@@ -87597,6 +87712,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -101291,6 +101407,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -102305,6 +102422,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -104129,6 +104270,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -105143,6 +105285,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -107111,6 +107277,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -108125,6 +108292,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -109948,6 +110139,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -110962,6 +111154,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -125777,6 +125993,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -126791,6 +127008,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -128614,6 +128855,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -129628,6 +129870,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -146086,6 +146352,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -147100,6 +147367,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -173258,6 +173549,7 @@ export type Routes = {
                     | 'arlo_camera'
                     | 'reolink_camera'
                     | 'hikvision_camera'
+                    | 'hikvision_nvr_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
@@ -174306,6 +174598,33 @@ export type Routes = {
                               device_name?: (string | undefined) | undefined
                               /** Name given to the camera when it was connected to Seam. */
                               camera_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a camera recorded by a Hikvision NVR. */
+                    hikvision_nvr_metadata?:
+                      | (
+                          | {
+                              /** Serial number of the Hikvision NVR that records this camera. */
+                              nvr_serial_number?:
+                                (string | undefined) | undefined
+                              /** Model of the Hikvision NVR. */
+                              nvr_model?: (string | undefined) | undefined
+                              /** Name given to the NVR when it was connected to Seam. */
+                              nvr_name?: (string | undefined) | undefined
+                              /** ID of the NVR video channel this camera is on. */
+                              channel_id?: (string | undefined) | undefined
+                              /** Name of the video channel configured on the NVR. */
+                              channel_name?: (string | undefined) | undefined
+                              /** Model of the camera on this channel, as reported by the NVR. */
+                              camera_model?: (string | undefined) | undefined
+                              /** Serial number of the camera on this channel, as reported by the NVR. */
+                              camera_serial_number?:
+                                (string | undefined) | undefined
+                              /** IP address of the camera on this channel, as reported by the NVR. */
+                              camera_ip_address?:
+                                (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -216348,6 +216667,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -217362,6 +217682,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -225727,6 +226071,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -226741,6 +227086,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -228564,6 +228933,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -229578,6 +229948,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -248987,6 +249381,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -250001,6 +250396,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -251826,6 +252245,7 @@ export type Routes = {
               | 'arlo_camera'
               | 'reolink_camera'
               | 'hikvision_camera'
+              | 'hikvision_nvr_camera'
               | 'unifi_protect_camera'
             )
           | 'sonos_speaker'
@@ -252840,6 +253260,30 @@ export type Routes = {
                         device_name?: (string | undefined) | undefined
                         /** Name given to the camera when it was connected to Seam. */
                         camera_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a camera recorded by a Hikvision NVR. */
+              hikvision_nvr_metadata?:
+                | (
+                    | {
+                        /** Serial number of the Hikvision NVR that records this camera. */
+                        nvr_serial_number?: (string | undefined) | undefined
+                        /** Model of the Hikvision NVR. */
+                        nvr_model?: (string | undefined) | undefined
+                        /** Name given to the NVR when it was connected to Seam. */
+                        nvr_name?: (string | undefined) | undefined
+                        /** ID of the NVR video channel this camera is on. */
+                        channel_id?: (string | undefined) | undefined
+                        /** Name of the video channel configured on the NVR. */
+                        channel_name?: (string | undefined) | undefined
+                        /** Model of the camera on this channel, as reported by the NVR. */
+                        camera_model?: (string | undefined) | undefined
+                        /** Serial number of the camera on this channel, as reported by the NVR. */
+                        camera_serial_number?: (string | undefined) | undefined
+                        /** IP address of the camera on this channel, as reported by the NVR. */
+                        camera_ip_address?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -257925,6 +258369,7 @@ export type Routes = {
                     | 'arlo_camera'
                     | 'reolink_camera'
                     | 'hikvision_camera'
+                    | 'hikvision_nvr_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'
@@ -258973,6 +259418,33 @@ export type Routes = {
                               device_name?: (string | undefined) | undefined
                               /** Name given to the camera when it was connected to Seam. */
                               camera_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a camera recorded by a Hikvision NVR. */
+                    hikvision_nvr_metadata?:
+                      | (
+                          | {
+                              /** Serial number of the Hikvision NVR that records this camera. */
+                              nvr_serial_number?:
+                                (string | undefined) | undefined
+                              /** Model of the Hikvision NVR. */
+                              nvr_model?: (string | undefined) | undefined
+                              /** Name given to the NVR when it was connected to Seam. */
+                              nvr_name?: (string | undefined) | undefined
+                              /** ID of the NVR video channel this camera is on. */
+                              channel_id?: (string | undefined) | undefined
+                              /** Name of the video channel configured on the NVR. */
+                              channel_name?: (string | undefined) | undefined
+                              /** Model of the camera on this channel, as reported by the NVR. */
+                              camera_model?: (string | undefined) | undefined
+                              /** Serial number of the camera on this channel, as reported by the NVR. */
+                              camera_serial_number?:
+                                (string | undefined) | undefined
+                              /** IP address of the camera on this channel, as reported by the NVR. */
+                              camera_ip_address?:
+                                (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -265765,6 +266237,7 @@ export type Routes = {
                     | 'arlo_camera'
                     | 'reolink_camera'
                     | 'hikvision_camera'
+                    | 'hikvision_nvr_camera'
                     | 'unifi_protect_camera'
                   )
                 | 'sonos_speaker'

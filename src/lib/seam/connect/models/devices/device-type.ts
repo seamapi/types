@@ -144,6 +144,7 @@ export const CAMERA_DEVICE_TYPE = {
   ARLO_CAMERA: 'arlo_camera',
   REOLINK_CAMERA: 'reolink_camera',
   HIKVISION_CAMERA: 'hikvision_camera',
+  HIKVISION_NVR_CAMERA: 'hikvision_nvr_camera',
   UNIFI_PROTECT_CAMERA: 'unifi_protect_camera',
 } as const
 
