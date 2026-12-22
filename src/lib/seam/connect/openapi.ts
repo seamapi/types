@@ -2564,6 +2564,42 @@ const openapi: OpenAPISpec = {
                   required: ['created_at', 'message', 'warning_code'],
                   type: 'object',
                 },
+                {
+                  description:
+                    "Indicates that Seam cannot issue one of this access grant's access methods because the user already holds as many credentials of that kind as the access system allows, and Seam cannot safely replace the existing one. The access method carries an `access_not_provisioned` error with the reason. The other access methods are not affected. This warning clears automatically once the access method is issued.",
+                  properties: {
+                    access_method_id: {
+                      description:
+                        'ID of the access method that Seam cannot issue.',
+                      format: 'uuid',
+                      type: 'string',
+                    },
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      enum: ['credential_capacity_reached'],
+                      type: 'string',
+                    },
+                  },
+                  required: [
+                    'created_at',
+                    'message',
+                    'warning_code',
+                    'access_method_id',
+                  ],
+                  type: 'object',
+                },
               ],
             },
             type: 'array',
@@ -2674,7 +2710,7 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
-                    'Indicates that the access system rejected the access that Seam tried to set up for this access method, so its credential cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access.',
+                    'Indicates that the access system rejected the access or the credential that Seam tried to set up for this access method, so the access method cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest, or the user may already hold as many credentials of this kind as the access system allows. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access or the credential.',
                   properties: {
                     created_at: {
                       description:
@@ -11011,7 +11047,7 @@ const openapi: OpenAPISpec = {
                         },
                         {
                           description:
-                            'Indicates that the access system rejected the access that Seam tried to set up for this access method, so its credential cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access.',
+                            'Indicates that the access system rejected the access or the credential that Seam tried to set up for this access method, so the access method cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest, or the user may already hold as many credentials of this kind as the access system allows. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access or the credential.',
                           properties: {
                             created_at: {
                               description:
@@ -44616,6 +44652,42 @@ const openapi: OpenAPISpec = {
                   required: ['created_at', 'message', 'warning_code'],
                   type: 'object',
                 },
+                {
+                  description:
+                    "Indicates that Seam cannot issue one of this access grant's access methods because the user already holds as many credentials of that kind as the access system allows, and Seam cannot safely replace the existing one. The access method carries an `access_not_provisioned` error with the reason. The other access methods are not affected. This warning clears automatically once the access method is issued.",
+                  properties: {
+                    access_method_id: {
+                      description:
+                        'ID of the access method that Seam cannot issue.',
+                      format: 'uuid',
+                      type: 'string',
+                    },
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      enum: ['credential_capacity_reached'],
+                      type: 'string',
+                    },
+                  },
+                  required: [
+                    'created_at',
+                    'message',
+                    'warning_code',
+                    'access_method_id',
+                  ],
+                  type: 'object',
+                },
               ],
             },
             type: 'array',
@@ -44712,7 +44784,7 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
-                    'Indicates that the access system rejected the access that Seam tried to set up for this access method, so its credential cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access.',
+                    'Indicates that the access system rejected the access or the credential that Seam tried to set up for this access method, so the access method cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest, or the user may already hold as many credentials of this kind as the access system allows. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access or the credential.',
                   properties: {
                     created_at: {
                       description:

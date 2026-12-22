@@ -18443,6 +18443,16 @@ export type Routes = {
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'mobile_key_withheld'
             }
+          | {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'credential_capacity_reached'
+              /** ID of the access method that Seam cannot issue. */
+              access_method_id: string
+            }
         )[]
         /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
         errors: (
@@ -18702,6 +18712,16 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'mobile_key_withheld'
+            }
+          | {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'credential_capacity_reached'
+              /** ID of the access method that Seam cannot issue. */
+              access_method_id: string
             }
         )[]
         /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
@@ -23239,6 +23259,16 @@ export type Routes = {
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'mobile_key_withheld'
             }
+          | {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'credential_capacity_reached'
+              /** ID of the access method that Seam cannot issue. */
+              access_method_id: string
+            }
         )[]
         /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
         errors: (
@@ -23499,6 +23529,16 @@ export type Routes = {
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'mobile_key_withheld'
             }
+          | {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'credential_capacity_reached'
+              /** ID of the access method that Seam cannot issue. */
+              access_method_id: string
+            }
         )[]
         /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
         errors: (
@@ -23730,6 +23770,16 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'mobile_key_withheld'
+            }
+          | {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'credential_capacity_reached'
+              /** ID of the access method that Seam cannot issue. */
+              access_method_id: string
             }
         )[]
         /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
@@ -23973,6 +24023,16 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'mobile_key_withheld'
+            }
+          | {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'credential_capacity_reached'
+              /** ID of the access method that Seam cannot issue. */
+              access_method_id: string
             }
         )[]
         /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
@@ -37536,6 +37596,16 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'mobile_key_withheld'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'credential_capacity_reached'
+                    /** ID of the access method that Seam cannot issue. */
+                    access_method_id: string
                   }
               )[]
               /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
@@ -156069,6 +156139,16 @@ export type Routes = {
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'mobile_key_withheld'
             }
+          | {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'credential_capacity_reached'
+              /** ID of the access method that Seam cannot issue. */
+              access_method_id: string
+            }
         )[]
         /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
         errors: (
@@ -166699,6 +166779,16 @@ export type Routes = {
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'mobile_key_withheld'
             }
+          | {
+              /** Date and time at which Seam created the warning. */
+              created_at: string
+              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+              message: string
+              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+              warning_code: 'credential_capacity_reached'
+              /** ID of the access method that Seam cannot issue. */
+              access_method_id: string
+            }
         )[]
         /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
         errors: (
@@ -167335,6 +167425,16 @@ export type Routes = {
                   message: string
                   /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                   warning_code: 'mobile_key_withheld'
+                }
+              | {
+                  /** Date and time at which Seam created the warning. */
+                  created_at: string
+                  /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                  message: string
+                  /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                  warning_code: 'credential_capacity_reached'
+                  /** ID of the access method that Seam cannot issue. */
+                  access_method_id: string
                 }
             )[]
             /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
@@ -267574,6 +267674,16 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'mobile_key_withheld'
+                  }
+                | {
+                    /** Date and time at which Seam created the warning. */
+                    created_at: string
+                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
+                    message: string
+                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
+                    warning_code: 'credential_capacity_reached'
+                    /** ID of the access method that Seam cannot issue. */
+                    access_method_id: string
                   }
               )[]
               /** Errors associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access). */
