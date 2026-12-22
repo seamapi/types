@@ -239,6 +239,20 @@ const mobile_key_withheld = common_access_grant_warning
     "Indicates that Seam did not issue the mobile key requested for this access grant, because the user's email address or phone number belongs to other user identities and Seam cannot tell which person's app should receive it. The other requested access methods were issued.",
   )
 
+const credential_capacity_reached = common_access_grant_warning
+  .extend({
+    warning_code: z
+      .literal('credential_capacity_reached')
+      .describe(warning_code_description),
+    access_method_id: z
+      .string()
+      .uuid()
+      .describe('ID of the access method that Seam cannot issue.'),
+  })
+  .describe(
+    "Indicates that Seam cannot issue one of this access grant's access methods because the user already holds as many credentials of that kind as the access system allows, and Seam cannot safely replace the existing one. The access method carries an `access_not_provisioned` error with the reason. The other access methods are not affected. This warning clears automatically once the access method is issued.",
+  )
+
 const access_grant_warning = z
   .discriminatedUnion('warning_code', [
     being_deleted,
@@ -250,6 +264,7 @@ const access_grant_warning = z
     device_time_constraints_violated,
     access_revoked,
     mobile_key_withheld,
+    credential_capacity_reached,
   ])
   .describe(
     'Warning associated with the [access grant](https://www.seam.co/docs/use-cases/granting-access).',
@@ -276,6 +291,9 @@ const _access_grant_warning_map = z.object({
     .record(z.string().uuid(), access_revoked)
     .optional(),
   mobile_key_withheld: mobile_key_withheld.optional(),
+  credential_capacity_reached_by_access_method: z
+    .record(z.string().uuid(), credential_capacity_reached)
+    .optional(),
 })
 
 export type AccessGrantWarningMap = z.infer<typeof _access_grant_warning_map>
