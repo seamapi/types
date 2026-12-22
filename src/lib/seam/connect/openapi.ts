@@ -17427,6 +17427,31 @@ const openapi: OpenAPISpec = {
                   type: 'object',
                 },
                 {
+                  description:
+                    "Indicates that the provider accepts the connected account's credentials but denies Seam's requests for the account's resources, so Seam cannot sync the account's devices and other resources. The warning message gives the details. Seam removes this warning after the next successful sync.",
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which Seam created the warning.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    message: {
+                      description:
+                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
+                      type: 'string',
+                    },
+                    warning_code: {
+                      description:
+                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
+                      enum: ['provider_access_denied'],
+                      type: 'string',
+                    },
+                  },
+                  required: ['created_at', 'message', 'warning_code'],
+                  type: 'object',
+                },
+                {
                   deprecated: true,
                   description:
                     'Indicates that one or more dormakaba sites associated with the connected account are not approved. Contact support@getseam.com to finish setting up your account.',

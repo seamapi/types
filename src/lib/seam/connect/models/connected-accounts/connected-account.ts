@@ -279,6 +279,16 @@ const setup_required = common_connected_account_warning
     'Indicates that the connected account requires additional setup before it can be fully operational. Follow the instructions in the warning message to complete the setup.',
   )
 
+const provider_access_denied = common_connected_account_warning
+  .extend({
+    warning_code: z
+      .literal('provider_access_denied')
+      .describe(warning_code_description),
+  })
+  .describe(
+    "Indicates that the provider accepts the connected account's credentials but denies Seam's requests for the account's resources, so Seam cannot sync the account's devices and other resources. The warning message gives the details. Seam removes this warning after the next successful sync.",
+  )
+
 /** @deprecated Seam no longer sets this warning. */
 const dormakaba_sites_unapproved = common_connected_account_warning
   .extend({
@@ -305,6 +315,7 @@ const connected_account_warning = z
     being_deleted,
     provider_service_unavailable,
     setup_required,
+    provider_access_denied,
     dormakaba_sites_unapproved,
   ])
   .describe('Warning associated with the connected account.')
@@ -320,6 +331,7 @@ export const connected_account_warning_map = z.object({
   being_deleted: being_deleted.optional(),
   provider_service_unavailable: provider_service_unavailable.optional(),
   setup_required: setup_required.optional(),
+  provider_access_denied: provider_access_denied.optional(),
   dormakaba_sites_unapproved: dormakaba_sites_unapproved.optional(),
 })
 
