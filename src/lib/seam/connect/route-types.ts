@@ -1632,14 +1632,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -6040,14 +6032,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -12298,14 +12282,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -16548,14 +16524,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -18380,16 +18348,6 @@ export type Routes = {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-              /** IDs of the access methods being updated. */
-              access_method_ids: string[]
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'requested_code_unavailable'
               /** ID of the device where the requested code was unavailable. Present when the code was set directly on a device. */
               device_id?: string | undefined
@@ -18643,16 +18601,6 @@ export type Routes = {
                     message: string
                   }[]
                 | undefined
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-              /** IDs of the access methods being updated. */
-              access_method_ids: string[]
             }
           | {
               /** Date and time at which Seam created the warning. */
@@ -22913,14 +22861,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -23204,16 +23144,6 @@ export type Routes = {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-              /** IDs of the access methods being updated. */
-              access_method_ids: string[]
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'requested_code_unavailable'
               /** ID of the device where the requested code was unavailable. Present when the code was set directly on a device. */
               device_id?: string | undefined
@@ -23474,16 +23404,6 @@ export type Routes = {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-              /** IDs of the access methods being updated. */
-              access_method_ids: string[]
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'requested_code_unavailable'
               /** ID of the device where the requested code was unavailable. Present when the code was set directly on a device. */
               device_id?: string | undefined
@@ -23709,16 +23629,6 @@ export type Routes = {
                     message: string
                   }[]
                 | undefined
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-              /** IDs of the access methods being updated. */
-              access_method_ids: string[]
             }
           | {
               /** Date and time at which Seam created the warning. */
@@ -23962,16 +23872,6 @@ export type Routes = {
                     message: string
                   }[]
                 | undefined
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-              /** IDs of the access methods being updated. */
-              access_method_ids: string[]
             }
           | {
               /** Date and time at which Seam created the warning. */
@@ -25752,14 +25652,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -29014,14 +28906,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -30704,14 +30588,6 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'being_deleted'
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
             }
           | {
               /** Date and time at which Seam created the warning. */
@@ -32456,14 +32332,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -37542,16 +37410,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                    /** IDs of the access methods being updated. */
-                    access_method_ids: string[]
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'requested_code_unavailable'
                     /** ID of the device where the requested code was unavailable. Present when the code was set directly on a device. */
                     device_id?: string | undefined
@@ -37729,14 +37587,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -38351,14 +38201,6 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'being_deleted'
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
             }
           | {
               /** Date and time at which Seam created the warning. */
@@ -40121,14 +39963,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -41814,14 +41648,6 @@ export type Routes = {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'pulled_backup_access_code'
               /** ID of the original access method from which this backup access method was split, if applicable. */
               original_access_method_id?: string | undefined
@@ -42024,14 +41850,6 @@ export type Routes = {
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'being_deleted'
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
             }
           | {
               /** Date and time at which Seam created the warning. */
@@ -47660,14 +47478,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -51003,14 +50813,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -54238,14 +54040,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -58377,14 +58171,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -64481,14 +64267,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -67746,14 +67524,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -71036,14 +70806,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -74260,14 +74022,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -99840,14 +99594,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -114714,14 +114460,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -117940,14 +117678,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -121178,14 +120908,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -124402,14 +124124,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -133456,14 +133170,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -136699,14 +136405,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -140005,14 +139703,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -144827,14 +144517,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -151253,14 +150935,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -156108,16 +155782,6 @@ export type Routes = {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-              /** IDs of the access methods being updated. */
-              access_method_ids: string[]
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'requested_code_unavailable'
               /** ID of the device where the requested code was unavailable. Present when the code was set directly on a device. */
               device_id?: string | undefined
@@ -157872,14 +157536,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -166748,16 +166404,6 @@ export type Routes = {
               /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
               message: string
               /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-              warning_code: 'updating_access_times'
-              /** IDs of the access methods being updated. */
-              access_method_ids: string[]
-            }
-          | {
-              /** Date and time at which Seam created the warning. */
-              created_at: string
-              /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-              message: string
-              /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
               warning_code: 'requested_code_unavailable'
               /** ID of the device where the requested code was unavailable. Present when the code was set directly on a device. */
               device_id?: string | undefined
@@ -167388,16 +167034,6 @@ export type Routes = {
                         message: string
                       }[]
                     | undefined
-                }
-              | {
-                  /** Date and time at which Seam created the warning. */
-                  created_at: string
-                  /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                  message: string
-                  /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                  warning_code: 'updating_access_times'
-                  /** IDs of the access methods being updated. */
-                  access_method_ids: string[]
                 }
               | {
                   /** Date and time at which Seam created the warning. */
@@ -177490,14 +177126,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -179528,14 +179156,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -182759,14 +182379,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -186001,14 +185613,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -189227,14 +188831,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -192469,14 +192065,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -195693,14 +195281,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -198933,14 +198513,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -202157,14 +201729,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -205397,14 +204961,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -208621,14 +208177,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -211856,14 +211404,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -215204,14 +214744,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -221348,14 +220880,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -224580,14 +224104,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -233626,14 +233142,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -237071,14 +236579,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -240545,14 +240045,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -243807,14 +243299,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -247192,14 +246676,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -264237,14 +263713,6 @@ export type Routes = {
                           /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                           message: string
                           /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                          warning_code: 'updating_access_times'
-                        }
-                      | {
-                          /** Date and time at which Seam created the warning. */
-                          created_at: string
-                          /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                          message: string
-                          /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                           warning_code: 'pulled_backup_access_code'
                           /** ID of the original access method from which this backup access method was split, if applicable. */
                           original_access_method_id?: string | undefined
@@ -267402,14 +266870,6 @@ export type Routes = {
                     /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'pulled_backup_access_code'
                     /** ID of the original access method from which this backup access method was split, if applicable. */
                     original_access_method_id?: string | undefined
@@ -267645,16 +267105,6 @@ export type Routes = {
                           message: string
                         }[]
                       | undefined
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
-                    /** IDs of the access methods being updated. */
-                    access_method_ids: string[]
                   }
                 | {
                     /** Date and time at which Seam created the warning. */
@@ -276228,14 +275678,6 @@ export type Routes = {
                     message: string
                     /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
                     warning_code: 'being_deleted'
-                  }
-                | {
-                    /** Date and time at which Seam created the warning. */
-                    created_at: string
-                    /** Detailed description of the warning. Provides insights into the issue and potentially how to rectify it. */
-                    message: string
-                    /** Unique identifier of the type of warning. Enables quick recognition and categorization of the issue. */
-                    warning_code: 'updating_access_times'
                   }
                 | {
                     /** Date and time at which Seam created the warning. */

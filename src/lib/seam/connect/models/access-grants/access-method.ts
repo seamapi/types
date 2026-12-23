@@ -24,16 +24,6 @@ const being_deleted = common_access_method_warning
     'Indicates that the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) is being deleted.',
   )
 
-const updating_access_times_warning = common_access_method_warning
-  .extend({
-    warning_code: z
-      .literal('updating_access_times')
-      .describe(warning_code_description),
-  })
-  .describe(
-    'Indicates that the access times for this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) are being updated.',
-  )
-
 const pulled_backup_access_code_warning = common_access_method_warning
   .extend({
     warning_code: z
@@ -108,7 +98,6 @@ const schedule_rounded_up_warning = common_access_method_warning
 const access_method_warning = z
   .discriminatedUnion('warning_code', [
     being_deleted,
-    updating_access_times_warning,
     pulled_backup_access_code_warning,
     delay_in_issuing_warning,
     user_identity_missing_email_address_warning,
@@ -122,7 +111,6 @@ const access_method_warning = z
 
 const _access_method_warning_map = z.object({
   being_deleted: being_deleted.optional(),
-  updating_access_times: updating_access_times_warning.optional(),
   pulled_backup_access_code: pulled_backup_access_code_warning.optional(),
   delay_in_issuing: delay_in_issuing_warning.optional(),
   user_identity_missing_email_address:
