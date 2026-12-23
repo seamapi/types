@@ -85348,6 +85348,779 @@ const openapi: OpenAPISpec = {
         'x-undocumented': 'Partner building blocks/UI only.',
       },
     },
+    '/seam/space_profiles/add_spaces': {
+      put: {
+        description:
+          'Makes each space use the space profile. A space that uses another profile moves to this one. Only the listed spaces change, and each must have the same customer as the profile, or no customer when the profile has none.',
+        operationId: 'seamSpaceProfilesAddSpacesPut',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  space_ids: {
+                    description: 'IDs of the spaces to use the space profile.',
+                    items: { format: 'uuid', type: 'string' },
+                    maxItems: 1000,
+                    type: 'array',
+                  },
+                  space_profile_id: {
+                    description: 'ID of the space profile.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                },
+                required: ['space_profile_id', 'space_ids'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: { ok: { type: 'boolean' } },
+                  required: ['ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+        ],
+        summary: '/seam/space_profiles/add_spaces',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'space_profiles'],
+        'x-fern-sdk-method-name': 'add_spaces',
+        'x-response-key': null,
+        'x-title': 'Add Spaces to a Space Profile',
+        'x-undocumented': 'Behind the CLIMATE_SPACE_OVERRIDES feature flag.',
+      },
+    },
+    '/seam/space_profiles/create': {
+      post: {
+        description:
+          "Creates a named space profile. Spaces that use the profile get its climate settings in place of the default ones when a reservation schedules their thermostats. The default settings are the customer's automation settings, or the workspace's for a space without a customer.",
+        operationId: 'seamSpaceProfilesCreatePost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  climate_settings: {
+                    default: {},
+                    description:
+                      'Climate settings that apply in place of the default ones. A setting that is left out uses the default value.',
+                    properties: {
+                      automated_occupied_preset: {
+                        properties: {
+                          cooling_set_point_celsius: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          cooling_set_point_fahrenheit: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          fan_mode: {
+                            enum: ['on', 'auto', 'circulate'],
+                            type: 'string',
+                          },
+                          heating_set_point_celsius: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          heating_set_point_fahrenheit: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          is_override_allowed: { type: 'boolean' },
+                          max_override_period_minutes: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          mode: {
+                            enum: ['heat', 'cool', 'auto'],
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      automated_unoccupied_preset: {
+                        properties: {
+                          cooling_set_point_celsius: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          cooling_set_point_fahrenheit: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          fan_mode: {
+                            enum: ['on', 'auto', 'circulate'],
+                            type: 'string',
+                          },
+                          heating_set_point_celsius: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          heating_set_point_fahrenheit: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          is_override_allowed: { type: 'boolean' },
+                          max_override_period_minutes: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          mode: {
+                            enum: ['heat', 'cool', 'auto'],
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      precondition_minutes_before_reservation: {
+                        maximum: 1440,
+                        minimum: 0,
+                        type: 'integer',
+                      },
+                    },
+                    type: 'object',
+                  },
+                  customer_key: {
+                    description:
+                      'Key of the customer that owns the space profile. Leave it out for a profile without a customer, which only spaces without a customer can use.',
+                    minLength: 1,
+                    type: 'string',
+                  },
+                  name: {
+                    description:
+                      'Name of the space profile, unique among the profiles of the same customer, or among those without a customer.',
+                    maxLength: 100,
+                    minLength: 1,
+                    type: 'string',
+                  },
+                  space_ids: {
+                    default: [],
+                    description:
+                      'IDs of the spaces to use the space profile. A space that uses another profile moves to this one.',
+                    items: { format: 'uuid', type: 'string' },
+                    maxItems: 1000,
+                    type: 'array',
+                  },
+                },
+                required: ['name'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    ok: { type: 'boolean' },
+                    space_profile: {
+                      properties: {
+                        climate_settings: {
+                          description:
+                            "Climate settings that apply in place of the default ones to the thermostats of the profile's spaces. The default settings are the customer's automation settings, or the workspace's for a space without a customer. A setting that is left out uses the default value.",
+                          properties: {
+                            automated_occupied_preset: {
+                              properties: {
+                                cooling_set_point_celsius: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                cooling_set_point_fahrenheit: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                fan_mode: {
+                                  enum: ['on', 'auto', 'circulate'],
+                                  type: 'string',
+                                },
+                                heating_set_point_celsius: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                heating_set_point_fahrenheit: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                is_override_allowed: { type: 'boolean' },
+                                max_override_period_minutes: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                mode: {
+                                  enum: ['heat', 'cool', 'auto'],
+                                  type: 'string',
+                                },
+                              },
+                              type: 'object',
+                            },
+                            automated_unoccupied_preset: {
+                              properties: {
+                                cooling_set_point_celsius: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                cooling_set_point_fahrenheit: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                fan_mode: {
+                                  enum: ['on', 'auto', 'circulate'],
+                                  type: 'string',
+                                },
+                                heating_set_point_celsius: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                heating_set_point_fahrenheit: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                is_override_allowed: { type: 'boolean' },
+                                max_override_period_minutes: {
+                                  format: 'float',
+                                  type: 'number',
+                                },
+                                mode: {
+                                  enum: ['heat', 'cool', 'auto'],
+                                  type: 'string',
+                                },
+                              },
+                              type: 'object',
+                            },
+                            precondition_minutes_before_reservation: {
+                              maximum: 1440,
+                              minimum: 0,
+                              type: 'integer',
+                            },
+                          },
+                          type: 'object',
+                        },
+                        created_at: {
+                          description:
+                            'Date and time at which the space profile was created.',
+                          format: 'date-time',
+                          type: 'string',
+                        },
+                        customer_key: {
+                          description:
+                            'Key of the customer that owns the space profile. Left out for a profile without a customer.',
+                          type: 'string',
+                        },
+                        name: {
+                          description: 'Name of the space profile.',
+                          type: 'string',
+                        },
+                        space_ids: {
+                          description:
+                            'IDs of the spaces that use the space profile.',
+                          items: { format: 'uuid', type: 'string' },
+                          type: 'array',
+                        },
+                        space_profile_id: {
+                          description: 'ID of the space profile.',
+                          format: 'uuid',
+                          type: 'string',
+                        },
+                      },
+                      required: [
+                        'space_profile_id',
+                        'name',
+                        'climate_settings',
+                        'space_ids',
+                        'created_at',
+                      ],
+                      type: 'object',
+                    },
+                  },
+                  required: ['space_profile', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+        ],
+        summary: '/seam/space_profiles/create',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'space_profiles'],
+        'x-fern-sdk-method-name': 'create',
+        'x-fern-sdk-return-value': 'space_profile',
+        'x-response-key': 'space_profile',
+        'x-title': 'Create a Space Profile',
+        'x-undocumented': 'Behind the CLIMATE_SPACE_OVERRIDES feature flag.',
+      },
+    },
+    '/seam/space_profiles/delete': {
+      delete: {
+        description:
+          'Deletes a space profile. The spaces that used it go back to the default climate settings.',
+        operationId: 'seamSpaceProfilesDeleteDelete',
+        parameters: [
+          {
+            in: 'query',
+            name: 'space_profile_id',
+            required: true,
+            schema: {
+              description: 'ID of the space profile to delete.',
+              format: 'uuid',
+              type: 'string',
+            },
+          },
+        ],
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: { ok: { type: 'boolean' } },
+                  required: ['ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+        ],
+        summary: '/seam/space_profiles/delete',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'space_profiles'],
+        'x-fern-sdk-method-name': 'delete',
+        'x-response-key': null,
+        'x-title': 'Delete a Space Profile',
+        'x-undocumented': 'Behind the CLIMATE_SPACE_OVERRIDES feature flag.',
+      },
+    },
+    '/seam/space_profiles/list': {
+      get: {
+        description:
+          "Returns space profiles, newest first, each with the spaces that use it. A customer portal sees only its customer's profiles and the spaces it shows.",
+        operationId: 'seamSpaceProfilesListGet',
+        parameters: [
+          {
+            in: 'query',
+            name: 'customer_key',
+            schema: {
+              description:
+                'Key of the customer whose space profiles you want to list. Leave it out to list every space profile in the workspace.',
+              minLength: 1,
+              type: 'string',
+            },
+          },
+          {
+            in: 'query',
+            name: 'limit',
+            schema: {
+              default: 500,
+              description: 'Maximum number of records to return per page.',
+              maximum: 500,
+              minimum: 1,
+              type: 'integer',
+            },
+          },
+          {
+            in: 'query',
+            name: 'page_cursor',
+            schema: {
+              description:
+                "Identifies the specific page of results to return, obtained from the previous page's `next_page_cursor`.",
+              nullable: true,
+              type: 'string',
+            },
+          },
+        ],
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    ok: { type: 'boolean' },
+                    pagination: { $ref: '#/components/schemas/pagination' },
+                    space_profiles: {
+                      items: {
+                        properties: {
+                          climate_settings: {
+                            description:
+                              "Climate settings that apply in place of the default ones to the thermostats of the profile's spaces. The default settings are the customer's automation settings, or the workspace's for a space without a customer. A setting that is left out uses the default value.",
+                            properties: {
+                              automated_occupied_preset: {
+                                properties: {
+                                  cooling_set_point_celsius: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  cooling_set_point_fahrenheit: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  fan_mode: {
+                                    enum: ['on', 'auto', 'circulate'],
+                                    type: 'string',
+                                  },
+                                  heating_set_point_celsius: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  heating_set_point_fahrenheit: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  is_override_allowed: { type: 'boolean' },
+                                  max_override_period_minutes: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  mode: {
+                                    enum: ['heat', 'cool', 'auto'],
+                                    type: 'string',
+                                  },
+                                },
+                                type: 'object',
+                              },
+                              automated_unoccupied_preset: {
+                                properties: {
+                                  cooling_set_point_celsius: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  cooling_set_point_fahrenheit: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  fan_mode: {
+                                    enum: ['on', 'auto', 'circulate'],
+                                    type: 'string',
+                                  },
+                                  heating_set_point_celsius: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  heating_set_point_fahrenheit: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  is_override_allowed: { type: 'boolean' },
+                                  max_override_period_minutes: {
+                                    format: 'float',
+                                    type: 'number',
+                                  },
+                                  mode: {
+                                    enum: ['heat', 'cool', 'auto'],
+                                    type: 'string',
+                                  },
+                                },
+                                type: 'object',
+                              },
+                              precondition_minutes_before_reservation: {
+                                maximum: 1440,
+                                minimum: 0,
+                                type: 'integer',
+                              },
+                            },
+                            type: 'object',
+                          },
+                          created_at: {
+                            description:
+                              'Date and time at which the space profile was created.',
+                            format: 'date-time',
+                            type: 'string',
+                          },
+                          customer_key: {
+                            description:
+                              'Key of the customer that owns the space profile. Left out for a profile without a customer.',
+                            type: 'string',
+                          },
+                          name: {
+                            description: 'Name of the space profile.',
+                            type: 'string',
+                          },
+                          space_ids: {
+                            description:
+                              'IDs of the spaces that use the space profile.',
+                            items: { format: 'uuid', type: 'string' },
+                            type: 'array',
+                          },
+                          space_profile_id: {
+                            description: 'ID of the space profile.',
+                            format: 'uuid',
+                            type: 'string',
+                          },
+                        },
+                        required: [
+                          'space_profile_id',
+                          'name',
+                          'climate_settings',
+                          'space_ids',
+                          'created_at',
+                        ],
+                        type: 'object',
+                      },
+                      type: 'array',
+                    },
+                  },
+                  required: ['space_profiles', 'pagination', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+          { client_session_with_customer_ro: [] },
+          { support_read_only_token: [] },
+        ],
+        summary: '/seam/space_profiles/list',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'space_profiles'],
+        'x-fern-sdk-method-name': 'list',
+        'x-fern-sdk-return-value': 'space_profiles',
+        'x-response-key': 'space_profiles',
+        'x-title': 'List Space Profiles',
+        'x-undocumented': 'Behind the CLIMATE_SPACE_OVERRIDES feature flag.',
+      },
+    },
+    '/seam/space_profiles/remove_spaces': {
+      delete: {
+        description:
+          'Puts each space back on the default climate settings. A space that does not use the profile is left as it is. Only the listed spaces change.',
+        operationId: 'seamSpaceProfilesRemoveSpacesDelete',
+        parameters: [
+          {
+            in: 'query',
+            name: 'space_profile_id',
+            required: true,
+            schema: {
+              description: 'ID of the space profile.',
+              format: 'uuid',
+              type: 'string',
+            },
+          },
+          {
+            in: 'query',
+            name: 'space_ids',
+            required: true,
+            schema: {
+              description: 'IDs of the spaces to stop using the space profile.',
+              items: { format: 'uuid', type: 'string' },
+              maxItems: 1000,
+              type: 'array',
+            },
+          },
+        ],
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: { ok: { type: 'boolean' } },
+                  required: ['ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+        ],
+        summary: '/seam/space_profiles/remove_spaces',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'space_profiles'],
+        'x-fern-sdk-method-name': 'remove_spaces',
+        'x-response-key': null,
+        'x-title': 'Remove Spaces from a Space Profile',
+        'x-undocumented': 'Behind the CLIMATE_SPACE_OVERRIDES feature flag.',
+      },
+    },
+    '/seam/space_profiles/update': {
+      patch: {
+        description:
+          'Renames a space profile or replaces its climate settings. The change applies to every space that uses the profile, from the next reservation that schedules its thermostats.',
+        operationId: 'seamSpaceProfilesUpdatePatch',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  climate_settings: {
+                    description:
+                      "Climate settings that replace the profile's. A setting that is left out uses the default value.",
+                    properties: {
+                      automated_occupied_preset: {
+                        properties: {
+                          cooling_set_point_celsius: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          cooling_set_point_fahrenheit: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          fan_mode: {
+                            enum: ['on', 'auto', 'circulate'],
+                            type: 'string',
+                          },
+                          heating_set_point_celsius: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          heating_set_point_fahrenheit: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          is_override_allowed: { type: 'boolean' },
+                          max_override_period_minutes: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          mode: {
+                            enum: ['heat', 'cool', 'auto'],
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      automated_unoccupied_preset: {
+                        properties: {
+                          cooling_set_point_celsius: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          cooling_set_point_fahrenheit: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          fan_mode: {
+                            enum: ['on', 'auto', 'circulate'],
+                            type: 'string',
+                          },
+                          heating_set_point_celsius: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          heating_set_point_fahrenheit: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          is_override_allowed: { type: 'boolean' },
+                          max_override_period_minutes: {
+                            format: 'float',
+                            type: 'number',
+                          },
+                          mode: {
+                            enum: ['heat', 'cool', 'auto'],
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                      },
+                      precondition_minutes_before_reservation: {
+                        maximum: 1440,
+                        minimum: 0,
+                        type: 'integer',
+                      },
+                    },
+                    type: 'object',
+                  },
+                  name: {
+                    description:
+                      'Name of the space profile, unique among the profiles of the same customer, or among those without a customer.',
+                    maxLength: 100,
+                    minLength: 1,
+                    type: 'string',
+                  },
+                  space_profile_id: {
+                    description: 'ID of the space profile to update.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                },
+                required: ['space_profile_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: { ok: { type: 'boolean' } },
+                  required: ['ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+        ],
+        summary: '/seam/space_profiles/update',
+        tags: [],
+        'x-fern-sdk-group-name': ['seam', 'space_profiles'],
+        'x-fern-sdk-method-name': 'update',
+        'x-response-key': null,
+        'x-title': 'Update a Space Profile',
+        'x-undocumented': 'Behind the CLIMATE_SPACE_OVERRIDES feature flag.',
+      },
+    },
     '/seam/webhooks/[provider]/[subscription_id]': {
       post: {
         description:
@@ -86081,6 +86854,64 @@ const openapi: OpenAPISpec = {
         'x-title': 'Add Devices to a Space',
       },
     },
+    '/spaces/add_profile': {
+      put: {
+        description:
+          'Makes the space use the space profile. A space that uses another profile moves to this one. The space must have the same customer as the profile, or no customer when the profile has none.',
+        operationId: 'spacesAddProfilePut',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  space_id: {
+                    description: 'ID of the space to use the space profile.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                  space_profile_id: {
+                    description: 'ID of the space profile.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                },
+                required: ['space_id', 'space_profile_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: { ok: { type: 'boolean' } },
+                  required: ['ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+        ],
+        summary: '/spaces/add_profile',
+        tags: [],
+        'x-fern-sdk-group-name': ['spaces'],
+        'x-fern-sdk-method-name': 'add_profile',
+        'x-response-key': null,
+        'x-title': 'Add a Profile to a Space',
+        'x-undocumented': 'Behind the CLIMATE_SPACE_OVERRIDES feature flag.',
+      },
+    },
     '/spaces/create': {
       post: {
         description: 'Creates a new space.',
@@ -86745,6 +87576,64 @@ const openapi: OpenAPISpec = {
         'x-fern-sdk-method-name': 'remove_devices',
         'x-response-key': null,
         'x-title': 'Remove Devices from a Space',
+      },
+    },
+    '/spaces/remove_profile': {
+      delete: {
+        description:
+          'Puts the space back on the default climate settings. A space that does not use the profile is left as it is.',
+        operationId: 'spacesRemoveProfileDelete',
+        parameters: [
+          {
+            in: 'query',
+            name: 'space_id',
+            required: true,
+            schema: {
+              description: 'ID of the space to stop using the space profile.',
+              format: 'uuid',
+              type: 'string',
+            },
+          },
+          {
+            in: 'query',
+            name: 'space_profile_id',
+            required: true,
+            schema: {
+              description: 'ID of the space profile.',
+              format: 'uuid',
+              type: 'string',
+            },
+          },
+        ],
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: { ok: { type: 'boolean' } },
+                  required: ['ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+          { client_session_with_customer: [] },
+        ],
+        summary: '/spaces/remove_profile',
+        tags: [],
+        'x-fern-sdk-group-name': ['spaces'],
+        'x-fern-sdk-method-name': 'remove_profile',
+        'x-response-key': null,
+        'x-title': 'Remove a Profile from a Space',
+        'x-undocumented': 'Behind the CLIMATE_SPACE_OVERRIDES feature flag.',
       },
     },
     '/spaces/update': {

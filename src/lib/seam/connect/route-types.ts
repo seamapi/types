@@ -168204,6 +168204,247 @@ export type Routes = {
     }
     maxDuration: undefined
   }
+  '/seam/space_profiles/add_spaces': {
+    route: '/seam/space_profiles/add_spaces'
+    method: 'POST' | 'PUT'
+    queryParams: {}
+    jsonBody: {
+      /** ID of the space profile. */
+      space_profile_id: string
+      /** IDs of the spaces to use the space profile. */
+      space_ids: string[]
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
+  '/seam/space_profiles/create': {
+    route: '/seam/space_profiles/create'
+    method: 'POST'
+    queryParams: {}
+    jsonBody: {
+      /** Name of the space profile, unique among the profiles of the same customer, or among those without a customer. */
+      name: string
+      /** Key of the customer that owns the space profile. Leave it out for a profile without a customer, which only spaces without a customer can use. */
+      customer_key?: string | undefined
+      /** Climate settings that apply in place of the default ones. A setting that is left out uses the default value. */
+      climate_settings?: {
+        automated_occupied_preset?:
+          | {
+              mode?: ('heat' | 'cool' | 'auto') | undefined
+              heating_set_point_celsius?: number | undefined
+              heating_set_point_fahrenheit?: number | undefined
+              cooling_set_point_celsius?: number | undefined
+              cooling_set_point_fahrenheit?: number | undefined
+              fan_mode?: ('on' | 'auto' | 'circulate') | undefined
+              is_override_allowed?: boolean | undefined
+              max_override_period_minutes?: number | undefined
+            }
+          | undefined
+        automated_unoccupied_preset?:
+          | {
+              mode?: ('heat' | 'cool' | 'auto') | undefined
+              heating_set_point_celsius?: number | undefined
+              heating_set_point_fahrenheit?: number | undefined
+              cooling_set_point_celsius?: number | undefined
+              cooling_set_point_fahrenheit?: number | undefined
+              fan_mode?: ('on' | 'auto' | 'circulate') | undefined
+              is_override_allowed?: boolean | undefined
+              max_override_period_minutes?: number | undefined
+            }
+          | undefined
+        precondition_minutes_before_reservation?: number | undefined
+      }
+      /** IDs of the spaces to use the space profile. A space that uses another profile moves to this one. */
+      space_ids?: string[]
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {
+      space_profile: {
+        /** ID of the space profile. */
+        space_profile_id: string
+        /** Name of the space profile. */
+        name: string
+        /** Key of the customer that owns the space profile. Left out for a profile without a customer. */
+        customer_key?: string | undefined
+        /** Climate settings that apply in place of the default ones to the thermostats of the profile's spaces. The default settings are the customer's automation settings, or the workspace's for a space without a customer. A setting that is left out uses the default value. */
+        climate_settings: {
+          automated_occupied_preset?:
+            | {
+                mode?: ('heat' | 'cool' | 'auto') | undefined
+                heating_set_point_celsius?: number | undefined
+                heating_set_point_fahrenheit?: number | undefined
+                cooling_set_point_celsius?: number | undefined
+                cooling_set_point_fahrenheit?: number | undefined
+                fan_mode?: ('on' | 'auto' | 'circulate') | undefined
+                is_override_allowed?: boolean | undefined
+                max_override_period_minutes?: number | undefined
+              }
+            | undefined
+          automated_unoccupied_preset?:
+            | {
+                mode?: ('heat' | 'cool' | 'auto') | undefined
+                heating_set_point_celsius?: number | undefined
+                heating_set_point_fahrenheit?: number | undefined
+                cooling_set_point_celsius?: number | undefined
+                cooling_set_point_fahrenheit?: number | undefined
+                fan_mode?: ('on' | 'auto' | 'circulate') | undefined
+                is_override_allowed?: boolean | undefined
+                max_override_period_minutes?: number | undefined
+              }
+            | undefined
+          precondition_minutes_before_reservation?: number | undefined
+        }
+        /** IDs of the spaces that use the space profile. */
+        space_ids: string[]
+        /** Date and time at which the space profile was created. */
+        created_at: string
+      }
+    }
+    maxDuration: undefined
+  }
+  '/seam/space_profiles/delete': {
+    route: '/seam/space_profiles/delete'
+    method: 'DELETE' | 'POST'
+    queryParams: {}
+    jsonBody: {}
+    commonParams: {
+      /** ID of the space profile to delete. */
+      space_profile_id: string
+    }
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
+  '/seam/space_profiles/list': {
+    route: '/seam/space_profiles/list'
+    method: 'GET' | 'POST'
+    queryParams: {}
+    jsonBody: {}
+    commonParams: {
+      /** Key of the customer whose space profiles you want to list. Leave it out to list every space profile in the workspace. */
+      customer_key?: string | undefined
+      /** Maximum number of records to return per page. */
+      limit?: number
+      /** Identifies the specific page of results to return, obtained from the previous page's `next_page_cursor`. */
+      page_cursor?: (string | undefined) | null
+    }
+    formData: {}
+    jsonResponse: {
+      space_profiles: {
+        /** ID of the space profile. */
+        space_profile_id: string
+        /** Name of the space profile. */
+        name: string
+        /** Key of the customer that owns the space profile. Left out for a profile without a customer. */
+        customer_key?: string | undefined
+        /** Climate settings that apply in place of the default ones to the thermostats of the profile's spaces. The default settings are the customer's automation settings, or the workspace's for a space without a customer. A setting that is left out uses the default value. */
+        climate_settings: {
+          automated_occupied_preset?:
+            | {
+                mode?: ('heat' | 'cool' | 'auto') | undefined
+                heating_set_point_celsius?: number | undefined
+                heating_set_point_fahrenheit?: number | undefined
+                cooling_set_point_celsius?: number | undefined
+                cooling_set_point_fahrenheit?: number | undefined
+                fan_mode?: ('on' | 'auto' | 'circulate') | undefined
+                is_override_allowed?: boolean | undefined
+                max_override_period_minutes?: number | undefined
+              }
+            | undefined
+          automated_unoccupied_preset?:
+            | {
+                mode?: ('heat' | 'cool' | 'auto') | undefined
+                heating_set_point_celsius?: number | undefined
+                heating_set_point_fahrenheit?: number | undefined
+                cooling_set_point_celsius?: number | undefined
+                cooling_set_point_fahrenheit?: number | undefined
+                fan_mode?: ('on' | 'auto' | 'circulate') | undefined
+                is_override_allowed?: boolean | undefined
+                max_override_period_minutes?: number | undefined
+              }
+            | undefined
+          precondition_minutes_before_reservation?: number | undefined
+        }
+        /** IDs of the spaces that use the space profile. */
+        space_ids: string[]
+        /** Date and time at which the space profile was created. */
+        created_at: string
+      }[]
+      /** Information about the current page of results. */
+      pagination: {
+        /** Opaque value that can be used to select the next page of results via the `page_cursor` parameter. */
+        next_page_cursor: string | null
+        /** Indicates whether there is another page of results after this one. */
+        has_next_page: boolean
+        /** URL to get the next page of results. */
+        next_page_url: string | null
+      }
+    }
+    maxDuration: undefined
+  }
+  '/seam/space_profiles/remove_spaces': {
+    route: '/seam/space_profiles/remove_spaces'
+    method: 'POST' | 'DELETE'
+    queryParams: {}
+    jsonBody: {}
+    commonParams: {
+      /** ID of the space profile. */
+      space_profile_id: string
+      /** IDs of the spaces to stop using the space profile. */
+      space_ids: string[]
+    }
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
+  '/seam/space_profiles/update': {
+    route: '/seam/space_profiles/update'
+    method: 'PATCH' | 'POST'
+    queryParams: {}
+    jsonBody: {
+      /** ID of the space profile to update. */
+      space_profile_id: string
+      /** Name of the space profile, unique among the profiles of the same customer, or among those without a customer. */
+      name?: string | undefined
+      /** Climate settings that replace the profile's. A setting that is left out uses the default value. */
+      climate_settings?:
+        | {
+            automated_occupied_preset?:
+              | {
+                  mode?: ('heat' | 'cool' | 'auto') | undefined
+                  heating_set_point_celsius?: number | undefined
+                  heating_set_point_fahrenheit?: number | undefined
+                  cooling_set_point_celsius?: number | undefined
+                  cooling_set_point_fahrenheit?: number | undefined
+                  fan_mode?: ('on' | 'auto' | 'circulate') | undefined
+                  is_override_allowed?: boolean | undefined
+                  max_override_period_minutes?: number | undefined
+                }
+              | undefined
+            automated_unoccupied_preset?:
+              | {
+                  mode?: ('heat' | 'cool' | 'auto') | undefined
+                  heating_set_point_celsius?: number | undefined
+                  heating_set_point_fahrenheit?: number | undefined
+                  cooling_set_point_celsius?: number | undefined
+                  cooling_set_point_fahrenheit?: number | undefined
+                  fan_mode?: ('on' | 'auto' | 'circulate') | undefined
+                  is_override_allowed?: boolean | undefined
+                  max_override_period_minutes?: number | undefined
+                }
+              | undefined
+            precondition_minutes_before_reservation?: number | undefined
+          }
+        | undefined
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
   '/seam/webhooks/[provider]/[subscription_id]': {
     route: '/seam/webhooks/[provider]/[subscription_id]'
     method: 'POST'
@@ -173070,6 +173311,21 @@ export type Routes = {
     jsonResponse: {}
     maxDuration: undefined
   }
+  '/spaces/add_profile': {
+    route: '/spaces/add_profile'
+    method: 'POST' | 'PUT'
+    queryParams: {}
+    jsonBody: {
+      /** ID of the space to use the space profile. */
+      space_id: string
+      /** ID of the space profile. */
+      space_profile_id: string
+    }
+    commonParams: {}
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
   '/spaces/create': {
     route: '/spaces/create'
     method: 'POST'
@@ -177423,6 +177679,21 @@ export type Routes = {
       space_id: string
       /** IDs of the devices that you want to remove from the space. */
       device_ids: string[]
+    }
+    formData: {}
+    jsonResponse: {}
+    maxDuration: undefined
+  }
+  '/spaces/remove_profile': {
+    route: '/spaces/remove_profile'
+    method: 'POST' | 'DELETE'
+    queryParams: {}
+    jsonBody: {}
+    commonParams: {
+      /** ID of the space to stop using the space profile. */
+      space_id: string
+      /** ID of the space profile. */
+      space_profile_id: string
     }
     formData: {}
     jsonResponse: {}
