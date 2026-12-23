@@ -133,19 +133,6 @@ const overprovisioned_access = common_access_grant_warning
     'Indicates that the access grant has access to locations it should not have. Access methods are being removed from the extra locations.',
   )
 
-const updating_access_times = common_access_grant_warning
-  .extend({
-    warning_code: z
-      .literal('updating_access_times')
-      .describe(warning_code_description),
-    access_method_ids: z
-      .array(z.string().uuid())
-      .describe('IDs of the access methods being updated.'),
-  })
-  .describe(
-    'Indicates that the access times for this [access grant](https://www.seam.co/docs/use-cases/granting-access) are being updated.',
-  )
-
 const requested_code_unavailable = common_access_grant_warning
   .extend({
     warning_code: z
@@ -258,7 +245,6 @@ const access_grant_warning = z
     being_deleted,
     underprovisioned_access,
     overprovisioned_access,
-    updating_access_times,
     requested_code_unavailable,
     device_does_not_support_access_codes,
     device_time_constraints_violated,
@@ -274,7 +260,6 @@ const _access_grant_warning_map = z.object({
   being_deleted: being_deleted.optional(),
   underprovisioned_access: underprovisioned_access.optional(),
   overprovisioned_access: overprovisioned_access.optional(),
-  updating_access_times: updating_access_times.optional(),
   requested_code_unavailable_by_device: z
     .record(z.string().uuid(), requested_code_unavailable)
     .optional(),

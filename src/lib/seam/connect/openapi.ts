@@ -2334,41 +2334,6 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
-                    'Indicates that the access times for this [access grant](https://www.seam.co/docs/use-cases/granting-access) are being updated.',
-                  properties: {
-                    access_method_ids: {
-                      description: 'IDs of the access methods being updated.',
-                      items: { format: 'uuid', type: 'string' },
-                      type: 'array',
-                    },
-                    created_at: {
-                      description:
-                        'Date and time at which Seam created the warning.',
-                      format: 'date-time',
-                      type: 'string',
-                    },
-                    message: {
-                      description:
-                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
-                      type: 'string',
-                    },
-                    warning_code: {
-                      description:
-                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
-                      enum: ['updating_access_times'],
-                      type: 'string',
-                    },
-                  },
-                  required: [
-                    'created_at',
-                    'message',
-                    'warning_code',
-                    'access_method_ids',
-                  ],
-                  type: 'object',
-                },
-                {
-                  description:
                     'Indicates that the requested PIN code could not be used, so a different code was assigned. For example, the code was already in use on a device, or the access system rejected it because it did not meet its PIN rules.',
                   properties: {
                     access_method_id: {
@@ -3047,31 +3012,6 @@ const openapi: OpenAPISpec = {
                       description:
                         'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
                       enum: ['being_deleted'],
-                      type: 'string',
-                    },
-                  },
-                  required: ['created_at', 'message', 'warning_code'],
-                  type: 'object',
-                },
-                {
-                  description:
-                    'Indicates that the access times for this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) are being updated.',
-                  properties: {
-                    created_at: {
-                      description:
-                        'Date and time at which Seam created the warning.',
-                      format: 'date-time',
-                      type: 'string',
-                    },
-                    message: {
-                      description:
-                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
-                      type: 'string',
-                    },
-                    warning_code: {
-                      description:
-                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
-                      enum: ['updating_access_times'],
                       type: 'string',
                     },
                   },
@@ -11398,31 +11338,6 @@ const openapi: OpenAPISpec = {
                               description:
                                 'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
                               enum: ['being_deleted'],
-                              type: 'string',
-                            },
-                          },
-                          required: ['created_at', 'message', 'warning_code'],
-                          type: 'object',
-                        },
-                        {
-                          description:
-                            'Indicates that the access times for this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) are being updated.',
-                          properties: {
-                            created_at: {
-                              description:
-                                'Date and time at which Seam created the warning.',
-                              format: 'date-time',
-                              type: 'string',
-                            },
-                            message: {
-                              description:
-                                'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
-                              type: 'string',
-                            },
-                            warning_code: {
-                              description:
-                                'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
-                              enum: ['updating_access_times'],
                               type: 'string',
                             },
                           },
@@ -44447,41 +44362,6 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
-                    'Indicates that the access times for this [access grant](https://www.seam.co/docs/use-cases/granting-access) are being updated.',
-                  properties: {
-                    access_method_ids: {
-                      description: 'IDs of the access methods being updated.',
-                      items: { format: 'uuid', type: 'string' },
-                      type: 'array',
-                    },
-                    created_at: {
-                      description:
-                        'Date and time at which Seam created the warning.',
-                      format: 'date-time',
-                      type: 'string',
-                    },
-                    message: {
-                      description:
-                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
-                      type: 'string',
-                    },
-                    warning_code: {
-                      description:
-                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
-                      enum: ['updating_access_times'],
-                      type: 'string',
-                    },
-                  },
-                  required: [
-                    'created_at',
-                    'message',
-                    'warning_code',
-                    'access_method_ids',
-                  ],
-                  type: 'object',
-                },
-                {
-                  description:
                     'Indicates that the requested PIN code could not be used, so a different code was assigned. For example, the code was already in use on a device, or the access system rejected it because it did not meet its PIN rules.',
                   properties: {
                     access_method_id: {
@@ -45140,31 +45020,6 @@ const openapi: OpenAPISpec = {
                       description:
                         'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
                       enum: ['being_deleted'],
-                      type: 'string',
-                    },
-                  },
-                  required: ['created_at', 'message', 'warning_code'],
-                  type: 'object',
-                },
-                {
-                  description:
-                    'Indicates that the access times for this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) are being updated.',
-                  properties: {
-                    created_at: {
-                      description:
-                        'Date and time at which Seam created the warning.',
-                      format: 'date-time',
-                      type: 'string',
-                    },
-                    message: {
-                      description:
-                        'Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.',
-                      type: 'string',
-                    },
-                    warning_code: {
-                      description:
-                        'Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.',
-                      enum: ['updating_access_times'],
                       type: 'string',
                     },
                   },
