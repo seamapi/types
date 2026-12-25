@@ -153312,6 +153312,8 @@ export type Routes = {
           can_extend_trial: boolean
           extended_trial_ends_at: string | null
         } | null
+        extra_rate_changes_at: string | null
+        next_extra_cents_per_token: number | null
         usage: {
           as_of: string
           period_started_at: string
@@ -153389,6 +153391,8 @@ export type Routes = {
         price_cents: number
         included_cents_per_token: number
         extra_cents_per_token: number
+        extra_rate_changes_at: string | null
+        next_extra_cents_per_token: number | null
       }[]
       recommended_package_quantity: number
       recommendation_basis: {

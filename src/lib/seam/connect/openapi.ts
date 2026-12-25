@@ -70746,7 +70746,17 @@ const openapi: OpenAPISpec = {
                           ],
                           type: 'object',
                         },
+                        extra_rate_changes_at: {
+                          format: 'date-time',
+                          nullable: true,
+                          type: 'string',
+                        },
                         is_test_mode: { type: 'boolean' },
+                        next_extra_cents_per_token: {
+                          format: 'float',
+                          nullable: true,
+                          type: 'number',
+                        },
                         trial: {
                           nullable: true,
                           properties: {
@@ -70927,6 +70937,8 @@ const openapi: OpenAPISpec = {
                         'is_test_mode',
                         'credit_subscription',
                         'trial',
+                        'extra_rate_changes_at',
+                        'next_extra_cents_per_token',
                         'usage',
                       ],
                       type: 'object',
@@ -71083,8 +71095,18 @@ const openapi: OpenAPISpec = {
                             format: 'float',
                             type: 'number',
                           },
+                          extra_rate_changes_at: {
+                            format: 'date-time',
+                            nullable: true,
+                            type: 'string',
+                          },
                           included_cents_per_token: {
                             format: 'float',
+                            type: 'number',
+                          },
+                          next_extra_cents_per_token: {
+                            format: 'float',
+                            nullable: true,
                             type: 'number',
                           },
                           package_quantity: { format: 'float', type: 'number' },
@@ -71095,6 +71117,8 @@ const openapi: OpenAPISpec = {
                           'price_cents',
                           'included_cents_per_token',
                           'extra_cents_per_token',
+                          'extra_rate_changes_at',
+                          'next_extra_cents_per_token',
                         ],
                         type: 'object',
                       },
