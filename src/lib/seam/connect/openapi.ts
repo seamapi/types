@@ -58579,6 +58579,7 @@ const openapi: OpenAPISpec = {
                   client_session_id: {
                     description:
                       'ID of the client session to which you want to grant access to resources.',
+                    format: 'uuid',
                     type: 'string',
                   },
                   connect_webview_ids: {
