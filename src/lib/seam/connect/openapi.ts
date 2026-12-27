@@ -90233,6 +90233,7 @@ const openapi: OpenAPISpec = {
                   device_id: {
                     description:
                       'ID of the thermostat device for which you want to create a schedule.',
+                    format: 'uuid',
                     type: 'string',
                   },
                   ends_at: {
