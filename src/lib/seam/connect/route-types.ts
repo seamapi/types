@@ -56051,23 +56051,6 @@ export type Routes = {
     }
     maxDuration: undefined
   }
-  '/acs/entrances/grant_access': {
-    route: '/acs/entrances/grant_access'
-    method: 'POST'
-    queryParams: {}
-    jsonBody: {
-      /** ID of the entrance to which you want to grant an access system user access. */
-      acs_entrance_id: string
-      /** ID of the user identity to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id. If the ACS system contains an ACS user with the same `email_address` or `phone_number` as the user identity that you specify, they are linked, and the access group membership belongs to the ACS user. If the ACS system does not have a corresponding ACS user, one is created. */
-      user_identity_id?: string | undefined
-      /** ID of the access system user to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id. */
-      acs_user_id?: string | undefined
-    }
-    commonParams: {}
-    formData: {}
-    jsonResponse: {}
-    maxDuration: undefined
-  }
   '/acs/entrances/list': {
     route: '/acs/entrances/list'
     method: 'GET' | 'POST'
@@ -61931,23 +61914,6 @@ export type Routes = {
       /** ID of the access group from which you want to remove an access system user. */
       acs_access_group_id: string
     }
-    formData: {}
-    jsonResponse: {}
-    maxDuration: undefined
-  }
-  '/acs/users/revoke_access_to_all_entrances': {
-    route: '/acs/users/revoke_access_to_all_entrances'
-    method: 'POST'
-    queryParams: {}
-    jsonBody: {
-      /** ID of the access system user for whom you want to revoke access. You can only provide acs_user_id or user_identity_id. */
-      acs_user_id?: string | undefined
-      /** ID of the user identity for whom you want to revoke access. You can only provide acs_user_id or user_identity_id. */
-      user_identity_id?: string | undefined
-      /** ID of the access system for which you want to revoke access. You can only provide acs_system_id with user_identity_id. */
-      acs_system_id?: string | undefined
-    }
-    commonParams: {}
     formData: {}
     jsonResponse: {}
     maxDuration: undefined
