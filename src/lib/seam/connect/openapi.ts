@@ -41754,7 +41754,7 @@ const openapi: OpenAPISpec = {
               oneOf: [
                 {
                   description:
-                    "Indicates that the pool schedule's set point is outside the range the pool or spa now accepts, so Seam will not heat to it. Update the schedule to a set point within the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` range.",
+                    "Indicates that the pool schedule's set point is outside the range the pool or spa now accepts, so Seam will not heat to it. Update the schedule to a set point within the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` range. If a reservation automation created the schedule, change the set point in the automation instead.",
                   properties: {
                     created_at: {
                       description:
@@ -68897,7 +68897,7 @@ const openapi: OpenAPISpec = {
     '/pools/schedules/delete': {
       delete: {
         description:
-          'Deletes a specified pool schedule. If the schedule is active, Seam turns the heating off right away unless another schedule is active. A client session for a customer can delete only the pool schedules that it created.',
+          'Deletes a specified pool schedule. If the schedule is active, Seam turns the heating off right away unless another schedule is active. A client session for a customer can delete only the pool schedules that it created. A pool schedule that a reservation automation created follows its reservation and cannot be deleted.',
         operationId: 'poolsSchedulesDeleteDelete',
         parameters: [
           {
@@ -69087,7 +69087,7 @@ const openapi: OpenAPISpec = {
     '/pools/schedules/update': {
       patch: {
         description:
-          'Updates a specified pool schedule. Seam applies the change to the pool or spa right away if it affects the heating now. A client session for a customer can update only the pool schedules that it created.',
+          'Updates a specified pool schedule. Seam applies the change to the pool or spa right away if it affects the heating now. A client session for a customer can update only the pool schedules that it created. A pool schedule that a reservation automation created follows its reservation and cannot be updated.',
         operationId: 'poolsSchedulesUpdatePatch',
         requestBody: {
           content: {
