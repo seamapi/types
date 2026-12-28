@@ -103,6 +103,7 @@ export const THERMOSTAT_DEVICE_TYPE = {
   NEXIA_THERMOSTAT: 'nexia_thermostat',
   MYSA_THERMOSTAT: 'mysa_thermostat',
   SMARTTHINGS_THERMOSTAT: 'smartthings_thermostat',
+  TUYA_THERMOSTAT: 'tuya_thermostat',
 } as const
 
 type ThermostatDeviceTypeFromMapping =
