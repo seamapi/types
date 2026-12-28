@@ -18913,6 +18913,7 @@ export type Routes = {
                     | 'nexia_thermostat'
                     | 'mysa_thermostat'
                     | 'smartthings_thermostat'
+                    | 'tuya_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
                 | (
@@ -34134,6 +34135,7 @@ export type Routes = {
                     | 'nexia_thermostat'
                     | 'mysa_thermostat'
                     | 'smartthings_thermostat'
+                    | 'tuya_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
                 | (
@@ -78768,6 +78770,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -81653,6 +81656,7 @@ export type Routes = {
                 | 'nexia_thermostat'
                 | 'mysa_thermostat'
                 | 'smartthings_thermostat'
+                | 'tuya_thermostat'
               )
             | ('ios_phone' | 'android_phone')
             | (
@@ -81732,6 +81736,7 @@ export type Routes = {
                 | 'nexia_thermostat'
                 | 'mysa_thermostat'
                 | 'smartthings_thermostat'
+                | 'tuya_thermostat'
               )
             | ('ios_phone' | 'android_phone')
             | (
@@ -82051,6 +82056,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -86548,6 +86554,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -87271,6 +87278,7 @@ export type Routes = {
                 | 'nexia_thermostat'
                 | 'mysa_thermostat'
                 | 'smartthings_thermostat'
+                | 'tuya_thermostat'
               )
             | ('ios_phone' | 'android_phone')
             | (
@@ -87350,6 +87358,7 @@ export type Routes = {
                 | 'nexia_thermostat'
                 | 'mysa_thermostat'
                 | 'smartthings_thermostat'
+                | 'tuya_thermostat'
               )
             | ('ios_phone' | 'android_phone')
             | (
@@ -87601,6 +87610,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -101296,6 +101306,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -104167,6 +104178,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -107182,6 +107194,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -110052,6 +110065,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -125882,6 +125896,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -128752,6 +128767,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -146249,6 +146265,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -173698,6 +173715,7 @@ export type Routes = {
                     | 'nexia_thermostat'
                     | 'mysa_thermostat'
                     | 'smartthings_thermostat'
+                    | 'tuya_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
                 | (
@@ -216743,6 +216761,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -226042,6 +226061,7 @@ export type Routes = {
             | 'nexia_thermostat'
             | 'mysa_thermostat'
             | 'smartthings_thermostat'
+            | 'tuya_thermostat'
           )
         | undefined
       /** Array of device types by which you want to filter thermostat devices. */
@@ -226058,6 +226078,7 @@ export type Routes = {
             | 'nexia_thermostat'
             | 'mysa_thermostat'
             | 'smartthings_thermostat'
+            | 'tuya_thermostat'
           )[]
         | undefined
       /** Manufacturer by which you want to filter thermostat devices. */
@@ -226076,6 +226097,7 @@ export type Routes = {
             | 'sensibo'
             | 'smartthings'
             | 'tado'
+            | 'tuya'
           )
         | undefined
     }
@@ -226139,6 +226161,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -229009,6 +229032,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -249425,6 +249449,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -252297,6 +252322,7 @@ export type Routes = {
               | 'nexia_thermostat'
               | 'mysa_thermostat'
               | 'smartthings_thermostat'
+              | 'tuya_thermostat'
             )
           | ('ios_phone' | 'android_phone')
           | (
@@ -258429,6 +258455,7 @@ export type Routes = {
                     | 'nexia_thermostat'
                     | 'mysa_thermostat'
                     | 'smartthings_thermostat'
+                    | 'tuya_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
                 | (
@@ -266297,6 +266324,7 @@ export type Routes = {
                     | 'nexia_thermostat'
                     | 'mysa_thermostat'
                     | 'smartthings_thermostat'
+                    | 'tuya_thermostat'
                   )
                 | ('ios_phone' | 'android_phone')
                 | (
