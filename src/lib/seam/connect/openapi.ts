@@ -24871,7 +24871,7 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
-                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`.',
+                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`. Pool schedules start circulation by default where the pool or spa supports it.',
                   properties: {
                     created_at: {
                       description:
@@ -39970,7 +39970,7 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
-                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`.',
+                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`. Pool schedules start circulation by default where the pool or spa supports it.',
                   properties: {
                     created_at: {
                       description:
@@ -41783,7 +41783,7 @@ const openapi: OpenAPISpec = {
       },
       pool_schedule: {
         description:
-          'Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. Pool heating needs circulating water, and Seam never starts pumps or moves valves.',
+          'Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. A heater only heats water that is flowing through it, so Seam starts circulation when it is needed and the pool or spa supports it, unless `will_start_circulation` is `false`. Seam never moves valves.',
         properties: {
           created_at: {
             description:
@@ -41891,7 +41891,7 @@ const openapi: OpenAPISpec = {
               oneOf: [
                 {
                   description:
-                    "Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Pool schedules do not start circulation; the water heats once the pool's own pump schedule or someone at the pool starts the pump.",
+                    "Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. The warning message says whether Seam will start circulation. If Seam cannot start it for this pool or spa, or the schedule's `will_start_circulation` is `false`, the water heats once the pool's own pump schedule or someone at the pool starts the pump.",
                   properties: {
                     created_at: {
                       description:
@@ -41945,6 +41945,11 @@ const openapi: OpenAPISpec = {
             },
             type: 'array',
           },
+          will_start_circulation: {
+            description:
+              'Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started.',
+            type: 'boolean',
+          },
           workspace_id: {
             description: 'ID of the workspace that contains the pool schedule.',
             format: 'uuid',
@@ -41959,6 +41964,7 @@ const openapi: OpenAPISpec = {
           'starts_at',
           'ends_at',
           'temperature_setting',
+          'will_start_circulation',
           'created_at',
           'errors',
           'warnings',
@@ -49094,7 +49100,7 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
-                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`.',
+                    'Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`. Pool schedules start circulation by default where the pool or spa supports it.',
                   properties: {
                     created_at: {
                       description:
@@ -68784,7 +68790,7 @@ const openapi: OpenAPISpec = {
     '/pools/schedules/create': {
       post: {
         description:
-          "Creates a pool schedule, which heats specified pool or spa water to a set point from `starts_at` until `ends_at`. When the schedule ends, Seam turns the heating off unless another schedule is active. When schedules on the same water overlap, Seam heats to the highest set point among them. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields.",
+          "Creates a pool schedule, which heats specified pool or spa water to a set point from `starts_at` until `ends_at`. When the schedule ends, Seam turns the heating off unless another schedule is active. When schedules on the same water overlap, Seam heats to the highest set point among them. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. A heater only heats water that is flowing through it, so Seam starts circulation when it is needed and the pool or spa supports it, unless you set `will_start_circulation` to `false`.",
         operationId: 'poolsSchedulesCreatePost',
         requestBody: {
           content: {
@@ -68835,6 +68841,12 @@ const openapi: OpenAPISpec = {
                       },
                     },
                     type: 'object',
+                  },
+                  will_start_circulation: {
+                    default: true,
+                    description:
+                      'Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Defaults to `true`, because a heater only heats water that is flowing through it. Running the pump uses electricity; set this to `false` to leave the pump alone. Seam stops only circulation that it started, once the water reaches the set point or the schedule ends. If circulation stops during the schedule, Seam waits about an hour before starting it again. Not every pool or spa supports this: if Seam cannot start circulation for the water, the schedule still turns the heating on, and carries a `water_not_circulating` warning while the water is not circulating.',
+                    type: 'boolean',
                   },
                 },
                 required: [
@@ -69127,6 +69139,11 @@ const openapi: OpenAPISpec = {
                       },
                     },
                     type: 'object',
+                  },
+                  will_start_circulation: {
+                    description:
+                      'Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. If you set this to `false` while Seam is running circulation for the schedule, Seam stops it once the heater is no longer firing, or after about two hours.',
+                    type: 'boolean',
                   },
                 },
                 required: ['pool_schedule_id'],
@@ -77844,6 +77861,11 @@ const openapi: OpenAPISpec = {
                                       minimum: 0,
                                       type: 'integer',
                                     },
+                                    will_start_circulation: {
+                                      description:
+                                        'Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false.',
+                                      type: 'boolean',
+                                    },
                                   },
                                   required: ['minutes_before_check_in'],
                                   type: 'object',
@@ -78495,6 +78517,11 @@ const openapi: OpenAPISpec = {
                                     maximum: 10_080,
                                     minimum: 0,
                                     type: 'integer',
+                                  },
+                                  will_start_circulation: {
+                                    description:
+                                      'Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false.',
+                                    type: 'boolean',
                                   },
                                 },
                                 required: ['minutes_before_check_in'],
@@ -80219,6 +80246,11 @@ const openapi: OpenAPISpec = {
                                           minimum: 0,
                                           type: 'integer',
                                         },
+                                        will_start_circulation: {
+                                          description:
+                                            'Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false.',
+                                          type: 'boolean',
+                                        },
                                       },
                                       required: ['minutes_before_check_in'],
                                       type: 'object',
@@ -80789,6 +80821,11 @@ const openapi: OpenAPISpec = {
                                     maximum: 10_080,
                                     minimum: 0,
                                     type: 'integer',
+                                  },
+                                  will_start_circulation: {
+                                    description:
+                                      'Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false.',
+                                    type: 'boolean',
                                   },
                                 },
                                 required: ['minutes_before_check_in'],
