@@ -6245,6 +6245,62 @@ const openapi: OpenAPISpec = {
                 },
                 {
                   description:
+                    'Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which the mutation was created.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    from: {
+                      description: 'Old entrance membership.',
+                      properties: {
+                        acs_entrance_id: {
+                          description: 'Old entrance ID.',
+                          format: 'uuid',
+                          nullable: true,
+                          type: 'string',
+                        },
+                      },
+                      required: ['acs_entrance_id'],
+                      type: 'object',
+                    },
+                    message: {
+                      description: 'Detailed description of the mutation.',
+                      type: 'string',
+                    },
+                    mutation_code: {
+                      description:
+                        'Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.',
+                      enum: ['updating_entrance_membership'],
+                      type: 'string',
+                    },
+                    to: {
+                      description: 'New entrance membership.',
+                      properties: {
+                        acs_entrance_id: {
+                          description: 'New entrance ID.',
+                          format: 'uuid',
+                          nullable: true,
+                          type: 'string',
+                        },
+                      },
+                      required: ['acs_entrance_id'],
+                      type: 'object',
+                    },
+                  },
+                  required: [
+                    'created_at',
+                    'message',
+                    'mutation_code',
+                    'from',
+                    'to',
+                  ],
+                  type: 'object',
+                },
+                {
+                  description:
                     'A scheduled access group membership change is pending for this user.',
                   properties: {
                     acs_access_group_id: {
@@ -46899,6 +46955,62 @@ const openapi: OpenAPISpec = {
                         },
                       },
                       required: ['acs_access_group_id'],
+                      type: 'object',
+                    },
+                  },
+                  required: [
+                    'created_at',
+                    'message',
+                    'mutation_code',
+                    'from',
+                    'to',
+                  ],
+                  type: 'object',
+                },
+                {
+                  description:
+                    'Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.',
+                  properties: {
+                    created_at: {
+                      description:
+                        'Date and time at which the mutation was created.',
+                      format: 'date-time',
+                      type: 'string',
+                    },
+                    from: {
+                      description: 'Old entrance membership.',
+                      properties: {
+                        acs_entrance_id: {
+                          description: 'Old entrance ID.',
+                          format: 'uuid',
+                          nullable: true,
+                          type: 'string',
+                        },
+                      },
+                      required: ['acs_entrance_id'],
+                      type: 'object',
+                    },
+                    message: {
+                      description: 'Detailed description of the mutation.',
+                      type: 'string',
+                    },
+                    mutation_code: {
+                      description:
+                        'Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.',
+                      enum: ['updating_entrance_membership'],
+                      type: 'string',
+                    },
+                    to: {
+                      description: 'New entrance membership.',
+                      properties: {
+                        acs_entrance_id: {
+                          description: 'New entrance ID.',
+                          format: 'uuid',
+                          nullable: true,
+                          type: 'string',
+                        },
+                      },
+                      required: ['acs_entrance_id'],
                       type: 'object',
                     },
                   },

@@ -43013,6 +43013,24 @@ export type Routes = {
                   created_at: string
                   /** Detailed description of the mutation. */
                   message: string
+                  /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                  mutation_code: 'updating_entrance_membership'
+                  /** Old entrance membership. */
+                  from: {
+                    /** Old entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                  /** New entrance membership. */
+                  to: {
+                    /** New entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                }
+              | {
+                  /** Date and time at which the mutation was created. */
+                  created_at: string
+                  /** Detailed description of the mutation. */
+                  message: string
                   /** Mutation code to indicate that a scheduled access group membership change is pending for this user. */
                   mutation_code: 'deferring_group_membership_update'
                   /** ID of the access group involved in the scheduled change. */
@@ -60862,6 +60880,24 @@ export type Routes = {
                   created_at: string
                   /** Detailed description of the mutation. */
                   message: string
+                  /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                  mutation_code: 'updating_entrance_membership'
+                  /** Old entrance membership. */
+                  from: {
+                    /** Old entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                  /** New entrance membership. */
+                  to: {
+                    /** New entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                }
+              | {
+                  /** Date and time at which the mutation was created. */
+                  created_at: string
+                  /** Detailed description of the mutation. */
+                  message: string
                   /** Mutation code to indicate that a scheduled access group membership change is pending for this user. */
                   mutation_code: 'deferring_group_membership_update'
                   /** ID of the access group involved in the scheduled change. */
@@ -61210,6 +61246,24 @@ export type Routes = {
                   created_at: string
                   /** Detailed description of the mutation. */
                   message: string
+                  /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                  mutation_code: 'updating_entrance_membership'
+                  /** Old entrance membership. */
+                  from: {
+                    /** Old entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                  /** New entrance membership. */
+                  to: {
+                    /** New entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                }
+              | {
+                  /** Date and time at which the mutation was created. */
+                  created_at: string
+                  /** Detailed description of the mutation. */
+                  message: string
                   /** Mutation code to indicate that a scheduled access group membership change is pending for this user. */
                   mutation_code: 'deferring_group_membership_update'
                   /** ID of the access group involved in the scheduled change. */
@@ -61539,6 +61593,24 @@ export type Routes = {
                   to: {
                     /** New access group ID. */
                     acs_access_group_id: string | null
+                  }
+                }
+              | {
+                  /** Date and time at which the mutation was created. */
+                  created_at: string
+                  /** Detailed description of the mutation. */
+                  message: string
+                  /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                  mutation_code: 'updating_entrance_membership'
+                  /** Old entrance membership. */
+                  from: {
+                    /** Old entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                  /** New entrance membership. */
+                  to: {
+                    /** New entrance ID. */
+                    acs_entrance_id: string | null
                   }
                 }
               | {
@@ -62194,6 +62266,24 @@ export type Routes = {
                   created_at: string
                   /** Detailed description of the mutation. */
                   message: string
+                  /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                  mutation_code: 'updating_entrance_membership'
+                  /** Old entrance membership. */
+                  from: {
+                    /** Old entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                  /** New entrance membership. */
+                  to: {
+                    /** New entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                }
+              | {
+                  /** Date and time at which the mutation was created. */
+                  created_at: string
+                  /** Detailed description of the mutation. */
+                  message: string
                   /** Mutation code to indicate that a scheduled access group membership change is pending for this user. */
                   mutation_code: 'deferring_group_membership_update'
                   /** ID of the access group involved in the scheduled change. */
@@ -62518,6 +62608,24 @@ export type Routes = {
                   to: {
                     /** New access group ID. */
                     acs_access_group_id: string | null
+                  }
+                }
+              | {
+                  /** Date and time at which the mutation was created. */
+                  created_at: string
+                  /** Detailed description of the mutation. */
+                  message: string
+                  /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                  mutation_code: 'updating_entrance_membership'
+                  /** Old entrance membership. */
+                  from: {
+                    /** Old entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                  /** New entrance membership. */
+                  to: {
+                    /** New entrance ID. */
+                    acs_entrance_id: string | null
                   }
                 }
               | {
@@ -255880,6 +255988,24 @@ export type Routes = {
                   created_at: string
                   /** Detailed description of the mutation. */
                   message: string
+                  /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                  mutation_code: 'updating_entrance_membership'
+                  /** Old entrance membership. */
+                  from: {
+                    /** Old entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                  /** New entrance membership. */
+                  to: {
+                    /** New entrance ID. */
+                    acs_entrance_id: string | null
+                  }
+                }
+              | {
+                  /** Date and time at which the mutation was created. */
+                  created_at: string
+                  /** Detailed description of the mutation. */
+                  message: string
                   /** Mutation code to indicate that a scheduled access group membership change is pending for this user. */
                   mutation_code: 'deferring_group_membership_update'
                   /** ID of the access group involved in the scheduled change. */
@@ -262084,6 +262210,24 @@ export type Routes = {
                         created_at: string
                         /** Detailed description of the mutation. */
                         message: string
+                        /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                        mutation_code: 'updating_entrance_membership'
+                        /** Old entrance membership. */
+                        from: {
+                          /** Old entrance ID. */
+                          acs_entrance_id: string | null
+                        }
+                        /** New entrance membership. */
+                        to: {
+                          /** New entrance ID. */
+                          acs_entrance_id: string | null
+                        }
+                      }
+                    | {
+                        /** Date and time at which the mutation was created. */
+                        created_at: string
+                        /** Detailed description of the mutation. */
+                        message: string
                         /** Mutation code to indicate that a scheduled access group membership change is pending for this user. */
                         mutation_code: 'deferring_group_membership_update'
                         /** ID of the access group involved in the scheduled change. */
@@ -265962,6 +266106,24 @@ export type Routes = {
                         to: {
                           /** New access group ID. */
                           acs_access_group_id: string | null
+                        }
+                      }
+                    | {
+                        /** Date and time at which the mutation was created. */
+                        created_at: string
+                        /** Detailed description of the mutation. */
+                        message: string
+                        /** Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system. */
+                        mutation_code: 'updating_entrance_membership'
+                        /** Old entrance membership. */
+                        from: {
+                          /** Old entrance ID. */
+                          acs_entrance_id: string | null
+                        }
+                        /** New entrance membership. */
+                        to: {
+                          /** New entrance ID. */
+                          acs_entrance_id: string | null
                         }
                       }
                     | {

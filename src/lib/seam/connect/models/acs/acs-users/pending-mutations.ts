@@ -152,6 +152,36 @@ const updating_group_membership_mutation = common_pending_mutation
     'Seam is in the process of pushing an access group membership update to the integrated access system.',
   )
 
+const updating_entrance_membership_mutation = common_pending_mutation
+  .extend({
+    mutation_code: z
+      .literal('updating_entrance_membership')
+      .describe(
+        'Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.',
+      ),
+    from: z
+      .object({
+        acs_entrance_id: z
+          .string()
+          .uuid()
+          .nullable()
+          .describe('Old entrance ID.'),
+      })
+      .describe('Old entrance membership.'),
+    to: z
+      .object({
+        acs_entrance_id: z
+          .string()
+          .uuid()
+          .nullable()
+          .describe('New entrance ID.'),
+      })
+      .describe('New entrance membership.'),
+  })
+  .describe(
+    'Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.',
+  )
+
 const deferring_group_membership_update_mutation = common_pending_mutation
   .extend({
     mutation_code: z
@@ -213,6 +243,7 @@ export const acs_user_pending_mutations = z.discriminatedUnion(
     updating_access_schedule_mutation,
     updating_suspension_state_mutation,
     updating_group_membership_mutation,
+    updating_entrance_membership_mutation,
     deferring_group_membership_update_mutation,
     updating_credential_assignment_mutation,
   ],
@@ -229,6 +260,10 @@ const _acs_user_pending_mutations_map = z.object({
     .nullable(),
   updating_group_membership: z
     .record(z.string().uuid(), updating_group_membership_mutation)
+    .optional()
+    .nullable(),
+  updating_entrance_membership: z
+    .record(z.string().uuid(), updating_entrance_membership_mutation)
     .optional()
     .nullable(),
   deferring_group_membership_update: z
