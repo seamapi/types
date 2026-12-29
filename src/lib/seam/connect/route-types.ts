@@ -149177,11 +149177,13 @@ export type Routes = {
         /** Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
         heating_set_point_fahrenheit?: number | undefined
       }
+      /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Defaults to `true`, because a heater only heats water that is flowing through it. Running the pump uses electricity; set this to `false` to leave the pump alone. Seam stops only circulation that it started, once the water reaches the set point or the schedule ends. If circulation stops during the schedule, Seam waits about an hour before starting it again. Not every pool or spa supports this: if Seam cannot start circulation for the water, the schedule still turns the heating on, and carries a `water_not_circulating` warning while the water is not circulating. */
+      will_start_circulation?: boolean
     }
     commonParams: {}
     formData: {}
     jsonResponse: {
-      /** Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. Pool heating needs circulating water, and Seam never starts pumps or moves valves. */
+      /** Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. A heater only heats water that is flowing through it, so Seam starts circulation when it is needed and the pool or spa supports it, unless `will_start_circulation` is `false`. Seam never moves valves. */
       pool_schedule: {
         /** ID of the pool schedule. */
         pool_schedule_id: string
@@ -149204,6 +149206,8 @@ export type Routes = {
           /** Temperature to which Seam heats the water during the schedule, in °F. */
           heating_set_point_fahrenheit: number
         }
+        /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */
+        will_start_circulation: boolean
         /** Date and time at which the pool schedule was created. */
         created_at: string
         /** Errors associated with the pool schedule. */
@@ -149262,7 +149266,7 @@ export type Routes = {
     }
     formData: {}
     jsonResponse: {
-      /** Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. Pool heating needs circulating water, and Seam never starts pumps or moves valves. */
+      /** Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. A heater only heats water that is flowing through it, so Seam starts circulation when it is needed and the pool or spa supports it, unless `will_start_circulation` is `false`. Seam never moves valves. */
       pool_schedule: {
         /** ID of the pool schedule. */
         pool_schedule_id: string
@@ -149285,6 +149289,8 @@ export type Routes = {
           /** Temperature to which Seam heats the water during the schedule, in °F. */
           heating_set_point_fahrenheit: number
         }
+        /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */
+        will_start_circulation: boolean
         /** Date and time at which the pool schedule was created. */
         created_at: string
         /** Errors associated with the pool schedule. */
@@ -149358,6 +149364,8 @@ export type Routes = {
           /** Temperature to which Seam heats the water during the schedule, in °F. */
           heating_set_point_fahrenheit: number
         }
+        /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */
+        will_start_circulation: boolean
         /** Date and time at which the pool schedule was created. */
         created_at: string
         /** Errors associated with the pool schedule. */
@@ -149425,6 +149433,8 @@ export type Routes = {
             heating_set_point_fahrenheit?: number | undefined
           }
         | undefined
+      /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. If you set this to `false` while Seam is running circulation for the schedule, Seam stops it once the heater is no longer firing, or after about two hours. */
+      will_start_circulation?: boolean | undefined
     }
     commonParams: {}
     formData: {}
@@ -159626,6 +159636,8 @@ export type Routes = {
                       minutes_before_check_in: number
                       heating_set_point_fahrenheit?: number | undefined
                       heating_set_point_celsius?: number | undefined
+                      /** Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false. */
+                      will_start_circulation?: boolean | undefined
                     }
                     on_check_out: {
                       minutes_after_check_out: number
@@ -159892,6 +159904,8 @@ export type Routes = {
                           minutes_before_check_in: number
                           heating_set_point_fahrenheit?: number | undefined
                           heating_set_point_celsius?: number | undefined
+                          /** Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false. */
+                          will_start_circulation?: boolean | undefined
                         }
                         on_check_out: {
                           minutes_after_check_out: number
@@ -160506,6 +160520,8 @@ export type Routes = {
                         minutes_before_check_in: number
                         heating_set_point_fahrenheit?: number | undefined
                         heating_set_point_celsius?: number | undefined
+                        /** Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false. */
+                        will_start_circulation?: boolean | undefined
                       }
                       on_check_out: {
                         minutes_after_check_out: number
@@ -160743,6 +160759,8 @@ export type Routes = {
                           minutes_before_check_in: number
                           heating_set_point_fahrenheit?: number | undefined
                           heating_set_point_celsius?: number | undefined
+                          /** Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false. */
+                          will_start_circulation?: boolean | undefined
                         }
                         on_check_out: {
                           minutes_after_check_out: number
