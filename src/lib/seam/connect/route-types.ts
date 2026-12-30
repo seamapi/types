@@ -291305,7 +291305,7 @@ export type Routes = {
         | undefined
       /** Indicates whether publishable key authentication is enabled for this workspace. */
       is_publishable_key_auth_enabled?: boolean | undefined
-      /** Indicates whether the workspace is suspended. */
+      /** Indicates whether the workspace is suspended. Only sandbox workspaces can be unsuspended through this endpoint. */
       is_suspended?: boolean | undefined
     }
     commonParams: {}

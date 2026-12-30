@@ -96818,7 +96818,7 @@ const openapi: OpenAPISpec = {
                   },
                   is_suspended: {
                     description:
-                      'Indicates whether the workspace is suspended.',
+                      'Indicates whether the workspace is suspended. Only sandbox workspaces can be unsuspended through this endpoint.',
                     type: 'boolean',
                   },
                   name: {
