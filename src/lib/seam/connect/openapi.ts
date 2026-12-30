@@ -15191,6 +15191,418 @@ const openapi: OpenAPISpec = {
             type: 'object',
           },
           {
+            description:
+              'Switching the device on is pending. The device has not yet reported that it is on.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of switching a device on. The attempt succeeds only once the device reports that it is on.',
+                enum: ['SWITCH_ON'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['pending'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'error',
+              'action_type',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description:
+              'Switching the device on succeeded. The device reported that it is on.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of switching a device on. The attempt succeeds only once the device reports that it is on.',
+                enum: ['SWITCH_ON'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for successful action attempts.',
+                nullable: true,
+              },
+              result: {
+                description: 'Result of the action.',
+                properties: {},
+                type: 'object',
+              },
+              status: { enum: ['success'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'error',
+              'action_type',
+              'result',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description: 'Switching the device on failed.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of switching a device on. The attempt succeeds only once the device reports that it is on.',
+                enum: ['SWITCH_ON'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                oneOf: [
+                  {
+                    description:
+                      "Error that doesn't fit into other specific error categories.",
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['uncategorized_error'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description: 'Error to indicate an expired action attempt.',
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['action_attempt_expired'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description:
+                      'Error to indicate that the device is offline.',
+                    properties: {
+                      message: {
+                        description:
+                          'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                        type: 'string',
+                      },
+                      type: {
+                        description: 'Type of the error.',
+                        enum: ['device_offline'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description:
+                      'Error to indicate that the device is already on with a timer running, and the request did not include `duration_seconds` to replace it.',
+                    properties: {
+                      message: {
+                        description:
+                          'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                        type: 'string',
+                      },
+                      type: {
+                        description: 'Type of the error.',
+                        enum: ['switch_off_timer_running'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description:
+                      'Error to indicate that the device switched on but did not confirm the requested timer.',
+                    properties: {
+                      message: {
+                        description:
+                          'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                        type: 'string',
+                      },
+                      type: {
+                        description: 'Type of the error.',
+                        enum: ['switch_off_timer_not_confirmed'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                ],
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for failed action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['error'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'action_type',
+              'error',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description:
+              'Switching the device off is pending. The device has not yet reported that it is off.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of switching a device off. The attempt succeeds only once the device reports that it is off.',
+                enum: ['SWITCH_OFF'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for pending action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['pending'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'error',
+              'action_type',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description:
+              'Switching the device off succeeded. The device reported that it is off.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of switching a device off. The attempt succeeds only once the device reports that it is off.',
+                enum: ['SWITCH_OFF'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                description:
+                  'Errors associated with the action attempt. Null for successful action attempts.',
+                nullable: true,
+              },
+              result: {
+                description: 'Result of the action.',
+                properties: {},
+                type: 'object',
+              },
+              status: { enum: ['success'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'error',
+              'action_type',
+              'result',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description: 'Switching the device off failed.',
+            properties: {
+              action_attempt_id: {
+                description: 'ID of the action attempt.',
+                format: 'uuid',
+                type: 'string',
+              },
+              action_type: {
+                description:
+                  'Action attempt to track the status of switching a device off. The attempt succeeds only once the device reports that it is off.',
+                enum: ['SWITCH_OFF'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              created_at: {
+                description:
+                  'Date and time at which the action attempt was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              error: {
+                oneOf: [
+                  {
+                    description:
+                      "Error that doesn't fit into other specific error categories.",
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['uncategorized_error'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description: 'Error to indicate an expired action attempt.',
+                    properties: {
+                      message: {
+                        description:
+                          'Message for the error associated with the action attempt.',
+                        type: 'string',
+                      },
+                      type: {
+                        description:
+                          'Type of the error associated with the action attempt.',
+                        enum: ['action_attempt_expired'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                  {
+                    description:
+                      'Error to indicate that the device is offline.',
+                    properties: {
+                      message: {
+                        description:
+                          'Detailed description of the error. Provides insights into the issue and potentially how to rectify it.',
+                        type: 'string',
+                      },
+                      type: {
+                        description: 'Type of the error.',
+                        enum: ['device_offline'],
+                        type: 'string',
+                      },
+                    },
+                    required: ['type', 'message'],
+                    type: 'object',
+                  },
+                ],
+              },
+              result: {
+                description:
+                  'Result of the action attempt. Null for failed action attempts.',
+                nullable: true,
+              },
+              status: { enum: ['error'], type: 'string' },
+            },
+            required: [
+              'action_attempt_id',
+              'status',
+              'created_at',
+              'result',
+              'action_type',
+              'error',
+            ],
+            type: 'object',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
             properties: {
               action_attempt_id: {
                 description: 'ID of the action attempt.',
@@ -18519,6 +18931,18 @@ const openapi: OpenAPISpec = {
               'Indicates whether the camera can stream live video through a camera live view session. `false` while the camera is offline.',
             type: 'boolean',
           },
+          can_switch_off: {
+            description:
+              'Indicates whether the device supports being switched off.',
+            type: 'boolean',
+            'x-undocumented': 'Unreleased.',
+          },
+          can_switch_on: {
+            description:
+              'Indicates whether the device supports being switched on.',
+            type: 'boolean',
+            'x-undocumented': 'Unreleased.',
+          },
           can_turn_off_hvac: {
             description: 'Indicates whether the thermostat can be turned off.',
             type: 'boolean',
@@ -18768,6 +19192,13 @@ const openapi: OpenAPISpec = {
                   'pentair_pool',
                 ],
                 type: 'string',
+              },
+              {
+                description:
+                  'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
+                enum: ['shelly_relay_controller', 'shelly_output'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
               },
             ],
           },
@@ -19431,6 +19862,13 @@ const openapi: OpenAPISpec = {
               'Indicates whether the device represents spa water rather than pool water. Present only on pool and spa devices.',
             type: 'boolean',
             'x-property-group-key': 'pools',
+          },
+          is_switched_on: {
+            description:
+              'Indicates whether the device is switched on. Omitted when the state is unknown, for example, because the device is offline, or when switching does not apply to the device.',
+            type: 'boolean',
+            'x-property-group-key': 'switching',
+            'x-undocumented': 'Unreleased.',
           },
           is_water_circulating: {
             description:
@@ -25195,6 +25633,7 @@ const openapi: OpenAPISpec = {
           provider_metadata: { name: 'Provider Metadata' },
           sensors: { name: 'Sensors' },
           speakers: { name: 'Speakers' },
+          switching: { name: 'Switching' },
           temperature_controllers: { name: 'Temperature Controllers' },
           thermostats: { name: 'Thermostats' },
         },
@@ -25345,6 +25784,18 @@ const openapi: OpenAPISpec = {
             description:
               'Indicates whether the camera can stream live video through a camera live view session. `false` while the camera is offline.',
             type: 'boolean',
+          },
+          can_switch_off: {
+            description:
+              'Indicates whether the device supports being switched off.',
+            type: 'boolean',
+            'x-undocumented': 'Unreleased.',
+          },
+          can_switch_on: {
+            description:
+              'Indicates whether the device supports being switched on.',
+            type: 'boolean',
+            'x-undocumented': 'Unreleased.',
           },
           can_turn_off_hvac: {
             description: 'Indicates whether the thermostat can be turned off.',
@@ -37420,6 +37871,174 @@ const openapi: OpenAPISpec = {
             'x-route-path': '/pools',
           },
           {
+            description:
+              'A device was switched on, through Seam or outside Seam.',
+            properties: {
+              action_attempt_id: {
+                description:
+                  'ID of the action attempt that switched the device on. Present only when the change was made through Seam.',
+                format: 'uuid',
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              connected_account_custom_metadata: {
+                additionalProperties: {
+                  oneOf: [{ type: 'string' }, { type: 'boolean' }],
+                },
+                description:
+                  'Custom metadata of the connected account, present when connected_account_id is provided.',
+                type: 'object',
+              },
+              connected_account_id: {
+                description:
+                  'ID of the connected account associated with the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+              created_at: {
+                description: 'Date and time at which the event was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              customer_key: {
+                description:
+                  'The customer key associated with the device, if any.',
+                type: 'string',
+              },
+              device_custom_metadata: {
+                additionalProperties: {
+                  oneOf: [{ type: 'string' }, { type: 'boolean' }],
+                },
+                description:
+                  'Custom metadata of the device, present when device_id is provided.',
+                type: 'object',
+              },
+              device_id: {
+                description: 'ID of the affected device.',
+                format: 'uuid',
+                type: 'string',
+              },
+              event_description: {
+                description:
+                  'Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.',
+                type: 'string',
+              },
+              event_id: {
+                description: 'ID of the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+              event_type: { enum: ['device.switched_on'], type: 'string' },
+              occurred_at: {
+                description: 'Date and time at which the event occurred.',
+                format: 'date-time',
+                type: 'string',
+              },
+              workspace_id: {
+                description: 'ID of the workspace associated with the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+            },
+            required: [
+              'event_id',
+              'workspace_id',
+              'created_at',
+              'occurred_at',
+              'event_description',
+              'device_id',
+              'connected_account_id',
+              'event_type',
+            ],
+            type: 'object',
+            'x-route-path': '/devices',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
+            description:
+              'A device was switched off, through Seam or outside Seam, or its own timer switched it off.',
+            properties: {
+              action_attempt_id: {
+                description:
+                  'ID of the action attempt that switched the device off. Present only when the change was made through Seam.',
+                format: 'uuid',
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
+              },
+              connected_account_custom_metadata: {
+                additionalProperties: {
+                  oneOf: [{ type: 'string' }, { type: 'boolean' }],
+                },
+                description:
+                  'Custom metadata of the connected account, present when connected_account_id is provided.',
+                type: 'object',
+              },
+              connected_account_id: {
+                description:
+                  'ID of the connected account associated with the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+              created_at: {
+                description: 'Date and time at which the event was created.',
+                format: 'date-time',
+                type: 'string',
+              },
+              customer_key: {
+                description:
+                  'The customer key associated with the device, if any.',
+                type: 'string',
+              },
+              device_custom_metadata: {
+                additionalProperties: {
+                  oneOf: [{ type: 'string' }, { type: 'boolean' }],
+                },
+                description:
+                  'Custom metadata of the device, present when device_id is provided.',
+                type: 'object',
+              },
+              device_id: {
+                description: 'ID of the affected device.',
+                format: 'uuid',
+                type: 'string',
+              },
+              event_description: {
+                description:
+                  'Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.',
+                type: 'string',
+              },
+              event_id: {
+                description: 'ID of the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+              event_type: { enum: ['device.switched_off'], type: 'string' },
+              occurred_at: {
+                description: 'Date and time at which the event occurred.',
+                format: 'date-time',
+                type: 'string',
+              },
+              workspace_id: {
+                description: 'ID of the workspace associated with the event.',
+                format: 'uuid',
+                type: 'string',
+              },
+            },
+            required: [
+              'event_id',
+              'workspace_id',
+              'created_at',
+              'occurred_at',
+              'event_description',
+              'device_id',
+              'connected_account_id',
+              'event_type',
+            ],
+            type: 'object',
+            'x-route-path': '/devices',
+            'x-undocumented': 'Unreleased.',
+          },
+          {
             description: 'The name of a device was changed.',
             properties: {
               connected_account_custom_metadata: {
@@ -47482,6 +48101,18 @@ const openapi: OpenAPISpec = {
               'Indicates whether the camera can stream live video through a camera live view session. `false` while the camera is offline.',
             type: 'boolean',
           },
+          can_switch_off: {
+            description:
+              'Indicates whether the device supports being switched off.',
+            type: 'boolean',
+            'x-undocumented': 'Unreleased.',
+          },
+          can_switch_on: {
+            description:
+              'Indicates whether the device supports being switched on.',
+            type: 'boolean',
+            'x-undocumented': 'Unreleased.',
+          },
           can_turn_off_hvac: {
             description: 'Indicates whether the thermostat can be turned off.',
             type: 'boolean',
@@ -47655,6 +48286,13 @@ const openapi: OpenAPISpec = {
                   'pentair_pool',
                 ],
                 type: 'string',
+              },
+              {
+                description:
+                  'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
+                enum: ['shelly_relay_controller', 'shelly_output'],
+                type: 'string',
+                'x-undocumented': 'Unreleased.',
               },
             ],
           },
@@ -57720,6 +58358,8 @@ const openapi: OpenAPISpec = {
                   'PLAY_SPEAKER_FAVORITE',
                   'PLAY_SPEAKER_AUDIO_CLIP',
                   'SET_TEMPERATURE_CONTROLLER_MODE',
+                  'SWITCH_ON',
+                  'SWITCH_OFF',
                   'SYNC_ACCESS_CODES',
                   'CREATE_ACCESS_CODE',
                   'DELETE_ACCESS_CODE',
@@ -63194,6 +63834,13 @@ const openapi: OpenAPISpec = {
                   ],
                   type: 'string',
                 },
+                {
+                  description:
+                    'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
+                  enum: ['shelly_relay_controller', 'shelly_output'],
+                  type: 'string',
+                  'x-undocumented': 'Unreleased.',
+                },
               ],
             },
           },
@@ -63316,6 +63963,13 @@ const openapi: OpenAPISpec = {
                       'pentair_pool',
                     ],
                     type: 'string',
+                  },
+                  {
+                    description:
+                      'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
+                    enum: ['shelly_relay_controller', 'shelly_output'],
+                    type: 'string',
+                    'x-undocumented': 'Unreleased.',
                   },
                 ],
               },
@@ -63511,6 +64165,8 @@ const openapi: OpenAPISpec = {
                   'can_play_speaker_favorite',
                   'can_play_speaker_audio_clip',
                   'can_control_temperature',
+                  'can_switch_on',
+                  'can_switch_off',
                 ],
                 type: 'string',
               },
@@ -63555,6 +64211,8 @@ const openapi: OpenAPISpec = {
                   'can_play_speaker_favorite',
                   'can_play_speaker_audio_clip',
                   'can_control_temperature',
+                  'can_switch_on',
+                  'can_switch_off',
                 ],
                 type: 'string',
               },
@@ -65488,6 +66146,136 @@ const openapi: OpenAPISpec = {
         'x-title': 'Simulate Device Removal',
       },
     },
+    '/devices/switch_off': {
+      post: {
+        description:
+          'Switches off a specified device. Switching off a device that is already off succeeds. To check whether a device supports being switched off, use `device.can_switch_off`.',
+        operationId: 'devicesSwitchOffPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  device_id: {
+                    description:
+                      'ID of the device that you want to switch off.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                },
+                required: ['device_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    action_attempt: {
+                      $ref: '#/components/schemas/action_attempt',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['action_attempt', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session: [] },
+          { client_session_with_customer: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/devices/switch_off',
+        tags: ['/devices'],
+        'x-action-attempt-type': 'SWITCH_OFF',
+        'x-fern-sdk-group-name': ['devices'],
+        'x-fern-sdk-method-name': 'switch_off',
+        'x-fern-sdk-return-value': 'action_attempt',
+        'x-response-key': 'action_attempt',
+        'x-title': 'Switch Off a Device',
+        'x-undocumented': 'Unreleased.',
+      },
+    },
+    '/devices/switch_on': {
+      post: {
+        description:
+          'Switches on a specified device. Switching on a device that is already on succeeds.\n\nIf you set `duration_seconds`, the device runs the timer itself, so it switches off even if it loses its connection. If the device does not confirm the timer, Seam switches it off again.\n\nIf the device is on with a timer running, set `duration_seconds` to replace the timer. Without it, the action attempt fails and the timer keeps running.\n\nTo check whether a device supports being switched on, use `device.can_switch_on`.',
+        operationId: 'devicesSwitchOnPost',
+        requestBody: {
+          content: {
+            'application/json': {
+              schema: {
+                properties: {
+                  device_id: {
+                    description: 'ID of the device that you want to switch on.',
+                    format: 'uuid',
+                    type: 'string',
+                  },
+                  duration_seconds: {
+                    description:
+                      'Number of seconds after which the device switches itself off, counted from when it switches on. If you omit it, the device stays on until it is switched off.',
+                    exclusiveMinimum: true,
+                    minimum: 0,
+                    type: 'integer',
+                  },
+                },
+                required: ['device_id'],
+                type: 'object',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            content: {
+              'application/json': {
+                schema: {
+                  properties: {
+                    action_attempt: {
+                      $ref: '#/components/schemas/action_attempt',
+                    },
+                    ok: { type: 'boolean' },
+                  },
+                  required: ['action_attempt', 'ok'],
+                  type: 'object',
+                },
+              },
+            },
+            description: 'OK',
+          },
+          '400': { description: 'Bad Request' },
+          '401': { description: 'Unauthorized' },
+        },
+        security: [
+          { client_session: [] },
+          { client_session_with_customer: [] },
+          { pat_with_workspace: [] },
+          { console_session_with_workspace: [] },
+          { api_key: [] },
+        ],
+        summary: '/devices/switch_on',
+        tags: ['/devices'],
+        'x-action-attempt-type': 'SWITCH_ON',
+        'x-fern-sdk-group-name': ['devices'],
+        'x-fern-sdk-method-name': 'switch_on',
+        'x-fern-sdk-return-value': 'action_attempt',
+        'x-response-key': 'action_attempt',
+        'x-title': 'Switch On a Device',
+        'x-undocumented': 'Unreleased.',
+      },
+    },
     '/devices/unmanaged/get': {
       get: {
         description:
@@ -65712,6 +66500,13 @@ const openapi: OpenAPISpec = {
                   ],
                   type: 'string',
                 },
+                {
+                  description:
+                    'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
+                  enum: ['shelly_relay_controller', 'shelly_output'],
+                  type: 'string',
+                  'x-undocumented': 'Unreleased.',
+                },
               ],
             },
           },
@@ -65834,6 +66629,13 @@ const openapi: OpenAPISpec = {
                       'pentair_pool',
                     ],
                     type: 'string',
+                  },
+                  {
+                    description:
+                      'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
+                    enum: ['shelly_relay_controller', 'shelly_output'],
+                    type: 'string',
+                    'x-undocumented': 'Unreleased.',
                   },
                 ],
               },
@@ -65995,6 +66797,8 @@ const openapi: OpenAPISpec = {
                   'can_play_speaker_favorite',
                   'can_play_speaker_audio_clip',
                   'can_control_temperature',
+                  'can_switch_on',
+                  'can_switch_off',
                 ],
                 type: 'string',
               },
@@ -66039,6 +66843,8 @@ const openapi: OpenAPISpec = {
                   'can_play_speaker_favorite',
                   'can_play_speaker_audio_clip',
                   'can_control_temperature',
+                  'can_switch_on',
+                  'can_switch_off',
                 ],
                 type: 'string',
               },
@@ -66583,6 +67389,8 @@ const openapi: OpenAPISpec = {
                 'thermostat.temperature_changed',
                 'pool.temperature_reached_set_point',
                 'pool.manually_adjusted',
+                'device.switched_on',
+                'device.switched_off',
                 'device.name_changed',
                 'camera.activated',
                 'device.doorbell_rang',
@@ -66717,6 +67525,8 @@ const openapi: OpenAPISpec = {
                   'thermostat.temperature_changed',
                   'pool.temperature_reached_set_point',
                   'pool.manually_adjusted',
+                  'device.switched_on',
+                  'device.switched_off',
                   'device.name_changed',
                   'camera.activated',
                   'device.doorbell_rang',
@@ -81658,6 +82468,8 @@ const openapi: OpenAPISpec = {
                 'thermostat.temperature_changed',
                 'pool.temperature_reached_set_point',
                 'pool.manually_adjusted',
+                'device.switched_on',
+                'device.switched_off',
                 'device.name_changed',
                 'camera.activated',
                 'device.doorbell_rang',
@@ -81793,6 +82605,8 @@ const openapi: OpenAPISpec = {
                   'thermostat.temperature_changed',
                   'pool.temperature_reached_set_point',
                   'pool.manually_adjusted',
+                  'device.switched_on',
+                  'device.switched_off',
                   'device.name_changed',
                   'camera.activated',
                   'device.doorbell_rang',
@@ -86345,6 +87159,8 @@ const openapi: OpenAPISpec = {
                       'thermostat.temperature_changed',
                       'pool.temperature_reached_set_point',
                       'pool.manually_adjusted',
+                      'device.switched_on',
+                      'device.switched_off',
                       'device.name_changed',
                       'camera.activated',
                       'device.doorbell_rang',
@@ -86565,6 +87381,8 @@ const openapi: OpenAPISpec = {
                       'thermostat.temperature_changed',
                       'pool.temperature_reached_set_point',
                       'pool.manually_adjusted',
+                      'device.switched_on',
+                      'device.switched_off',
                       'device.name_changed',
                       'camera.activated',
                       'device.doorbell_rang',

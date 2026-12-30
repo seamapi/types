@@ -85,6 +85,7 @@ export {
   portal_configuration,
   property_resource,
   provider_capability,
+  relay_device_type,
   reservation_details_page_customization,
   reservation_resource,
   resident_resource,
