@@ -217,6 +217,42 @@ export const pool_device_type = z
 
 export type PoolDeviceType = z.infer<typeof pool_device_type>
 
+const RELAY_CONTROLLER_DEVICE_TYPE = {
+  SHELLY_RELAY_CONTROLLER: 'shelly_relay_controller',
+} as const
+
+const RELAY_OUTPUT_DEVICE_TYPE = {
+  SHELLY_OUTPUT: 'shelly_output',
+} as const
+
+export const RELAY_CONTROLLER_DEVICE_TYPE_LIST = Object.values(
+  RELAY_CONTROLLER_DEVICE_TYPE,
+)
+
+export const RELAY_OUTPUT_DEVICE_TYPE_LIST = Object.values(
+  RELAY_OUTPUT_DEVICE_TYPE,
+)
+
+export const RELAY_DEVICE_TYPE = {
+  ...RELAY_CONTROLLER_DEVICE_TYPE,
+  ...RELAY_OUTPUT_DEVICE_TYPE,
+} as const
+
+type RelayDeviceTypeFromMapping =
+  (typeof RELAY_DEVICE_TYPE)[keyof typeof RELAY_DEVICE_TYPE]
+
+// oxlint-disable-next-line seam-custom-lint-rules/no-public-enum -- Approved in #engineering-decisions
+export const relay_device_type = z.enum(
+  Object.values(RELAY_DEVICE_TYPE) as [RelayDeviceTypeFromMapping],
+).describe(`
+    ---
+    undocumented: Unreleased.
+    ---
+    Device type for the outputs that a relay switches and for the controllers of relays with more than one output.
+    `)
+
+export type RelayDeviceType = z.infer<typeof relay_device_type>
+
 export const any_device_type = z.union([
   lock_device_type,
   key_device_type,
@@ -227,6 +263,7 @@ export const any_device_type = z.union([
   speaker_device_type,
   sensor_device_type,
   pool_device_type,
+  relay_device_type,
 ])
 
 export type AnyDeviceType = z.infer<typeof any_device_type>

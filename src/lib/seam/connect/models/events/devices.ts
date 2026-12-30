@@ -1000,6 +1000,42 @@ export type PoolManuallyAdjustedEvent = z.infer<
   typeof pool_manually_adjusted_event
 >
 
+export const device_switched_on_event = device_event.extend({
+  event_type: z.literal('device.switched_on'),
+  action_attempt_id: z.string().uuid().optional().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      ID of the action attempt that switched the device on. Present only when the change was made through Seam.
+    `),
+}).describe(`
+  ---
+  route_path: /devices
+  undocumented: Unreleased.
+  ---
+  A device was switched on, through Seam or outside Seam.
+`)
+
+export type DeviceSwitchedOnEvent = z.infer<typeof device_switched_on_event>
+
+export const device_switched_off_event = device_event.extend({
+  event_type: z.literal('device.switched_off'),
+  action_attempt_id: z.string().uuid().optional().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      ID of the action attempt that switched the device off. Present only when the change was made through Seam.
+    `),
+}).describe(`
+  ---
+  route_path: /devices
+  undocumented: Unreleased.
+  ---
+  A device was switched off, through Seam or outside Seam, or its own timer switched it off.
+`)
+
+export type DeviceSwitchedOffEvent = z.infer<typeof device_switched_off_event>
+
 export const device_name_changed_event = device_event.extend({
   event_type: z.literal('device.name_changed'),
   device_name: z.string().describe('The new name of the affected device.'),
@@ -1137,6 +1173,8 @@ export const device_events = [
   temperature_changed_event,
   pool_temperature_reached_set_point_event,
   pool_manually_adjusted_event,
+  device_switched_on_event,
+  device_switched_off_event,
   device_name_changed_event,
   camera_activated_event,
   device_doorbell_rang_event,
