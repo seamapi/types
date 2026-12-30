@@ -21905,6 +21905,44 @@ const openapi: OpenAPISpec = {
                         },
                         type: 'object',
                       },
+                      shelly_metadata: {
+                        description:
+                          'Metadata for a Shelly relay controller or output.',
+                        properties: {
+                          channel: {
+                            description:
+                              'Channel number of the output on the Shelly device, starting at 0. Only present on an output.',
+                            format: 'float',
+                            type: 'number',
+                          },
+                          device_id: {
+                            description:
+                              'ID of the Shelly device that the output belongs to.',
+                            type: 'string',
+                          },
+                          device_name: {
+                            description:
+                              'Name of the Shelly device, as set in the Shelly app, or its model if it has no name.',
+                            type: 'string',
+                          },
+                          generation: {
+                            description:
+                              'Generation of the Shelly device, such as `G2`.',
+                            type: 'string',
+                          },
+                          model_code: {
+                            description: 'Model code of the Shelly device.',
+                            type: 'string',
+                          },
+                          output_name: {
+                            description:
+                              'Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output.',
+                            type: 'string',
+                          },
+                        },
+                        type: 'object',
+                        'x-undocumented': 'Unreleased.',
+                      },
                       smartthings_metadata: {
                         description: 'Metadata for a SmartThings device.',
                         properties: {
@@ -25904,6 +25942,7 @@ const openapi: OpenAPISpec = {
               'hikvision_camera',
               'hikvision_nvr',
               'tuya',
+              'shelly',
             ],
             type: 'string',
           },
@@ -59590,6 +59629,7 @@ const openapi: OpenAPISpec = {
                         'hikvision_camera',
                         'hikvision_nvr',
                         'tuya',
+                        'shelly',
                         'hid_cm',
                         'google_nest',
                         'hikvision',
@@ -64060,6 +64100,7 @@ const openapi: OpenAPISpec = {
                 'hikvision_camera',
                 'hikvision_nvr',
                 'tuya',
+                'shelly',
               ],
               type: 'string',
             },
@@ -66726,6 +66767,7 @@ const openapi: OpenAPISpec = {
                 'hikvision_camera',
                 'hikvision_nvr',
                 'tuya',
+                'shelly',
               ],
               type: 'string',
             },

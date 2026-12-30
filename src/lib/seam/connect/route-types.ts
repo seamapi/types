@@ -20722,6 +20722,26 @@ export type Routes = {
                           | undefined
                         )
                       | undefined
+                    /** Metadata for a Shelly relay controller or output. */
+                    shelly_metadata?:
+                      | (
+                          | {
+                              /** ID of the Shelly device that the output belongs to. */
+                              device_id?: (string | undefined) | undefined
+                              /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                              device_name?: (string | undefined) | undefined
+                              /** Model code of the Shelly device. */
+                              model_code?: (string | undefined) | undefined
+                              /** Generation of the Shelly device, such as `G2`. */
+                              generation?: (string | undefined) | undefined
+                              /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                              channel?: (number | undefined) | undefined
+                              /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                              output_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
                   }) &
                     ({
                       /** Constraints on access codes for the device. Seam represents each constraint as an object with a `constraint_type` property. Depending on the constraint type, there may also be additional properties. Note that some constraints are manufacturer- or device-specific. */
@@ -36319,6 +36339,26 @@ export type Routes = {
                               body_id?: (string | undefined) | undefined
                               /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                               body_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Shelly relay controller or output. */
+                    shelly_metadata?:
+                      | (
+                          | {
+                              /** ID of the Shelly device that the output belongs to. */
+                              device_id?: (string | undefined) | undefined
+                              /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                              device_name?: (string | undefined) | undefined
+                              /** Model code of the Shelly device. */
+                              model_code?: (string | undefined) | undefined
+                              /** Generation of the Shelly device, such as `G2`. */
+                              generation?: (string | undefined) | undefined
+                              /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                              channel?: (number | undefined) | undefined
+                              /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                              output_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -78239,6 +78279,7 @@ export type Routes = {
             | 'hikvision_camera'
             | 'hikvision_nvr'
             | 'tuya'
+            | 'shelly'
             | 'hid_cm'
             | 'google_nest'
             | 'hikvision'
@@ -82109,6 +82150,26 @@ export type Routes = {
                     | undefined
                   )
                 | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
             }) &
               ({
                 /** Constraints on access codes for the device. Seam represents each constraint as an object with a `constraint_type` property. Depending on the constraint type, there may also be additional properties. Note that some constraints are manufacturer- or device-specific. */
@@ -83924,6 +83985,7 @@ export type Routes = {
             | 'hikvision_camera'
             | 'hikvision_nvr'
             | 'tuya'
+            | 'shelly'
           )
         | undefined
       /** Array of device IDs for which you want to list devices. */
@@ -85404,6 +85466,26 @@ export type Routes = {
                         body_id?: (string | undefined) | undefined
                         /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                         body_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -87091,6 +87173,7 @@ export type Routes = {
           | 'hikvision_camera'
           | 'hikvision_nvr'
           | 'tuya'
+          | 'shelly'
         /** Display name for the device provider. */
         display_name: string
         /** Image URL for the device provider. */
@@ -96264,6 +96347,7 @@ export type Routes = {
             | 'hikvision_camera'
             | 'hikvision_nvr'
             | 'tuya'
+            | 'shelly'
           )
         | undefined
       /** Array of device IDs for which you want to list devices. */
@@ -111641,6 +111725,26 @@ export type Routes = {
                     | undefined
                   )
                 | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
             }) &
               ({
                 /** Constraints on access codes for the device. Seam represents each constraint as an object with a `constraint_type` property. Depending on the constraint type, there may also be additional properties. Note that some constraints are manufacturer- or device-specific. */
@@ -114516,6 +114620,26 @@ export type Routes = {
                         body_id?: (string | undefined) | undefined
                         /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                         body_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -117543,6 +117667,26 @@ export type Routes = {
                     | undefined
                   )
                 | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
             }) &
               ({
                 /** Constraints on access codes for the device. Seam represents each constraint as an object with a `constraint_type` property. Depending on the constraint type, there may also be additional properties. Note that some constraints are manufacturer- or device-specific. */
@@ -120417,6 +120561,26 @@ export type Routes = {
                         body_id?: (string | undefined) | undefined
                         /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                         body_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -136755,6 +136919,26 @@ export type Routes = {
                     | undefined
                   )
                 | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
             }) &
               ({
                 /** Constraints on access codes for the device. Seam represents each constraint as an object with a `constraint_type` property. Depending on the constraint type, there may also be additional properties. Note that some constraints are manufacturer- or device-specific. */
@@ -139629,6 +139813,26 @@ export type Routes = {
                         body_id?: (string | undefined) | undefined
                         /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                         body_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -157630,6 +157834,26 @@ export type Routes = {
                         body_id?: (string | undefined) | undefined
                         /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                         body_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -185541,6 +185765,26 @@ export type Routes = {
                               body_id?: (string | undefined) | undefined
                               /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                               body_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Shelly relay controller or output. */
+                    shelly_metadata?:
+                      | (
+                          | {
+                              /** ID of the Shelly device that the output belongs to. */
+                              device_id?: (string | undefined) | undefined
+                              /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                              device_name?: (string | undefined) | undefined
+                              /** Model code of the Shelly device. */
+                              model_code?: (string | undefined) | undefined
+                              /** Generation of the Shelly device, such as `G2`. */
+                              generation?: (string | undefined) | undefined
+                              /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                              channel?: (number | undefined) | undefined
+                              /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                              output_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )
@@ -230038,6 +230282,26 @@ export type Routes = {
                     | undefined
                   )
                 | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
             }) &
               ({
                 /** Constraints on access codes for the device. Seam represents each constraint as an object with a `constraint_type` property. Depending on the constraint type, there may also be additional properties. Note that some constraints are manufacturer- or device-specific. */
@@ -239693,6 +239957,26 @@ export type Routes = {
                     | undefined
                   )
                 | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
             }) &
               ({
                 /** Constraints on access codes for the device. Seam represents each constraint as an object with a `constraint_type` property. Depending on the constraint type, there may also be additional properties. Note that some constraints are manufacturer- or device-specific. */
@@ -242567,6 +242851,26 @@ export type Routes = {
                         body_id?: (string | undefined) | undefined
                         /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                         body_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -263615,6 +263919,26 @@ export type Routes = {
                     | undefined
                   )
                 | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
             }) &
               ({
                 /** Constraints on access codes for the device. Seam represents each constraint as an object with a `constraint_type` property. Depending on the constraint type, there may also be additional properties. Note that some constraints are manufacturer- or device-specific. */
@@ -266491,6 +266815,26 @@ export type Routes = {
                         body_id?: (string | undefined) | undefined
                         /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                         body_name?: (string | undefined) | undefined
+                      }
+                    | undefined
+                  )
+                | undefined
+              /** Metadata for a Shelly relay controller or output. */
+              shelly_metadata?:
+                | (
+                    | {
+                        /** ID of the Shelly device that the output belongs to. */
+                        device_id?: (string | undefined) | undefined
+                        /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                        device_name?: (string | undefined) | undefined
+                        /** Model code of the Shelly device. */
+                        model_code?: (string | undefined) | undefined
+                        /** Generation of the Shelly device, such as `G2`. */
+                        generation?: (string | undefined) | undefined
+                        /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                        channel?: (number | undefined) | undefined
+                        /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                        output_name?: (string | undefined) | undefined
                       }
                     | undefined
                   )
@@ -272697,6 +273041,26 @@ export type Routes = {
                               body_id?: (string | undefined) | undefined
                               /** Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa. */
                               body_name?: (string | undefined) | undefined
+                            }
+                          | undefined
+                        )
+                      | undefined
+                    /** Metadata for a Shelly relay controller or output. */
+                    shelly_metadata?:
+                      | (
+                          | {
+                              /** ID of the Shelly device that the output belongs to. */
+                              device_id?: (string | undefined) | undefined
+                              /** Name of the Shelly device, as set in the Shelly app, or its model if it has no name. */
+                              device_name?: (string | undefined) | undefined
+                              /** Model code of the Shelly device. */
+                              model_code?: (string | undefined) | undefined
+                              /** Generation of the Shelly device, such as `G2`. */
+                              generation?: (string | undefined) | undefined
+                              /** Channel number of the output on the Shelly device, starting at 0. Only present on an output. */
+                              channel?: (number | undefined) | undefined
+                              /** Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output. */
+                              output_name?: (string | undefined) | undefined
                             }
                           | undefined
                         )

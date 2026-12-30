@@ -94,6 +94,7 @@ export const DEVICE_PROVIDERS = {
   HIKVISION_CAMERA: 'hikvision_camera',
   HIKVISION_NVR: 'hikvision_nvr',
   TUYA: 'tuya',
+  SHELLY: 'shelly',
 } as const
 
 export type DeviceProviderName =
@@ -200,6 +201,7 @@ export const PROVIDER_CATEGORY_MAP = {
     'yale_connect',
     'alertify',
     'tuya',
+    'shelly',
     'dormakaba_lyazon',
     'hikvision_camera',
     'hikvision_nvr',
