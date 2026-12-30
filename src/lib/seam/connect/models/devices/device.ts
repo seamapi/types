@@ -9,6 +9,7 @@ import { device_metadata } from './device-metadata.js'
 import { any_device_type } from './device-type.js'
 import { phone_specific_properties } from './phone-properties.js'
 import { pool_fields, pool_system_fields } from './pool.js'
+import { switching_fields } from './switching.js'
 import { temperature_controller_fields } from './temperature-controller.js'
 
 export const device_capability_flags = z
@@ -166,6 +167,18 @@ export const device_capability_flags = z
       .describe(
         `Indicates whether the device supports controlling its primary target temperature.`,
       ),
+    can_switch_on: z.boolean().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      Indicates whether the device supports being switched on.
+      `),
+    can_switch_off: z.boolean().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      Indicates whether the device supports being switched off.
+      `),
   })
   .partial()
 
@@ -1536,6 +1549,7 @@ export const device = z
       .optional(),
     ...pool_fields.shape,
     ...pool_system_fields.shape,
+    ...switching_fields.shape,
   })
   .merge(device_capability_flags).describe(`
     ---
@@ -1559,6 +1573,8 @@ export const device = z
         name: Speakers
       pools:
         name: Pools
+      switching:
+        name: Switching
       phones:
         name: Phones
       provider_metadata:
