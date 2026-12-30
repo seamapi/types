@@ -1917,6 +1917,46 @@ export const device_metadata = z
       .describe(
         `Metadata for a Pentair IntelliCenter pool controller, pool, or spa.`,
       ),
+    shelly_metadata: z
+      .object({
+        device_id: z
+          .string()
+          .optional()
+          .describe('ID of the Shelly device that the output belongs to.'),
+        device_name: z
+          .string()
+          .optional()
+          .describe(
+            'Name of the Shelly device, as set in the Shelly app, or its model if it has no name.',
+          ),
+        model_code: z
+          .string()
+          .optional()
+          .describe('Model code of the Shelly device.'),
+        generation: z
+          .string()
+          .optional()
+          .describe('Generation of the Shelly device, such as `G2`.'),
+        channel: z
+          .number()
+          .optional()
+          .describe(
+            'Channel number of the output on the Shelly device, starting at 0. Only present on an output.',
+          ),
+        output_name: z
+          .string()
+          .optional()
+          .describe(
+            'Name of the output, as set in the Shelly app. If the output has no name, a name based on the device name and output number. Only present on an output.',
+          ),
+      })
+      .partial()
+      .optional().describe(`
+      ---
+      undocumented: Unreleased.
+      ---
+      Metadata for a Shelly relay controller or output.
+    `),
   })
   .partial().describe(`
           ---
