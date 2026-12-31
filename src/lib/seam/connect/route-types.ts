@@ -159462,10 +159462,10 @@ export type Routes = {
         ends_at: string
         /** Temperature setting that Seam applies during the schedule. */
         temperature_setting: {
-          /** Temperature to which Seam heats the water during the schedule, in °C. */
-          heating_set_point_celsius: number
-          /** Temperature to which Seam heats the water during the schedule, in °F. */
-          heating_set_point_fahrenheit: number
+          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          heating_set_point_celsius: number | null
+          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          heating_set_point_fahrenheit: number | null
         }
         /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */
         will_start_circulation: boolean
@@ -159545,10 +159545,10 @@ export type Routes = {
         ends_at: string
         /** Temperature setting that Seam applies during the schedule. */
         temperature_setting: {
-          /** Temperature to which Seam heats the water during the schedule, in °C. */
-          heating_set_point_celsius: number
-          /** Temperature to which Seam heats the water during the schedule, in °F. */
-          heating_set_point_fahrenheit: number
+          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          heating_set_point_celsius: number | null
+          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          heating_set_point_fahrenheit: number | null
         }
         /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */
         will_start_circulation: boolean
@@ -159620,10 +159620,10 @@ export type Routes = {
         ends_at: string
         /** Temperature setting that Seam applies during the schedule. */
         temperature_setting: {
-          /** Temperature to which Seam heats the water during the schedule, in °C. */
-          heating_set_point_celsius: number
-          /** Temperature to which Seam heats the water during the schedule, in °F. */
-          heating_set_point_fahrenheit: number
+          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          heating_set_point_celsius: number | null
+          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          heating_set_point_fahrenheit: number | null
         }
         /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */
         will_start_circulation: boolean
@@ -170143,7 +170143,9 @@ export type Routes = {
                     water_bodies: 'pools' | 'spas' | 'pools_and_spas'
                     on_heat_up: {
                       minutes_before_check_in: number
+                      /** Target water temperature in °F. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds. */
                       heating_set_point_fahrenheit?: number | undefined
+                      /** Target water temperature in °C. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds. */
                       heating_set_point_celsius?: number | undefined
                       /** Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false. */
                       will_start_circulation?: boolean | undefined
@@ -170411,7 +170413,9 @@ export type Routes = {
                         water_bodies: 'pools' | 'spas' | 'pools_and_spas'
                         on_heat_up: {
                           minutes_before_check_in: number
+                          /** Target water temperature in °F. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds. */
                           heating_set_point_fahrenheit?: number | undefined
+                          /** Target water temperature in °C. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds. */
                           heating_set_point_celsius?: number | undefined
                           /** Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false. */
                           will_start_circulation?: boolean | undefined
@@ -171027,7 +171031,9 @@ export type Routes = {
                       water_bodies: 'pools' | 'spas' | 'pools_and_spas'
                       on_heat_up: {
                         minutes_before_check_in: number
+                        /** Target water temperature in °F. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds. */
                         heating_set_point_fahrenheit?: number | undefined
+                        /** Target water temperature in °C. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds. */
                         heating_set_point_celsius?: number | undefined
                         /** Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false. */
                         will_start_circulation?: boolean | undefined
@@ -171266,7 +171272,9 @@ export type Routes = {
                         water_bodies: 'pools' | 'spas' | 'pools_and_spas'
                         on_heat_up: {
                           minutes_before_check_in: number
+                          /** Target water temperature in °F. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds. */
                           heating_set_point_fahrenheit?: number | undefined
+                          /** Target water temperature in °C. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds. */
                           heating_set_point_celsius?: number | undefined
                           /** Whether Seam starts water circulation when heating is on but the water is not circulating. Seam does unless this is false. */
                           will_start_circulation?: boolean | undefined

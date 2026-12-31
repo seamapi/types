@@ -95,13 +95,15 @@ export const pool_schedule = z.object({
     .object({
       heating_set_point_celsius: z
         .number()
+        .nullable()
         .describe(
-          'Temperature to which Seam heats the water during the schedule, in °C.',
+          'Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds.',
         ),
       heating_set_point_fahrenheit: z
         .number()
+        .nullable()
         .describe(
-          'Temperature to which Seam heats the water during the schedule, in °F.',
+          'Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds.',
         ),
     })
     .describe('Temperature setting that Seam applies during the schedule.'),
