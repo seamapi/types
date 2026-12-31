@@ -1782,6 +1782,18 @@ export const device_metadata = z
           .nullable()
           .optional()
           .describe(`Time zone reported for a Tuya device (e.g. +08:00).`),
+        switch_code: z.string().optional().describe(`
+          ---
+          undocumented: Unreleased.
+          ---
+          Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output.
+          `),
+        output_name: z.string().optional().describe(`
+          ---
+          undocumented: Unreleased.
+          ---
+          Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output.
+          `),
       })
       .partial()
       .describe(`Metadata for a Tuya device.`),

@@ -19431,7 +19431,12 @@ export type Routes = {
                     | 'jandy_pool'
                     | 'pentair_pool'
                   )
-                | ('shelly_relay_controller' | 'shelly_output')
+                | (
+                    | 'shelly_relay_controller'
+                    | 'tuya_relay_controller'
+                    | 'shelly_output'
+                    | 'tuya_output'
+                  )
               /** IDs of the spaces the device is in. */
               space_ids: string[]
               /** Optional nickname to describe the device, settable through Seam. */
@@ -20642,6 +20647,10 @@ export type Routes = {
                           model?: ((string | null) | undefined) | undefined
                           /** Time zone reported for a Tuya device (e.g. +08:00). */
                           time_zone?: ((string | null) | undefined) | undefined
+                          /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                          switch_code?: (string | undefined) | undefined
+                          /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                          output_name?: (string | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a Eufy device. */
@@ -35052,7 +35061,12 @@ export type Routes = {
                     | 'jandy_pool'
                     | 'pentair_pool'
                   )
-                | ('shelly_relay_controller' | 'shelly_output')
+                | (
+                    | 'shelly_relay_controller'
+                    | 'tuya_relay_controller'
+                    | 'shelly_output'
+                    | 'tuya_output'
+                  )
               /** IDs of the spaces the device is in. */
               space_ids: string[]
               /** Optional nickname to describe the device, settable through Seam. */
@@ -36263,6 +36277,10 @@ export type Routes = {
                           model?: ((string | null) | undefined) | undefined
                           /** Time zone reported for a Tuya device (e.g. +08:00). */
                           time_zone?: ((string | null) | undefined) | undefined
+                          /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                          switch_code?: (string | undefined) | undefined
+                          /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                          output_name?: (string | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a Eufy device. */
@@ -80907,7 +80925,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -82073,6 +82096,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -83820,7 +83847,12 @@ export type Routes = {
                 | 'jandy_pool'
                 | 'pentair_pool'
               )
-            | ('shelly_relay_controller' | 'shelly_output')
+            | (
+                | 'shelly_relay_controller'
+                | 'tuya_relay_controller'
+                | 'shelly_output'
+                | 'tuya_output'
+              )
           )
         | undefined
       /** Array of device types for which you want to list devices. */
@@ -83901,7 +83933,12 @@ export type Routes = {
                 | 'jandy_pool'
                 | 'pentair_pool'
               )
-            | ('shelly_relay_controller' | 'shelly_output')
+            | (
+                | 'shelly_relay_controller'
+                | 'tuya_relay_controller'
+                | 'shelly_output'
+                | 'tuya_output'
+              )
           )[]
         | undefined
       /** Manufacturer for which you want to list devices. */
@@ -84227,7 +84264,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -85393,6 +85435,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -95453,7 +95499,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** Unique identifier for the account associated with the device. */
         connected_account_id: string
         /** Location information for the device. */
@@ -96182,7 +96233,12 @@ export type Routes = {
                 | 'jandy_pool'
                 | 'pentair_pool'
               )
-            | ('shelly_relay_controller' | 'shelly_output')
+            | (
+                | 'shelly_relay_controller'
+                | 'tuya_relay_controller'
+                | 'shelly_output'
+                | 'tuya_output'
+              )
           )
         | undefined
       /** Array of device types for which you want to list devices. */
@@ -96263,7 +96319,12 @@ export type Routes = {
                 | 'jandy_pool'
                 | 'pentair_pool'
               )
-            | ('shelly_relay_controller' | 'shelly_output')
+            | (
+                | 'shelly_relay_controller'
+                | 'tuya_relay_controller'
+                | 'shelly_output'
+                | 'tuya_output'
+              )
           )[]
         | undefined
       /** Manufacturer for which you want to list devices. */
@@ -96521,7 +96582,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** Unique identifier for the account associated with the device. */
         connected_account_id: string
         /** Location information for the device. */
@@ -110482,7 +110548,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -111648,6 +111719,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -113381,7 +113456,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -114547,6 +114627,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -116424,7 +116508,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -117590,6 +117679,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -119322,7 +119415,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -120488,6 +120586,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -135676,7 +135778,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -136842,6 +136949,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -138574,7 +138685,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -139740,6 +139856,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -156595,7 +156715,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -157761,6 +157886,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -184486,7 +184615,12 @@ export type Routes = {
                     | 'jandy_pool'
                     | 'pentair_pool'
                   )
-                | ('shelly_relay_controller' | 'shelly_output')
+                | (
+                    | 'shelly_relay_controller'
+                    | 'tuya_relay_controller'
+                    | 'shelly_output'
+                    | 'tuya_output'
+                  )
               /** IDs of the spaces the device is in. */
               space_ids: string[]
               /** Optional nickname to describe the device, settable through Seam. */
@@ -185697,6 +185831,10 @@ export type Routes = {
                           model?: ((string | null) | undefined) | undefined
                           /** Time zone reported for a Tuya device (e.g. +08:00). */
                           time_zone?: ((string | null) | undefined) | undefined
+                          /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                          switch_code?: (string | undefined) | undefined
+                          /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                          output_name?: (string | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a Eufy device. */
@@ -229047,7 +229185,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -230213,6 +230356,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -238722,7 +238869,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -239888,6 +240040,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -241620,7 +241776,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -242786,6 +242947,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -262684,7 +262849,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -263850,6 +264020,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -265584,7 +265758,12 @@ export type Routes = {
               | 'jandy_pool'
               | 'pentair_pool'
             )
-          | ('shelly_relay_controller' | 'shelly_output')
+          | (
+              | 'shelly_relay_controller'
+              | 'tuya_relay_controller'
+              | 'shelly_output'
+              | 'tuya_output'
+            )
         /** IDs of the spaces the device is in. */
         space_ids: string[]
         /** Optional nickname to describe the device, settable through Seam. */
@@ -266750,6 +266929,10 @@ export type Routes = {
                     model?: ((string | null) | undefined) | undefined
                     /** Time zone reported for a Tuya device (e.g. +08:00). */
                     time_zone?: ((string | null) | undefined) | undefined
+                    /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                    switch_code?: (string | undefined) | undefined
+                    /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                    output_name?: (string | undefined) | undefined
                   }
                 | undefined
               /** Metadata for a Eufy device. */
@@ -271762,7 +271945,12 @@ export type Routes = {
                     | 'jandy_pool'
                     | 'pentair_pool'
                   )
-                | ('shelly_relay_controller' | 'shelly_output')
+                | (
+                    | 'shelly_relay_controller'
+                    | 'tuya_relay_controller'
+                    | 'shelly_output'
+                    | 'tuya_output'
+                  )
               /** IDs of the spaces the device is in. */
               space_ids: string[]
               /** Optional nickname to describe the device, settable through Seam. */
@@ -272973,6 +273161,10 @@ export type Routes = {
                           model?: ((string | null) | undefined) | undefined
                           /** Time zone reported for a Tuya device (e.g. +08:00). */
                           time_zone?: ((string | null) | undefined) | undefined
+                          /** Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output. */
+                          switch_code?: (string | undefined) | undefined
+                          /** Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output. */
+                          output_name?: (string | undefined) | undefined
                         }
                       | undefined
                     /** Metadata for a Eufy device. */
@@ -279818,7 +280010,12 @@ export type Routes = {
                     | 'jandy_pool'
                     | 'pentair_pool'
                   )
-                | ('shelly_relay_controller' | 'shelly_output')
+                | (
+                    | 'shelly_relay_controller'
+                    | 'tuya_relay_controller'
+                    | 'shelly_output'
+                    | 'tuya_output'
+                  )
               /** Unique identifier for the account associated with the device. */
               connected_account_id: string
               /** Location information for the device. */
