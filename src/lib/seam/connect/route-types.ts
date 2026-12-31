@@ -153256,6 +153256,8 @@ export type Routes = {
       heating_set_point_celsius?: number | undefined
       /** Target water temperature in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
       heating_set_point_fahrenheit?: number | undefined
+      /** Date and time at which heating stops, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Required when a relay heats the pool, and not supported otherwise. A relay only turns the heater on and off, so it does not take a set point. The relay runs the timer itself, so heating stops even if the relay loses its connection. */
+      ends_at?: string | undefined
       /** Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam asks the pool controller to stop the circulation that it started once the water reaches the set point, heating is turned off, or 72 hours pass, and never stops circulation that it did not start. If the controller is offline, Seam sends the stop when it reconnects. Seam starts circulation only when it handles this request; if circulation stops later, Seam does not start it again. Not every pool or spa supports this: the request fails with `start_circulation_not_supported` if Seam cannot start circulation for the water. */
       will_start_circulation?: boolean
     }
@@ -159560,13 +159562,15 @@ export type Routes = {
       starts_at: string
       /** Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. */
       ends_at: string
-      /** Temperature setting that Seam applies during the schedule. */
-      temperature_setting: {
-        /** Temperature to which Seam heats the water, in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
-        heating_set_point_celsius?: number | undefined
-        /** Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
-        heating_set_point_fahrenheit?: number | undefined
-      }
+      /** Temperature setting that Seam applies during the schedule. Required, unless a relay heats the pool: a relay only turns the heater on and off, so it does not take a temperature setting. */
+      temperature_setting?:
+        | {
+            /** Temperature to which Seam heats the water, in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
+            heating_set_point_celsius?: number | undefined
+            /** Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`. */
+            heating_set_point_fahrenheit?: number | undefined
+          }
+        | undefined
       /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Defaults to `true`, because a heater only heats water that is flowing through it. Running the pump uses electricity; set this to `false` to leave the pump alone. Seam stops only circulation that it started, once the water reaches the set point or the schedule ends. If circulation stops during the schedule, Seam waits about an hour before starting it again. Not every pool or spa supports this: if Seam cannot start circulation for the water, the schedule still turns the heating on, and carries a `water_not_circulating` warning while the water is not circulating. */
       will_start_circulation?: boolean
     }
@@ -159591,9 +159595,9 @@ export type Routes = {
         ends_at: string
         /** Temperature setting that Seam applies during the schedule. */
         temperature_setting: {
-          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the schedule has no set point. Seam then turns heating on and keeps the set point that the heater or its controller already holds. */
           heating_set_point_celsius: number | null
-          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the schedule has no set point. Seam then turns heating on and keeps the set point that the heater or its controller already holds. */
           heating_set_point_fahrenheit: number | null
         }
         /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */
@@ -159674,9 +159678,9 @@ export type Routes = {
         ends_at: string
         /** Temperature setting that Seam applies during the schedule. */
         temperature_setting: {
-          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the schedule has no set point. Seam then turns heating on and keeps the set point that the heater or its controller already holds. */
           heating_set_point_celsius: number | null
-          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the schedule has no set point. Seam then turns heating on and keeps the set point that the heater or its controller already holds. */
           heating_set_point_fahrenheit: number | null
         }
         /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */
@@ -159749,9 +159753,9 @@ export type Routes = {
         ends_at: string
         /** Temperature setting that Seam applies during the schedule. */
         temperature_setting: {
-          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          /** Temperature to which Seam heats the water during the schedule, in °C. `null` when the schedule has no set point. Seam then turns heating on and keeps the set point that the heater or its controller already holds. */
           heating_set_point_celsius: number | null
-          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds. */
+          /** Temperature to which Seam heats the water during the schedule, in °F. `null` when the schedule has no set point. Seam then turns heating on and keeps the set point that the heater or its controller already holds. */
           heating_set_point_fahrenheit: number | null
         }
         /** Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started. */

@@ -42541,14 +42541,14 @@ const openapi: OpenAPISpec = {
             properties: {
               heating_set_point_celsius: {
                 description:
-                  'Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds.',
+                  'Temperature to which Seam heats the water during the schedule, in °C. `null` when the schedule has no set point. Seam then turns heating on and keeps the set point that the heater or its controller already holds.',
                 format: 'float',
                 nullable: true,
                 type: 'number',
               },
               heating_set_point_fahrenheit: {
                 description:
-                  'Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds.',
+                  'Temperature to which Seam heats the water during the schedule, in °F. `null` when the schedule has no set point. Seam then turns heating on and keeps the set point that the heater or its controller already holds.',
                 format: 'float',
                 nullable: true,
                 type: 'number',
@@ -69505,6 +69505,11 @@ const openapi: OpenAPISpec = {
                     format: 'uuid',
                     type: 'string',
                   },
+                  ends_at: {
+                    description:
+                      '\n      ---\n      undocumented: Unreleased.\n      ---\n      Date and time at which heating stops, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Required when a relay heats the pool, and not supported otherwise. A relay only turns the heater on and off, so it does not take a set point. The relay runs the timer itself, so heating stops even if the relay loses its connection.\n      ',
+                    type: 'string',
+                  },
                   heating_set_point_celsius: {
                     description:
                       'Target water temperature in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.',
@@ -69721,7 +69726,7 @@ const openapi: OpenAPISpec = {
                   },
                   temperature_setting: {
                     description:
-                      'Temperature setting that Seam applies during the schedule.',
+                      'Temperature setting that Seam applies during the schedule. Required, unless a relay heats the pool: a relay only turns the heater on and off, so it does not take a temperature setting.',
                     properties: {
                       heating_set_point_celsius: {
                         description:
@@ -69745,12 +69750,7 @@ const openapi: OpenAPISpec = {
                     type: 'boolean',
                   },
                 },
-                required: [
-                  'device_id',
-                  'starts_at',
-                  'ends_at',
-                  'temperature_setting',
-                ],
+                required: ['device_id', 'starts_at', 'ends_at'],
                 type: 'object',
               },
             },
