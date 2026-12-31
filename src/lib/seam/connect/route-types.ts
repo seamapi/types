@@ -10929,7 +10929,7 @@ export type Routes = {
       /**
        * @deprecated Use `allow_external_modifications` instead.*/
       allow_external_modification?: boolean | undefined
-      /** Indicates whether to force the access code conversion. To switch management of an access code from one Seam workspace to another, set `force` to `true`. */
+      /** Indicates whether to convert the access code even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code. When `force` takes effect and you do not specify `allow_external_modifications`, external modifications default to allowed, so that a change the other workspace makes to the code is kept rather than reverted. */
       force?: boolean | undefined
     }
     commonParams: {}
@@ -15266,7 +15266,7 @@ export type Routes = {
       /**
        * @deprecated Use `allow_external_modifications` instead.*/
       is_external_modification_allowed?: boolean | undefined
-      /** Indicates whether to force the unmanaged access code update. */
+      /** Indicates whether to convert the access code to managed even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code. When `force` takes effect and you do not specify `allow_external_modifications`, external modifications default to allowed, so that a change the other workspace makes to the code is kept rather than reverted. */
       force?: boolean | undefined
     }
     commonParams: {}

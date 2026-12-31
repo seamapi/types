@@ -314,13 +314,17 @@ const igloo_algopin_must_be_used_within_24_hours = common_access_code_warning
   })
   .describe('Algopins must be used within 24 hours.')
 
-const management_transferred = common_access_code_warning
-  .extend({
-    warning_code: z
-      .literal('management_transferred')
-      .describe(warning_code_description),
-  })
-  .describe('Management was transferred to another workspace.')
+/** @deprecated Seam no longer sets this warning. */
+const management_transferred = common_access_code_warning.extend({
+  warning_code: z
+    .literal('management_transferred')
+    .describe(warning_code_description),
+}).describe(`
+    ---
+    deprecated: Seam no longer sets this warning. Converting an access code that another workspace manages no longer changes that workspace's access code.
+    ---
+    Management was transferred to another workspace.
+    `)
 
 const using_backup_access_code = common_access_code_warning
   .extend({
