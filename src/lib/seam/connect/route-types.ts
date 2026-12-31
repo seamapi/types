@@ -20251,7 +20251,7 @@ export type Routes = {
                           /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                           timezone_raw_offset_ms?:
                             (number | undefined) | undefined
-                          /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                          /** No longer populated. The device's time zone is in `location.time_zone`. */
                           time_zone?: ((string | null) | undefined) | undefined
                         }
                       | undefined
@@ -35881,7 +35881,7 @@ export type Routes = {
                           /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                           timezone_raw_offset_ms?:
                             (number | undefined) | undefined
-                          /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                          /** No longer populated. The device's time zone is in `location.time_zone`. */
                           time_zone?: ((string | null) | undefined) | undefined
                         }
                       | undefined
@@ -81723,7 +81723,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -85062,7 +85062,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -111346,7 +111346,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -114254,7 +114254,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -117306,7 +117306,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -120213,7 +120213,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -136576,7 +136576,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -139483,7 +139483,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -157515,7 +157515,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -185439,7 +185439,7 @@ export type Routes = {
                           /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                           timezone_raw_offset_ms?:
                             (number | undefined) | undefined
-                          /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                          /** No longer populated. The device's time zone is in `location.time_zone`. */
                           time_zone?: ((string | null) | undefined) | undefined
                         }
                       | undefined
@@ -229987,7 +229987,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -239671,7 +239671,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -242578,7 +242578,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -263651,7 +263651,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -266560,7 +266560,7 @@ export type Routes = {
                     has_gateway?: (boolean | undefined) | undefined
                     /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                     timezone_raw_offset_ms?: (number | undefined) | undefined
-                    /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -272769,7 +272769,7 @@ export type Routes = {
                           /** Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST. */
                           timezone_raw_offset_ms?:
                             (number | undefined) | undefined
-                          /** IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST). */
+                          /** No longer populated. The device's time zone is in `location.time_zone`. */
                           time_zone?: ((string | null) | undefined) | undefined
                         }
                       | undefined

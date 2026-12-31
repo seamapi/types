@@ -1122,7 +1122,7 @@ export const device_metadata = z
           .nullable()
           .optional()
           .describe(
-            `IANA time zone for the Omnitec device, used to schedule time-bound access codes at the correct local time (accounting for DST).`,
+            `No longer populated. The device's time zone is in \`location.time_zone\`.`,
           ),
       })
       .partial()
