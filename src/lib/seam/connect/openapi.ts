@@ -42524,14 +42524,16 @@ const openapi: OpenAPISpec = {
             properties: {
               heating_set_point_celsius: {
                 description:
-                  'Temperature to which Seam heats the water during the schedule, in °C.',
+                  'Temperature to which Seam heats the water during the schedule, in °C. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds.',
                 format: 'float',
+                nullable: true,
                 type: 'number',
               },
               heating_set_point_fahrenheit: {
                 description:
-                  'Temperature to which Seam heats the water during the schedule, in °F.',
+                  'Temperature to which Seam heats the water during the schedule, in °F. `null` when the reservation automation that created the schedule has no set point. Seam then turns heating on and keeps the set point the controller already holds.',
                 format: 'float',
+                nullable: true,
                 type: 'number',
               },
             },
@@ -78701,10 +78703,14 @@ const openapi: OpenAPISpec = {
                                 on_heat_up: {
                                   properties: {
                                     heating_set_point_celsius: {
+                                      description:
+                                        'Target water temperature in °C. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds.',
                                       format: 'float',
                                       type: 'number',
                                     },
                                     heating_set_point_fahrenheit: {
+                                      description:
+                                        'Target water temperature in °F. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds.',
                                       format: 'float',
                                       type: 'number',
                                     },
@@ -79358,10 +79364,14 @@ const openapi: OpenAPISpec = {
                               on_heat_up: {
                                 properties: {
                                   heating_set_point_celsius: {
+                                    description:
+                                      'Target water temperature in °C. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds.',
                                     format: 'float',
                                     type: 'number',
                                   },
                                   heating_set_point_fahrenheit: {
+                                    description:
+                                      'Target water temperature in °F. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds.',
                                     format: 'float',
                                     type: 'number',
                                   },
@@ -81086,10 +81096,14 @@ const openapi: OpenAPISpec = {
                                     on_heat_up: {
                                       properties: {
                                         heating_set_point_celsius: {
+                                          description:
+                                            'Target water temperature in °C. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds.',
                                           format: 'float',
                                           type: 'number',
                                         },
                                         heating_set_point_fahrenheit: {
+                                          description:
+                                            'Target water temperature in °F. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds.',
                                           format: 'float',
                                           type: 'number',
                                         },
@@ -81662,10 +81676,14 @@ const openapi: OpenAPISpec = {
                               on_heat_up: {
                                 properties: {
                                   heating_set_point_celsius: {
+                                    description:
+                                      'Target water temperature in °C. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds.',
                                     format: 'float',
                                     type: 'number',
                                   },
                                   heating_set_point_fahrenheit: {
+                                    description:
+                                      'Target water temperature in °F. Provide at most one of `heating_set_point_fahrenheit` and `heating_set_point_celsius`. When omitted, Seam turns heating on and keeps the set point the controller already holds.',
                                     format: 'float',
                                     type: 'number',
                                   },
