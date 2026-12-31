@@ -219,10 +219,12 @@ export type PoolDeviceType = z.infer<typeof pool_device_type>
 
 const RELAY_CONTROLLER_DEVICE_TYPE = {
   SHELLY_RELAY_CONTROLLER: 'shelly_relay_controller',
+  TUYA_RELAY_CONTROLLER: 'tuya_relay_controller',
 } as const
 
 const RELAY_OUTPUT_DEVICE_TYPE = {
   SHELLY_OUTPUT: 'shelly_output',
+  TUYA_OUTPUT: 'tuya_output',
 } as const
 
 export const RELAY_CONTROLLER_DEVICE_TYPE_LIST = Object.values(

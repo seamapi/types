@@ -19196,7 +19196,12 @@ const openapi: OpenAPISpec = {
               {
                 description:
                   'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
-                enum: ['shelly_relay_controller', 'shelly_output'],
+                enum: [
+                  'shelly_relay_controller',
+                  'tuya_relay_controller',
+                  'shelly_output',
+                  'tuya_output',
+                ],
                 type: 'string',
                 'x-undocumented': 'Unreleased.',
               },
@@ -22230,6 +22235,12 @@ const openapi: OpenAPISpec = {
                             nullable: true,
                             type: 'string',
                           },
+                          output_name: {
+                            description:
+                              'Name of the output. On a device with several outputs, a name based on the device name and output number. Only present on an output.',
+                            type: 'string',
+                            'x-undocumented': 'Unreleased.',
+                          },
                           product_id: {
                             description: 'Tuya product ID for the device.',
                             type: 'string',
@@ -22237,6 +22248,12 @@ const openapi: OpenAPISpec = {
                           product_name: {
                             description: 'Tuya product name for the device.',
                             type: 'string',
+                          },
+                          switch_code: {
+                            description:
+                              'Tuya code of the switch that controls the output (e.g. switch_1). Only present on an output.',
+                            type: 'string',
+                            'x-undocumented': 'Unreleased.',
                           },
                           time_zone: {
                             description:
@@ -48331,7 +48348,12 @@ const openapi: OpenAPISpec = {
               {
                 description:
                   'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
-                enum: ['shelly_relay_controller', 'shelly_output'],
+                enum: [
+                  'shelly_relay_controller',
+                  'tuya_relay_controller',
+                  'shelly_output',
+                  'tuya_output',
+                ],
                 type: 'string',
                 'x-undocumented': 'Unreleased.',
               },
@@ -63879,7 +63901,12 @@ const openapi: OpenAPISpec = {
                 {
                   description:
                     'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
-                  enum: ['shelly_relay_controller', 'shelly_output'],
+                  enum: [
+                    'shelly_relay_controller',
+                    'tuya_relay_controller',
+                    'shelly_output',
+                    'tuya_output',
+                  ],
                   type: 'string',
                   'x-undocumented': 'Unreleased.',
                 },
@@ -64009,7 +64036,12 @@ const openapi: OpenAPISpec = {
                   {
                     description:
                       'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
-                    enum: ['shelly_relay_controller', 'shelly_output'],
+                    enum: [
+                      'shelly_relay_controller',
+                      'tuya_relay_controller',
+                      'shelly_output',
+                      'tuya_output',
+                    ],
                     type: 'string',
                     'x-undocumented': 'Unreleased.',
                   },
@@ -66546,7 +66578,12 @@ const openapi: OpenAPISpec = {
                 {
                   description:
                     'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
-                  enum: ['shelly_relay_controller', 'shelly_output'],
+                  enum: [
+                    'shelly_relay_controller',
+                    'tuya_relay_controller',
+                    'shelly_output',
+                    'tuya_output',
+                  ],
                   type: 'string',
                   'x-undocumented': 'Unreleased.',
                 },
@@ -66676,7 +66713,12 @@ const openapi: OpenAPISpec = {
                   {
                     description:
                       'Device type for the outputs that a relay switches and for the controllers of relays with more than one output.',
-                    enum: ['shelly_relay_controller', 'shelly_output'],
+                    enum: [
+                      'shelly_relay_controller',
+                      'tuya_relay_controller',
+                      'shelly_output',
+                      'tuya_output',
+                    ],
                     type: 'string',
                     'x-undocumented': 'Unreleased.',
                   },
