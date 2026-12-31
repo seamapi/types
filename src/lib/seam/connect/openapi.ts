@@ -51879,23 +51879,26 @@ const openapi: OpenAPISpec = {
                     deprecated: true,
                     type: 'boolean',
                     'x-deprecated':
-                      'Use `allow_external_modifications` instead.',
+                      'Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.',
                   },
                   allow_external_modifications: {
+                    deprecated: true,
                     description:
-                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.',
+                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. A converted access code always allows external modifications, so you can only pass `true`.',
                     type: 'boolean',
+                    'x-deprecated':
+                      'Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.',
                   },
                   force: {
                     description:
-                      'Indicates whether to convert the access code even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code. When `force` takes effect and you do not specify `allow_external_modifications`, external modifications default to allowed, so that a change the other workspace makes to the code is kept rather than reverted.',
+                      'Indicates whether to convert the access code even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code.',
                     type: 'boolean',
                   },
                   is_external_modification_allowed: {
                     deprecated: true,
                     type: 'boolean',
                     'x-deprecated':
-                      'Use `allow_external_modifications` instead.',
+                      'Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.',
                   },
                 },
                 required: ['access_code_id'],
@@ -52194,23 +52197,26 @@ const openapi: OpenAPISpec = {
                     deprecated: true,
                     type: 'boolean',
                     'x-deprecated':
-                      'Use `allow_external_modifications` instead.',
+                      'Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.',
                   },
                   allow_external_modifications: {
+                    deprecated: true,
                     description:
-                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed.',
+                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. A converted access code always allows external modifications, so you can only pass `true`.',
                     type: 'boolean',
+                    'x-deprecated':
+                      'Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.',
                   },
                   force: {
                     description:
-                      'Indicates whether to convert the access code to managed even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code. When `force` takes effect and you do not specify `allow_external_modifications`, external modifications default to allowed, so that a change the other workspace makes to the code is kept rather than reverted.',
+                      'Indicates whether to convert the access code to managed even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code.',
                     type: 'boolean',
                   },
                   is_external_modification_allowed: {
                     deprecated: true,
                     type: 'boolean',
                     'x-deprecated':
-                      'Use `allow_external_modifications` instead.',
+                      'Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.',
                   },
                   is_managed: { type: 'boolean' },
                 },
@@ -52271,12 +52277,15 @@ const openapi: OpenAPISpec = {
                     deprecated: true,
                     type: 'boolean',
                     'x-deprecated':
-                      'Use `allow_external_modifications` instead.',
+                      "You can only choose whether an access code allows external modifications when you create it with `/access_codes/create`. Passing the access code's current value has no effect, and passing a different value returns an error.",
                   },
                   allow_external_modifications: {
+                    deprecated: true,
                     description:
-                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.',
+                      'Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed.',
                     type: 'boolean',
+                    'x-deprecated':
+                      "You can only choose whether an access code allows external modifications when you create it with `/access_codes/create`. Passing the access code's current value has no effect, and passing a different value returns an error.",
                   },
                   attempt_for_offline_device: {
                     default: true,
@@ -52304,7 +52313,7 @@ const openapi: OpenAPISpec = {
                     deprecated: true,
                     type: 'boolean',
                     'x-deprecated':
-                      'Use `allow_external_modifications` instead.',
+                      "You can only choose whether an access code allows external modifications when you create it with `/access_codes/create`. Passing the access code's current value has no effect, and passing a different value returns an error.",
                   },
                   is_managed: {
                     description:
