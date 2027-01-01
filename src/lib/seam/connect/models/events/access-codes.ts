@@ -417,7 +417,7 @@ export const access_code_failed_to_delete_event = access_code_event
     ---
     route_path: /access_codes
     ---
-    Seam was unable to remove an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) from the device in time after it was deleted or its \`ends_at\` passed, so the recipient may still be able to unlock the device. Seam keeps trying to delete it, and the accompanying \`failed_to_delete\` error clears automatically once the access code is no longer usable on the device.
+    Seam was unable to remove an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) from the device in time after it was deleted or its \`ends_at\` passed, so the recipient may still be able to unlock the device. If the lock provider refuses to let Seam delete the access code, Seam stops trying: the access code becomes an [unmanaged access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/migrating-existing-access-codes) with an error explaining why Seam cannot delete it, and you must remove it using the lock provider's app. Otherwise, Seam keeps trying to delete it, and the accompanying \`failed_to_delete\` error clears automatically once the access code is no longer usable on the device.
   `)
 
 export type AccessCodeFailedToDeleteEvent = z.infer<
