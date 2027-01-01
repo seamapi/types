@@ -1383,7 +1383,9 @@ export const device_metadata = z
           .string()
           .nullable()
           .optional()
-          .describe(`IANA timezone for the Ultraloq device.`),
+          .describe(
+            `No longer populated. The device's time zone is in \`location.time_zone\`.`,
+          ),
       })
       .partial()
       .describe(`Metadata for an Ultraloq device.`),

@@ -20396,7 +20396,7 @@ export type Routes = {
                           device_name?: (string | undefined) | undefined
                           /** Device type for an Ultraloq device. */
                           device_type?: (string | undefined) | undefined
-                          /** IANA timezone for the Ultraloq device. */
+                          /** No longer populated. The device's time zone is in `location.time_zone`. */
                           time_zone?: ((string | null) | undefined) | undefined
                         }
                       | undefined
@@ -36026,7 +36026,7 @@ export type Routes = {
                           device_name?: (string | undefined) | undefined
                           /** Device type for an Ultraloq device. */
                           device_type?: (string | undefined) | undefined
-                          /** IANA timezone for the Ultraloq device. */
+                          /** No longer populated. The device's time zone is in `location.time_zone`. */
                           time_zone?: ((string | null) | undefined) | undefined
                         }
                       | undefined
@@ -81862,7 +81862,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -85201,7 +85201,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -111485,7 +111485,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -114393,7 +114393,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -117445,7 +117445,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -120352,7 +120352,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -136715,7 +136715,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -139622,7 +139622,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -157654,7 +157654,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -185584,7 +185584,7 @@ export type Routes = {
                           device_name?: (string | undefined) | undefined
                           /** Device type for an Ultraloq device. */
                           device_type?: (string | undefined) | undefined
-                          /** IANA timezone for the Ultraloq device. */
+                          /** No longer populated. The device's time zone is in `location.time_zone`. */
                           time_zone?: ((string | null) | undefined) | undefined
                         }
                       | undefined
@@ -230126,7 +230126,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -239810,7 +239810,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -242717,7 +242717,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -263790,7 +263790,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -266699,7 +266699,7 @@ export type Routes = {
                     device_name?: (string | undefined) | undefined
                     /** Device type for an Ultraloq device. */
                     device_type?: (string | undefined) | undefined
-                    /** IANA timezone for the Ultraloq device. */
+                    /** No longer populated. The device's time zone is in `location.time_zone`. */
                     time_zone?: ((string | null) | undefined) | undefined
                   }
                 | undefined
@@ -272914,7 +272914,7 @@ export type Routes = {
                           device_name?: (string | undefined) | undefined
                           /** Device type for an Ultraloq device. */
                           device_type?: (string | undefined) | undefined
-                          /** IANA timezone for the Ultraloq device. */
+                          /** No longer populated. The device's time zone is in `location.time_zone`. */
                           time_zone?: ((string | null) | undefined) | undefined
                         }
                       | undefined
