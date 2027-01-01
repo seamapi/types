@@ -22299,7 +22299,7 @@ const openapi: OpenAPISpec = {
                           },
                           time_zone: {
                             description:
-                              'IANA timezone for the Ultraloq device.',
+                              "No longer populated. The device's time zone is in `location.time_zone`.",
                             nullable: true,
                             type: 'string',
                           },
